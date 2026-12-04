@@ -123,15 +123,14 @@
     // o: {qno, title, path, npc, tree, guide, shot, resultText, bonus, bonusAns, file, hl}
     return '<div class="slide" data-day="' + s.day + '" style="gap:14px">' + kick(s, o.head) +
       '<div class="quest-head pframe">' + img(o.npc || 'dev', 84, 'npc') + '<div class="f1"><div class="qno">' + o.qno + '</div><div class="qtitle">' + esc(o.title) + '</div><div class="qpath">' + esc(o.path) + '</div></div>' +
-      '<div class="col" style="gap:8px;align-items:flex-end"><button class="pbtn small sky" data-show-code>⟨/⟩ 정답 코드</button>' + (o.extra || '') + '</div></div>' +
+      '<div class="col" style="gap:8px;align-items:flex-end">' + (o.extra || '') + '</div></div>' +
       '<div class="row quest-body"><div class="col f3" style="min-height:0"><div class="pframe dark pad f1" style="overflow:auto;min-height:0"><div class="panel-title">BLOCK GUIDE<span class="grow"></span><span class="note" style="font-family:var(--font-body)">금색 테두리 = 새로 넣는 블록</span></div>' +
       '<div class="row" style="gap:18px;align-items:flex-start"><div class="f1" style="min-width:0">' + window.AQ_renderBlocks(o.tree) + '</div><div style="flex:0 0 40%">' + window.AQ_renderGuide(o.guide) + '</div></div></div></div>' +
       '<div class="col f2" style="min-height:0"><div class="pframe dark pad"><div class="result-hud"><span>RESULT</span><span>' + (o.hud || '') + '</span></div>' +
       (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:18px">실행 화면은 직접 확인!</div>') +
       '<div class="screen-cap">' + esc(o.resultText || '') + '</div></div>' + (o.side || '') + '</div></div>' +
       (o.bonus ? bonusBox(o.bonus, o.bonusAns) : '') + foot(s) +
-      '<div class="code-drawer" hidden style="position:absolute;inset:150px 56px 60px;z-index:8;display:flex;flex-direction:column"><div class="pframe" style="flex:1;display:flex;flex-direction:column;padding:12px;min-height:0;background:#1b1c35">' +
-      '<div class="row" style="align-items:center;margin-bottom:8px"><div class="panel-title f1" style="margin:0">ANSWER CODE — 정답 JavaScript (노란 줄 = 이번에 추가)</div><button class="pbtn small coral" data-show-code>닫기 ✕</button></div>' + codePanel(o.file, { hl: o.hl }) + '</div></div></div>';
+      '</div>';
   }
   R.mission = function (s) {
     var m = MIS[s.m];
@@ -150,9 +149,9 @@
       bonus: s.bonus || null });
   };
   R.fullcode = function (s) {
-    return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'COMPLETE SOURCE — 전체 블록과 코드') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
-      '<div class="col f1 pframe dark pad" style="overflow:auto;min-height:0">' + ((s.tree || window.AQ_FULLTREES[s.treeKey]) ? window.AQ_renderBlocks(s.tree || window.AQ_FULLTREES[s.treeKey], 's') : '') + (s.note ? '<p class="note" style="margin-top:12px">' + s.note + '</p>' : '') + '</div>' +
-      '<div class="col f1" style="min-height:0">' + codePanel(s.file, { cls: 'code-small' }) + '</div></div>' + foot(s) + '</div>';
+    return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'COMPLETE BLOCKS — 전체 블록 구조') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
+      '<div class="col f1 pframe dark pad fullblocks" style="overflow:auto;min-height:0">' + ((s.tree || window.AQ_FULLTREES[s.treeKey]) ? window.AQ_renderBlocks(s.tree || window.AQ_FULLTREES[s.treeKey], 's') : '') + (s.note ? '<p class="note" style="margin-top:12px">' + s.note + '</p>' : '') + '</div>' +
+      '</div>' + foot(s) + '</div>';
   };
   R.blueprint = function (s) {
     var G = GAMES.dungeon, M = window.AQ_MAPS[s.map || 'dungeon'];
@@ -172,7 +171,7 @@
     var list = s.items || (GAMES[s.game] ? GAMES[s.game].advanced : []);
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'CHALLENGE — 추가 미션') + '<h2>' + esc(s.title) + '</h2><div class="grid3 f1" style="align-content:start">' +
       list.map(function (a) { return '<div class="card pframe dark"><h4>' + esc(a.id) + ' ' + esc(a.t) + ' <span style="float:right;color:var(--gold)">' + (a.lv || '') + '</span></h4><p>' + esc(a.d) + '</p></div>'; }).join('') + '</div>' +
-      (s.file ? '<div class="row" style="gap:10px;align-items:center"><span class="note">정답 모음(모두 컴파일·실행 검증):</span><button class="pbtn small sky" data-copy="' + s.file + '">⧉ 정답 코드 복사</button><a class="pbtn small ghost" href="resources/' + s.file + '" download>⬇ .ts</a>' + (s.play ? playBtn(s.play, '정답 게임 플레이') : '') + '</div>' : '') + foot(s) + '</div>';
+      (s.file ? '<div class="row" style="gap:10px;align-items:center"><span class="note">힌트: 필요한 블록은 PIXEL CODE BOOK(C 키)에서 찾아보세요.</span>' + (s.play ? playBtn(s.play, '정답 게임 플레이') : '') + '</div>' : '') + foot(s) + '</div>';
   };
   R.debug = function (s) {
     var list = s.items || GAMES[s.game].debug;
@@ -300,7 +299,7 @@
       var file = 'codebook/G' + String(g.no).padStart(2, '0') + '_' + g.en.replace(/[^A-Za-z]+/g, '') + '.ts';
       $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:20px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
         '<div class="sec">뜻</div><p>' + esc(g.desc) + '</p><div class="sec">게임에서는 이렇게!</div><p>' + esc(g.use) + '</p><div class="sec">MakeCode 블록</div>' + window.AQ_renderBlocks(g.tree, 's') +
-        '<div class="sec">JavaScript 예제</div>' + codePanel(file, { style: 'flex:none' }) + '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
+        '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
     },
     fit: function () {
       var st = $('#stage'), host = $('#slideHost');
@@ -376,7 +375,7 @@
       this.overlay('playOverlay', true);
     },
     copy: function (text, msg) {
-      function ok() { App.toast(msg || '복사했어요! MakeCode의 JavaScript 탭에 붙여 넣으세요.'); }
+      function ok() { App.toast(msg || '복사했어요! 템플릿 시작 코드만 JavaScript 탭에 붙여 넣고, 바로 블록 탭으로 돌아가세요.'); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
       function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { App.toast('복사 실패: 코드를 직접 선택해 복사하세요.'); } t.remove(); }
     },
@@ -400,7 +399,7 @@
           return;
         }
       }
-      var t = e.target.closest('[data-goto],[data-go],[data-copy],[data-copy-text],[data-reveal],[data-show-code],[data-play],[data-timer],[data-open],[data-close],[data-cb],[data-cbcat],[data-qpick],[data-tpl-tab],[data-toggle-next],[data-print],[data-act]');
+      var t = e.target.closest('[data-goto],[data-go],[data-copy],[data-copy-text],[data-reveal],[data-play],[data-timer],[data-open],[data-close],[data-cb],[data-cbcat],[data-qpick],[data-tpl-tab],[data-toggle-next],[data-print],[data-act]');
       if (!t) return;
       var a;
       if ((a = t.getAttribute('data-goto')) != null) { this.overlay(null, false); if (t.hasAttribute('data-tpl')) SL[+a].cur = +t.getAttribute('data-tpl'); this.go(+a); return; }
@@ -408,7 +407,6 @@
       if ((a = t.getAttribute('data-copy'))) { this.copy(code(a)); return; }
       if ((a = t.getAttribute('data-copy-text'))) { this.copy(this.textFor(a), '복사했어요! 클래스룸/구글 문서에 붙여 넣으세요.'); return; }
       if (t.hasAttribute('data-reveal')) { t.closest('.reveal').classList.add('open'); return; }
-      if (t.hasAttribute('data-show-code')) { var d = $('.code-drawer'); if (d) d.hidden = !d.hidden; return; }
       if (t.hasAttribute('data-toggle-next')) { var n = t.nextElementSibling; n.hidden = !n.hidden; return; }
       if ((a = t.getAttribute('data-play'))) { this.play(a); return; }
       if ((a = t.getAttribute('data-timer'))) {

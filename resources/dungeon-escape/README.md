@@ -706,7 +706,7 @@ startStage()
     ▪ 카운트다운 시작 (120) (s)   〔정보〕
 ```
 
-## 완성 게임 전체 JavaScript
+## 완성 게임 전체 소스 (교사 확인용)
 
 ```typescript
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {

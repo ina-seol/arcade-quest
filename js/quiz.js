@@ -2,7 +2,7 @@
    정답은 사용자가 보기를 고르거나 [정답 보기]를 누르기 전에는 화면에 표시되지 않는다.
    (수업 진행용 표시 제어일 뿐, 보안 기능이 아니다: 정답 데이터는 content/quiz.js 에 들어 있다.) */
 (function () {
-  var TYPE = { mc: '객관식', predict: '결과 예측', fill: '빈칸 채우기', order: '실행 순서 배열', bug: '잘못된 코드 찾기', rule: '게임 규칙 변경', essay: '서술형' };
+  var TYPE = { mc: '객관식', predict: '결과 예측', fill: '빈칸 채우기', order: '실행 순서 배열', bug: '잘못된 블록 찾기', rule: '게임 규칙 변경', essay: '서술형' };
   var LETTER = ['A', 'B', 'C', 'D', 'E'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shuffle(a, seed) { a = a.slice(); var s = seed || 7; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

@@ -517,6 +517,11 @@ body.flow .slide [style*="min-height:0"], body.flow .slide .col { min-height: au
 body.flow .slide [style*="overflow:auto"] { overflow: visible !important; }
 body.flow .quest-body .screen { max-height: none; width: 100%; }
 
+/* 전체 완성 블록: 블록 묶음을 2단으로 배치 (JavaScript 패널 제거 후) */
+.fullblocks > .blocks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 28px; align-items: start; }
+.fullblocks > .blocks > * { justify-self: start; max-width: 100%; margin: 0 !important; }
+body.flow .fullblocks > .blocks { grid-template-columns: 1fr; }
+
 </style>
 </head>
 <body>
@@ -1679,11 +1684,11 @@ window.AQ_GALAXY = {
     ['생명', '정보', '하트 3개', '0이면 실패']
   ],
   balance: [
-    ['controller.moveSprite(ship, 100, 100)', '우주선 속도', '빠를수록 피하기 쉬움'],
-    ['game.onUpdateInterval(1000, ...)', '적 등장 주기(ms)', '작을수록 적이 많아져 어려움'],
-    ['enemy.setVelocity(0, 50)', '적 속도', '빠를수록 어려움'],
-    ['info.setLife(3)', '시작 체력', '많을수록 쉬움'],
-    ['info.score() >= 20', '목표 점수', '높을수록 게임이 길어짐']
+    ['{ship} 를 버튼으로 이동, vx (100) vy (100)', '우주선 속도', '빠를수록 피하기 쉬움'],
+    ['게임 업데이트하기 시간 (1000) ms', '적 등장 주기(ms)', '작을수록 적이 많아져 어려움'],
+    ['{enemy} 속도 설정 vx (0) vy (50)', '적 속도', '빠를수록 어려움'],
+    ['생명치 정하기 (3)', '시작 체력', '많을수록 쉬움'],
+    ['만약 현재 점수 ≥ (20) 이면', '목표 점수', '높을수록 게임이 길어짐']
   ],
   steps: [
     { n: 1, t: '우주 배경 설정', file: 'galaxy-defender/steps/GD_step01_space_bg.ts', result: 'GD01',
@@ -2005,7 +2010,7 @@ window.AQ_GLOSSARY = [
 </script>
 <script>
 /* ARCADE QUEST — CODE CHALLENGE 20
-   type: mc(객관식) predict(결과 예측) fill(빈칸 채우기) order(실행 순서 배열) bug(잘못된 코드 찾기) rule(규칙 변경) essay(서술형)
+   type: mc(객관식) predict(결과 예측) fill(빈칸 채우기) order(실행 순서 배열) bug(잘못된 블록 찾기) rule(규칙 변경) essay(서술형)
    ans: 정답 보기 번호(0부터). why: 정답 풀이. wrong: 오답별 해설(보기 순서). */
 window.AQ_QUIZ = [
 { no: 1, type: 'mc', level: 'LEVEL 01', q: '스프라이트(Sprite)란 무엇인가?',
@@ -2025,11 +2030,11 @@ window.AQ_QUIZ = [
   opts: ['A 버튼을 누르는 순간마다 한 번씩', '게임이 시작할 때 딱 한 번', '1초마다 자동으로', 'A 버튼을 누르고 있는 동안 계속'],
   ans: 0, why: '이벤트 블록은 그 일이 일어날 때를 기다렸다가 실행된다. "누를 때"는 누르는 순간 1번 실행된다.',
   wrong: ['', '그것은 "시작하면" 블록이다.', '그것은 "게임 업데이트하기 시간 1000 ms" 이벤트다.', '누르고 있는 동안을 확인하려면 "A 버튼 누름" 조건과 게임 업데이트를 함께 써야 한다.'] },
-{ no: 5, type: 'fill', level: 'LEVEL 02', q: '아이템(Food)에 닿았을 때 점수를 1점 올리려면 빈칸에 어떤 코드가 들어가야 할까?',
-  code: 'sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {\n    sprites.destroy(otherSprite)\n    ________\n})',
-  opts: ['info.changeScoreBy(1)', 'info.setScore(1)', 'info.changeLifeBy(1)', 'game.gameOver(true)'],
-  ans: 0, why: '점수 변화 값(changeScoreBy)은 현재 점수에 1을 더한다.',
-  wrong: ['', 'setScore(1)은 점수를 "1로 정하기" 때문에 몇 번을 먹어도 계속 1점이다.', '생명이 늘어난다.', '아이템 하나만 먹어도 게임이 끝난다.'] },
+{ no: 5, type: 'fill', level: 'LEVEL 02', q: '아이템(Food)에 닿았을 때 점수를 1점 올리려면 빈칸(❓)에 어떤 블록이 들어가야 할까?',
+  tree: [['^sprites', '스프라이트 종류 <Player> {스프라이트} 가 스프라이트 종류 <Food> {otherSprite} 와 닿았을 때', [['sprites', '{otherSprite} 삭제 ⊕'], ['!logic', '❓ 빈칸']]]],
+  opts: ['점수 변화 값 1', '점수 정하기 1', '생명치 변화 값 1', '게임 오버 승리'],
+  ans: 0, why: '"점수 변화 값" 블록은 현재 점수에 1을 더한다.',
+  wrong: ['', '"점수 정하기 1"은 점수를 "1로 정하기" 때문에 몇 번을 먹어도 계속 1점이다.', '생명이 늘어난다.', '아이템 하나만 먹어도 게임이 끝난다.'] },
 { no: 6, type: 'mc', level: 'LEVEL 02', q: '아이템 위치에 무작위 수(정수 랜덤값)를 쓰는 가장 큰 이유는?',
   opts: ['게임을 할 때마다 위치가 달라져 예측하기 어렵고 재미있어서', '게임이 더 빨리 실행되어서', '코드를 저장하기 쉬워서', '스프라이트가 사라지지 않게 하려고'],
   ans: 0, why: '매번 같은 위치면 외워서 쉽게 할 수 있다. 난수는 게임마다 다른 상황을 만들어 재미와 도전을 준다.',
@@ -2046,10 +2051,10 @@ window.AQ_QUIZ = [
   opts: ['캐릭터가 통과하지 못하는 길을 만들어 미로가 되게 하려고', '벽돌 그림을 보이게 하려고', '점수를 올리려고', '카메라가 따라오게 하려고'],
   ans: 0, why: '타일 그림과 "벽"은 따로다. 벽을 칠해야 스프라이트가 부딪혀 멈추고, 통로를 따라 움직이는 미로가 된다.',
   wrong: ['', '그림은 벽 설정 없이도 보인다. 그림만 칠하면 통과된다!', '점수와 관계없다.', '카메라는 "카메라 스프라이트 따라다니기" 블록이 한다.'] },
-{ no: 10, type: 'fill', level: 'LEVEL 04', q: '점수가 3점 이상일 때만 실행되는 조건문은?',
-  code: 'if (________) {\n    game.gameOver(true)\n}',
-  opts: ['info.score() >= 3', 'info.score() < 3', 'info.score() == 30', 'info.life() >= 3'],
-  ans: 0, why: '>=는 "크거나 같다". 3, 4, 5…일 때 모두 참이다.',
+{ no: 10, type: 'fill', level: 'LEVEL 04', q: '점수가 3점 이상일 때만 게임 오버(승리)가 되도록 빈칸(❓)에 넣을 조건 블록은?',
+  tree: [['logic', '만약 ⟪logic|❓ 빈칸⟫ 이면', [['game', '게임 오버 <승리>']]]],
+  opts: ['현재 점수 ≥ 3', '현재 점수 < 3', '현재 점수 = 30', '현재 생명치 ≥ 3'],
+  ans: 0, why: '≥는 "크거나 같다". 3, 4, 5…일 때 모두 참이다.',
   wrong: ['', '3보다 작을 때 실행된다(반대).', '30점일 때만 참이다.', '점수가 아니라 생명을 검사한다.'] },
 { no: 11, type: 'mc', level: 'LEVEL 02', q: '아이템을 획득한 뒤 삭제(또는 이동)하지 않으면 어떤 문제가 생길까?',
   opts: ['겹쳐 있는 동안 충돌 이벤트가 다시 실행되어 점수가 여러 번 오를 수 있다', '게임이 바로 승리한다', '캐릭터가 사라진다', '아무 문제도 없다'],
@@ -2072,12 +2077,12 @@ window.AQ_QUIZ = [
   ans: 0, why: '생명치가 0일 때 안에 게임 오버(패배)나 메시지를 넣는다. 이벤트가 없어도 기본으로 게임 오버된다.',
   wrong: ['', '시간이 끝날 때 실행된다.', '버튼 입력 이벤트다.', '체력을 계속 검사하는 것도 가능하지만 이벤트가 더 정확하고 간단하다.'] },
 { no: 16, type: 'bug', level: 'LEVEL 06', q: '적과 부딪힐 때 하트가 한꺼번에 2~3개 줄어든다. 가장 알맞은 원인과 해결은?',
-  code: 'sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {\n    info.changeLifeBy(-1)\n})',
-  opts: ['적이 겹친 채 남아 이벤트가 반복 실행된다 → 적을 삭제하거나 일시 중지로 무적 시간을 준다', '생명치 정하기를 3이 아니라 1로 바꾼다', 'changeLifeBy(-1)을 changeLifeBy(1)로 바꾼다', '충돌 이벤트를 시작하면 안에 넣는다'],
-  ans: 0, why: '같은 충돌이 여러 번 처리되는 "중복 충돌" 버그다. sprites.destroy(otherSprite)를 추가하거나 pause(1000)으로 무적 시간을 만든다.',
+  tree: [['^sprites', '스프라이트 종류 <Player> {스프라이트} 가 스프라이트 종류 <Enemy> {otherSprite} 와 닿았을 때', [['info', '생명치 변화 값 (-1)']]]],
+  opts: ['적이 겹친 채 남아 이벤트가 반복 실행된다 → 적을 삭제하거나 일시 중지로 무적 시간을 준다', '생명치 정하기를 3이 아니라 1로 바꾼다', '생명치 변화 값 -1을 1로 바꾼다', '충돌 이벤트를 시작하면 안에 넣는다'],
+  ans: 0, why: '같은 충돌이 여러 번 처리되는 "중복 충돌" 버그다. 충돌 블록 안에 "otherSprite 삭제" 블록을 넣거나 "일시 중지 1000 ms"로 무적 시간을 만든다.',
   wrong: ['', '생명이 적어질 뿐 버그는 그대로다.', '체력이 늘어나게 된다.', '이벤트는 시작하면 안에 넣지 않는다.'] },
 { no: 17, type: 'rule', level: 'LEVEL 06', q: 'GALAXY DEFENDER의 목표 점수를 20점에서 30점으로 바꾸려면 어디를 고쳐야 할까?',
-  code: 'if (info.score() >= 20) {\n    game.gameOver(true)\n}',
+  tree: [['logic', '만약 ⟪logic|«info|현재 점수» <≥> (20)⟫ 이면', [['game', '게임 오버 <승리>']]]],
   opts: ['발사체-적 충돌 이벤트 안의 조건문 숫자 20을 30으로', '생명치 정하기 3을 30으로', '게임 업데이트 1000을 30으로', '점수 변화 값 1을 30으로'],
   ans: 0, why: '승리 조건은 조건문(만약 현재 점수 ≥ 20)에 있다. 그 숫자만 30으로 바꾸면 된다.',
   wrong: ['', '체력이 30이 된다.', '적이 0.03초마다 생겨 게임이 망가진다.', '한 번에 30점을 얻어 바로 승리한다.'] },
@@ -2085,8 +2090,8 @@ window.AQ_QUIZ = [
   sample: '무한반복은 쉬지 않고 계속 빠르게 반복 실행되고, 게임 업데이트하기 시간 1000 ms는 1초에 한 번씩만 실행된다. 그래서 적을 일정한 간격으로 만들 때는 게임 업데이트(시간 지정)를 쓰는 것이 알맞다.',
   keys: ['무한반복은 계속(쉬지 않고) 반복', '게임 업데이트 1000 ms는 1초마다 한 번', '일정한 간격이 필요할 때 시간 지정 이벤트 사용'] },
 { no: 19, type: 'bug', level: 'LEVEL 09', q: '레이저가 아래로 날아간다. 잘못된 부분을 찾아 고치시오.',
-  code: 'controller.A.onEvent(ControllerButtonEvent.Pressed, function () {\n    laser = sprites.createProjectileFromSprite(laserImage, ship, 0, 150)\n})',
-  opts: ['vy 150을 -150으로 바꾼다', 'vx 0을 150으로 바꾼다', 'Pressed를 Released로 바꾼다', 'ship을 laser로 바꾼다'],
+  tree: [['^controller', '<A> 버튼 <누를 때>', [['sprites', '{laser} 에 발사체 [img:laser] 를 {ship} 에서 속도 vx (0) vy (150) 저장']]]],
+  opts: ['vy 150을 -150으로 바꾼다', 'vx 0을 150으로 바꾼다', '"누를 때"를 "뗄 때"로 바꾼다', 'ship을 laser로 바꾼다'],
   ans: 0, why: 'MakeCode 화면은 아래쪽이 +y다. 위로 쏘려면 vy를 음수(-150)로 해야 한다.',
   wrong: ['', '오른쪽으로 날아가게 된다.', '버튼을 뗄 때 쏘게 될 뿐 방향은 그대로다.', '발사 위치가 레이저 자신이 되어 오류가 난다.'] },
 { no: 20, type: 'essay', level: 'LEVEL 10', q: '내가 만든 게임의 성공 조건을 알고리즘(순서)으로 설명하시오.',
@@ -2116,7 +2121,7 @@ window.AQ_SAVE_GUIDE = {
     '공유 링크는 누구나 볼 수 있다: 프로젝트 이름·말풍선·게임 화면에 실명, 학교명, 전화번호 등 개인정보를 쓰지 않는다'
   ],
   warn: 'MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.',
-  policy: '학교 정책에 따라 ① 프로젝트 PNG 파일 제출(권장, 외부 공개 없음) ② 공유 링크 제출 ③ JavaScript 탭의 코드를 복사해 문서로 제출 중 하나를 선택한다.'
+  policy: '학교 정책에 따라 ① 프로젝트 PNG 파일 제출(권장, 외부 공개 없음) ② 공유 링크 제출 중 하나를 선택한다.'
 };
 
 window.AQ_CLASSROOM = [
@@ -2175,7 +2180,7 @@ window.AQ_TEACHER_CHECK = {
     'resources/classroom 폴더의 5일분 과제 안내문을 과제로 예약 게시 (마감: 각 일차 수업 종료 후)',
     '파일 이름 규칙과 출석번호 표 준비 (DAY02_07_DungeonEscape.png)',
     'MONSTER SNACK HUNT, DUNGEON ESCAPE, GALAXY DEFENDER 완성 소스를 교사 PC MakeCode에 미리 열어 시뮬레이터로 시연 점검',
-    '학교 정책에 맞는 제출 방법 결정 (PNG 파일 / 공유 링크 / 코드 복사)',
+    '학교 정책에 맞는 제출 방법 결정 (PNG 파일 / 공유 링크)',
     '교사용 정답 파일(resources/teacher)은 학생 자료와 분리하여 보관 (교재 안 정답 공개 버튼은 수업 편의 기능일 뿐 보안 기능이 아님)'
   ],
   daily: [
@@ -2190,7 +2195,7 @@ window.AQ_TEACHER_CHECK = {
     ['프로젝트가 사라짐', '같은 크롬북·같은 계정인지 확인. 클래스룸에 제출한 PNG를 [가져오기 → 파일 가져오기]로 복구'],
     ['키보드가 시뮬레이터에 안 먹힘', '시뮬레이터 화면을 한 번 클릭해 포커스 주기'],
     ['블록이 회색으로 바뀜', '시작하면 또는 이벤트 블록 밖에 떨어진 블록. 다시 끼우기'],
-    ['JavaScript ↔ 블록 전환 시 회색 블록', '타일맵 데이터를 코드로 붙여 넣은 경우 정상. 블록 수업에서는 타일맵 편집기로 직접 그리기'],
+    ['템플릿을 붙여 넣은 뒤 회색 블록이 보임', '타일맵 데이터를 코드로 붙여 넣은 경우 정상. 그대로 두고 실행하거나 타일맵 편집기로 새로 그리기'],
     ['소리가 너무 큼', '시뮬레이터 아래 스피커 버튼으로 음소거']
   ]
 };
@@ -2267,7 +2272,7 @@ window.AQ_CODE_HL = {"basic-missions/M01.ts":[1,2,10,11,19],"basic-missions/M02.
 window.AQ_VERIFY = {"version":"pxt-arcade 4.2.1 (pxt-core 13.2.1) · 라이브 편집기 v4.1.32 확인","compile":{"M01.ts":{"c":"OK","g":0},"M02.ts":{"c":"OK","g":0},"M03.ts":{"c":"OK","g":0},"M04.ts":{"c":"OK","g":0},"M05.ts":{"c":"OK","g":0},"M06.ts":{"c":"OK","g":0},"M07.ts":{"c":"OK","g":0},"M08.ts":{"c":"OK","g":0},"M09.ts":{"c":"OK","g":0},"M10.ts":{"c":"OK","g":0},"M11.ts":{"c":"OK","g":0},"M12.ts":{"c":"OK","g":0},"MonsterSnackHunt_final.ts":{"c":"OK","g":0},"G01_Algorithm.ts":{"c":"OK","g":0},"G02_Sequence.ts":{"c":"OK","g":0},"G03_Loop.ts":{"c":"OK","g":0},"G04_IfElse.ts":{"c":"OK","g":0},"G05_Variable.ts":{"c":"OK","g":0},"G06_Event.ts":{"c":"OK","g":0},"G07_Function.ts":{"c":"OK","g":0},"G08_Parameter.ts":{"c":"OK","g":0},"G09_Coordinatesxy.ts":{"c":"OK","g":0},"G10_Randomnumber.ts":{"c":"OK","g":0},"G11_Sprite.ts":{"c":"OK","g":0},"G12_SpriteKind.ts":{"c":"OK","g":0},"G13_PixelArt.ts":{"c":"OK","g":0},"G14_Tilemap.ts":{"c":"OK","g":1},"G15_Wall.ts":{"c":"OK","g":1},"G16_Overlap.ts":{"c":"OK","g":0},"G17_Velocity.ts":{"c":"OK","g":0},"G18_Acceleration.ts":{"c":"OK","g":0},"G19_Gravity.ts":{"c":"OK","g":0},"G20_Projectile.ts":{"c":"OK","g":0},"G21_CameraFollow.ts":{"c":"OK","g":0},"G22_Score.ts":{"c":"OK","g":0},"G23_Life.ts":{"c":"OK","g":0},"G24_Countdown.ts":{"c":"OK","g":0},"G25_Spawning.ts":{"c":"OK","g":0},"G26_Destroy.ts":{"c":"OK","g":0},"G27_GameState.ts":{"c":"OK","g":0},"G28_WinLose.ts":{"c":"OK","g":0},"G29_Debugging.ts":{"c":"OK","g":0},"G30_GameBalance.ts":{"c":"OK","g":0},"DungeonEscape_ADVANCED.ts":{"c":"OK","g":2},"DungeonEscape_FINAL.ts":{"c":"OK","g":1},"DungeonEscape_MID.ts":{"c":"OK","g":1},"DungeonEscape_START.ts":{"c":"OK","g":1},"DE_step01_player.ts":{"c":"OK","g":0},"DE_step02_move.ts":{"c":"OK","g":0},"DE_step03_tilemap.ts":{"c":"OK","g":1},"DE_step04_walls.ts":{"c":"OK","g":1},"DE_step05_start_camera.ts":{"c":"OK","g":1},"DE_step06_keys.ts":{"c":"OK","g":1},"DE_step07_collect.ts":{"c":"OK","g":1},"DE_step08_exit.ts":{"c":"OK","g":1},"DE_step09_win_lose.ts":{"c":"OK","g":1},"GalaxyDefender_ADVANCED.ts":{"c":"OK","g":0},"GalaxyDefender_FINAL.ts":{"c":"OK","g":0},"GalaxyDefender_MID.ts":{"c":"OK","g":0},"GalaxyDefender_START.ts":{"c":"OK","g":0},"GD_step01_space_bg.ts":{"c":"OK","g":0},"GD_step02_ship.ts":{"c":"OK","g":0},"GD_step03_move.ts":{"c":"OK","g":0},"GD_step04_stay_in_screen.ts":{"c":"OK","g":0},"GD_step05_fire.ts":{"c":"OK","g":0},"GD_step06_spawn.ts":{"c":"OK","g":0},"GD_step07_random_move.ts":{"c":"OK","g":0},"GD_step08_hit_enemy.ts":{"c":"OK","g":0},"GD_step09_crash.ts":{"c":"OK","g":0},"GD_step10_life_score.ts":{"c":"OK","g":0},"GD_step11_win_lose.ts":{"c":"OK","g":0},"GD_step12_balance.ts":{"c":"OK","g":0},"T01_PlatformAdventure.ts":{"c":"OK","g":1},"T02_MonsterRPG.ts":{"c":"OK","g":1},"T03_GalaxyShooter.ts":{"c":"OK","g":0},"T04_PixelRacer.ts":{"c":"OK","g":0},"T05_PuzzleDungeon.ts":{"c":"OK","g":1},"T06_PixelArena.ts":{"c":"OK","g":0}},"runtime":[{"t":"M09 Snack: 간식 먹으면 점수 +1","r":"PASS"},{"t":"DUNGEON FINAL: 열쇠·탈출·몬스터","r":"PASS"},{"t":"DUNGEON ADVANCED: 스테이지2·상자·포털","r":"PASS"},{"t":"GALAXY FINAL: 자동삭제·격추·충돌","r":"PASS"},{"t":"GALAXY ADVANCED: 보스","r":"PASS"},{"t":"T01 PLATFORM: 자동 플레이 완주","r":"PASS"},{"t":"T01 PLATFORM: 용암 2칸 동시 = 생명 -1","r":"PASS"},{"t":"T03 SHOOTER: 보스 격파","r":"PASS"},{"t":"T04 RACER: 생존 점수·가속","r":"PASS"},{"t":"T05 PUZZLE: 순서 퍼즐","r":"PASS"}]};
 window.AQ_MAPS = {"dungeon":["####################","#S.....#.......#..K#","#.####.#.#####.#.#.#","#.#....#.#...#.....#","#.#.####.#.#.#####.#","#.......##.#.....#.#","###.#.###..#####.#.#","#...#K...M.#...#...#","#.#####.####.#.###.#","#.....#......#...#.#","#####.#######.#.##.#","#K..#.........#....#","#.#.#####.#.###.##.#","#.#.......#.....#.E#","####################"],"dungeon2":["############","#S...#....P#","#.##.#.#...#","#.#K.#.#C#.#","#.####.###.#","#..........#","######.#####","#Q..K#.#..E#","#.##..M..#.#","#K.#####...#","############"],"platform":["........................................",".....................C..................","................C.............C.........",".....C......C...........................","....................TTTT................",".S............TTTT..DDDDTTT..TTTT.....G.","TTTTTTTTLLTTTTDDDDLLDDDDDDDLLDDDDLLTTTTT","DDDDDDDDLLDDDDDDDDLLDDDDDDDLLDDDDLLDDDDD"],"rpg":["################","#S....#........#","#.##..#..C..##.#","#.#N..#.....#..#","#.#...###.###..#","#..C.......M...#","#.....##.......#","###.#.##..###..#","#C..#......C#..#","#...#.M.....#.H#","#...##..C...#..#","################"],"puzzle":["##############","#S..#....#...#","#.#.#.##.#.#.#","#.#...#K.D.#E#","#.#####.####.#","#...B...#...C#","##############"]};
 window.AQ_TEXT = {"classroom":["[ARCADE QUEST] LEVEL UP 01 — 개발자 훈련 완료\n\n오늘 여러분은 MakeCode Arcade 개발자 훈련소를 통과했어요! 30초 동안 간식을 모으는 MONSTER SNACK HUNT를 완성하고 제출해 봅시다.\n\n■ 제출할 것\n  1. MONSTER SNACK HUNT 프로젝트 파일 (PNG)\n  2. 내가 직접 바꾼 기능 1가지 (예: 점수를 5점씩, 속도 200, 시간 20초)\n  3. 오늘 새롭게 배운 코딩 개념 1가지와 뜻\n\n■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요\n  - 내가 바꾼 기능:\n  - 바꾼 방법(어떤 블록, 어떤 숫자):\n  - 오늘 배운 코딩 개념과 뜻:\n\n■ 저장하고 제출하는 방법\n  1. 편집기 아래쪽 이름 칸에 프로젝트 이름을 영어로 쓴다 (예: DungeonEscape)\n  2. 이름 칸 옆 💾 디스크(저장) 버튼을 누른다 → 게임이 담긴 PNG 파일이 크롬북 \"다운로드\" 폴더에 저장된다\n  3. 파일 앱에서 파일 이름을 규칙대로 바꾼다: DAY02_07_DungeonEscape.png (일차_출석번호_게임이름)\n  4. 클래스룸 과제 → [추가 또는 만들기] → [파일] → 다운로드 폴더의 PNG 선택 → [제출]\n  ※ 파일 이름: DAY01_번호_MonsterSnackHunt.png\n\n■ 제출 전 체크리스트\n  □ 게임을 처음부터 실행해 30초 뒤 끝나는지 확인했다\n  □ 방향키로 몬스터가 움직이고 간식을 먹으면 점수가 오른다\n  □ 파일 이름을 DAY01_번호_MonsterSnackHunt.png 로 바꿨다\n  □ 게임 안에 내 실명이나 개인정보가 없다\n\n※ MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.\n※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요.","[ARCADE QUEST] LEVEL UP 02 — 던전 게임 출시\n\n저주받은 던전에서 열쇠 3개를 모아 탈출하는 DUNGEON ESCAPE를 출시할 시간이에요. 나만의 던전 지도로 친구들을 놀라게 해 보세요!\n\n■ 제출할 것\n  1. DUNGEON ESCAPE 프로젝트 파일 (PNG)\n  2. 나만의 던전 디자인 설명 (어디에 열쇠·몬스터·함정을 두었는지)\n  3. 게임에서 사용한 성공 조건\n  4. 해결한 오류 또는 어려웠던 점\n\n■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요\n  - 나만의 던전 디자인:\n  - 성공 조건(블록으로):\n  - 해결한 오류 / 어려웠던 점과 해결 방법:\n\n■ 저장하고 제출하는 방법\n  1. 편집기 아래쪽 이름 칸에 프로젝트 이름을 영어로 쓴다 (예: DungeonEscape)\n  2. 이름 칸 옆 💾 디스크(저장) 버튼을 누른다 → 게임이 담긴 PNG 파일이 크롬북 \"다운로드\" 폴더에 저장된다\n  3. 파일 앱에서 파일 이름을 규칙대로 바꾼다: DAY02_07_DungeonEscape.png (일차_출석번호_게임이름)\n  4. 클래스룸 과제 → [추가 또는 만들기] → [파일] → 다운로드 폴더의 PNG 선택 → [제출]\n  ※ 파일 이름: DAY02_번호_DungeonEscape.png\n\n■ 제출 전 체크리스트\n  □ 출발점에서 열쇠 3개와 탈출구까지 모두 갈 수 있다 (막힌 길 없음)\n  □ 열쇠 3개 전에는 탈출이 안 되고, 3개 후에는 승리한다\n  □ 몬스터에 닿으면 하트가 1개씩만 준다\n  □ 파일 이름 규칙을 지켰다\n\n※ MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.\n※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요.","[ARCADE QUEST] LEVEL UP 03 — 우주 슈팅 게임 출시\n\n은하를 지키는 GALAXY DEFENDER! 밸런스를 조절해 \"너무 쉽지도, 너무 어렵지도 않은\" 게임으로 완성해 봅시다.\n\n■ 제출할 것\n  1. GALAXY DEFENDER 프로젝트 파일 (PNG)\n  2. 변경한 게임 밸런스 설정 (원래 값 → 바꾼 값, 이유)\n  3. 새롭게 추가한 기능 또는 개선한 부분\n\n■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요\n  - 밸런스 변경 ① (예: 적 등장 1000ms → 800ms, 이유):\n  - 밸런스 변경 ②:\n  - 추가·개선한 기능:\n\n■ 저장하고 제출하는 방법\n  1. 편집기 아래쪽 이름 칸에 프로젝트 이름을 영어로 쓴다 (예: DungeonEscape)\n  2. 이름 칸 옆 💾 디스크(저장) 버튼을 누른다 → 게임이 담긴 PNG 파일이 크롬북 \"다운로드\" 폴더에 저장된다\n  3. 파일 앱에서 파일 이름을 규칙대로 바꾼다: DAY02_07_DungeonEscape.png (일차_출석번호_게임이름)\n  4. 클래스룸 과제 → [추가 또는 만들기] → [파일] → 다운로드 폴더의 PNG 선택 → [제출]\n  ※ 파일 이름: DAY03_번호_GalaxyDefender.png\n\n■ 제출 전 체크리스트\n  □ A 버튼으로 레이저가 위로 나간다\n  □ 적과 부딪히면 하트가 1개만 준다\n  □ 목표 점수에 도달하면 승리, 하트 0이면 패배\n  □ 친구 1명에게 플레이를 부탁해 난이도를 들어 보았다\n\n※ MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.\n※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요.","[ARCADE QUEST] LEVEL UP 04 — 나만의 게임 개발 중\n\n이제 여러분은 진짜 게임 개발자! 기획서를 쓰고 핵심 기능을 만들었어요. 지금까지의 개발 상황을 저장해 제출합니다.\n\n■ 제출할 것\n  1. 게임 기획서 (GAME DESIGN DOCUMENT)\n  2. 중간 개발 프로젝트 파일 (PNG)\n  3. 완성한 기능\n  4. 다음 시간에 구현할 기능\n\n■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요\n  - 게임 제목 / 장르:\n  - 오늘 완성한 기능:\n  - 다음 시간에 구현할 기능:\n  - 도움이 필요한 부분:\n\n■ 저장하고 제출하는 방법\n  1. 편집기 아래쪽 이름 칸에 프로젝트 이름을 영어로 쓴다 (예: DungeonEscape)\n  2. 이름 칸 옆 💾 디스크(저장) 버튼을 누른다 → 게임이 담긴 PNG 파일이 크롬북 \"다운로드\" 폴더에 저장된다\n  3. 파일 앱에서 파일 이름을 규칙대로 바꾼다: DAY02_07_DungeonEscape.png (일차_출석번호_게임이름)\n  4. 클래스룸 과제 → [추가 또는 만들기] → [파일] → 다운로드 폴더의 PNG 선택 → [제출]\n  ※ 파일 이름: DAY04_번호_MyGame_v1.png\n\n■ 제출 전 체크리스트\n  □ 기획서의 성공·실패 조건을 썼다\n  □ 템플릿을 그대로 쓰지 않고 규칙이나 기능을 1가지 이상 바꿨다\n  □ 중간 파일 이름에 _v1을 붙였다\n  □ 게임이 오류 없이 실행된다\n\n※ MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.\n※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요.","[ARCADE QUEST] FINAL QUEST — 나만의 게임 출시\n\n드디어 출시일! 테스트와 피드백으로 다듬은 나만의 게임을 세상에 내보냅니다. 5일 동안 정말 멋진 개발자였어요.\n\n■ 제출할 것\n  1. 최종 게임 프로젝트 파일 (PNG)\n  2. 게임 제목\n  3. 게임 소개 및 조작 방법\n  4. 성공 및 실패 조건\n  5. 직접 추가한 기능\n  6. 친구의 피드백과 개선한 내용\n  7. 캠프 참여 소감\n\n■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요\n  - 게임 제목:\n  - 게임 소개(2~3문장):\n  - 조작 방법:\n  - 성공 조건 / 실패 조건:\n  - 내가 직접 추가한 기능:\n  - 친구 피드백 → 내가 고친 것:\n  - 캠프 소감:\n\n■ 저장하고 제출하는 방법\n  1. 편집기 아래쪽 이름 칸에 프로젝트 이름을 영어로 쓴다 (예: DungeonEscape)\n  2. 이름 칸 옆 💾 디스크(저장) 버튼을 누른다 → 게임이 담긴 PNG 파일이 크롬북 \"다운로드\" 폴더에 저장된다\n  3. 파일 앱에서 파일 이름을 규칙대로 바꾼다: DAY02_07_DungeonEscape.png (일차_출석번호_게임이름)\n  4. 클래스룸 과제 → [추가 또는 만들기] → [파일] → 다운로드 폴더의 PNG 선택 → [제출]\n  ※ 파일 이름: DAY05_번호_게임이름_final.png\n\n■ 제출 전 체크리스트\n  □ 처음부터 끝까지 플레이해 성공·실패가 모두 정상 작동한다\n  □ 게임 안에 조작 방법 안내(타이틀 표시 등)가 있다\n  □ 친구 피드백 중 1가지 이상을 반영했다\n  □ 실명·개인정보가 없다\n  □ 파일 이름에 _final을 붙였다\n\n※ MakeCode 프로젝트는 크롬북 브라우저 저장소에만 임시 보관된다. 기기를 바꾸거나 기록이 지워지면 사라질 수 있으니, 매 차시 끝에 반드시 PNG로 저장해 클래스룸에 제출한다.\n※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요."],"gdd":"ARCADE QUEST — GAME DESIGN DOCUMENT (게임 기획서)\n이름(번호): ________   날짜: ________\n\n1. 게임 제목\n   답: \n\n2. 게임 장르 — 예: 플랫폼, RPG, 슈팅, 레이싱, 퍼즐, 2인 대전\n   답: \n\n3. 게임 세계관 — 어떤 세계? 무슨 일이 일어났나?\n   답: \n\n4. 플레이어 캐릭터 — 누구? 어떤 모습?\n   답: \n\n5. 조작 방법 — 방향키, A, B 버튼은 각각 무엇?\n   답: \n\n6. 게임 목표 — 플레이어가 해야 할 일\n   답: \n\n7. 성공 조건 — 언제 이기나? (예: 점수 20 이상)\n   답: \n\n8. 실패 조건 — 언제 지나? (예: 생명 0, 시간 0)\n   답: \n\n9. 핵심 기능 1\n   답: \n\n10. 핵심 기능 2\n   답: \n\n11. 핵심 기능 3\n   답: \n\n12. 나만의 특별한 기능 — 다른 게임에 없는 것!\n   답: \n\n13. 구현할 코딩 개념 — 예: 변수, 조건문, 반복, 충돌 이벤트, 난수, 발사체, 타일맵\n   답: \n\n14. 게임 화면 스케치 — (칸에 그리기)\n   답: \n","report":"ARCADE QUEST — GAME TEST REPORT (게임 테스트 및 상호 평가표)\n이름(번호): ________   날짜: ________\n\n1. 플레이한 게임 이름\n   답: \n\n2. 게임 규칙을 이해할 수 있는가?\n   ☆☆☆☆☆ (1~5점)\n\n3. 조작이 자연스러운가?\n   ☆☆☆☆☆ (1~5점)\n\n4. 성공 및 실패 조건이 정상 작동하는가?\n   ☆☆☆☆☆ (1~5점)\n\n5. 게임의 재미와 난이도는 적절한가?\n   ☆☆☆☆☆ (1~5점)\n\n6. 발견한 오류 — 언제, 어떻게 하면 생기나?\n   답: \n\n7. 가장 좋았던 점\n   답: \n\n8. 개선하면 좋을 점 — 친절하게 구체적으로!\n   답: \n"};
-window.AQ_RESOURCES_HTML = "<div class=\"grid2\"><div class=\"card pframe dark\"><h4>클래스룸 과제 안내문</h4><ul style=\"font-size:17px\"><li><a href=\"resources/classroom/DAY01_assignment.txt\" download>DAY 1 과제 안내문</a> <span class=\"note\">DAY01_assignment.txt</span></li><li><a href=\"resources/classroom/DAY02_assignment.txt\" download>DAY 2 과제 안내문</a> <span class=\"note\">DAY02_assignment.txt</span></li><li><a href=\"resources/classroom/DAY03_assignment.txt\" download>DAY 3 과제 안내문</a> <span class=\"note\">DAY03_assignment.txt</span></li><li><a href=\"resources/classroom/DAY04_assignment.txt\" download>DAY 4 과제 안내문</a> <span class=\"note\">DAY04_assignment.txt</span></li><li><a href=\"resources/classroom/DAY05_assignment.txt\" download>DAY 5 과제 안내문</a> <span class=\"note\">DAY05_assignment.txt</span></li></ul></div><div class=\"card pframe dark\"><h4>활동지</h4><ul style=\"font-size:17px\"><li><a href=\"resources/worksheets/GAME_DESIGN_DOCUMENT.txt\" download>게임 기획서 (텍스트)</a> <span class=\"note\">GAME_DESIGN_DOCUMENT.txt</span></li><li><a href=\"resources/worksheets/GAME_DESIGN_DOCUMENT_print.html\" download>게임 기획서 (인쇄용)</a> <span class=\"note\">GAME_DESIGN_DOCUMENT_print.html</span></li><li><a href=\"resources/worksheets/GAME_TEST_REPORT.txt\" download>게임 테스트 보고서 (텍스트)</a> <span class=\"note\">GAME_TEST_REPORT.txt</span></li><li><a href=\"resources/worksheets/GAME_TEST_REPORT_print.html\" download>게임 테스트 보고서 (인쇄용)</a> <span class=\"note\">GAME_TEST_REPORT_print.html</span></li><li><a href=\"resources/worksheets/GOOGLE_FORMS_QUESTIONS.md\" download>Google Forms 문항</a> <span class=\"note\">GOOGLE_FORMS_QUESTIONS.md</span></li><li><a href=\"resources/worksheets/CODE_CHALLENGE_student.md\" download>CODE CHALLENGE 문제지</a> <span class=\"note\">CODE_CHALLENGE_student.md</span></li></ul></div><div class=\"card pframe dark\"><h4>기초 미션</h4><ul style=\"font-size:17px\"><li><a href=\"resources/basic-missions/README.md\" download>미션 12종 설명서</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/basic-missions/M01.ts\" download>M01 정답 소스</a> <span class=\"note\">M01.ts</span></li><li><a href=\"resources/basic-missions/M02.ts\" download>M02 정답 소스</a> <span class=\"note\">M02.ts</span></li><li><a href=\"resources/basic-missions/M03.ts\" download>M03 정답 소스</a> <span class=\"note\">M03.ts</span></li><li><a href=\"resources/basic-missions/M04.ts\" download>M04 정답 소스</a> <span class=\"note\">M04.ts</span></li><li><a href=\"resources/basic-missions/M05.ts\" download>M05 정답 소스</a> <span class=\"note\">M05.ts</span></li><li><a href=\"resources/basic-missions/M06.ts\" download>M06 정답 소스</a> <span class=\"note\">M06.ts</span></li><li><a href=\"resources/basic-missions/M07.ts\" download>M07 정답 소스</a> <span class=\"note\">M07.ts</span></li><li><a href=\"resources/basic-missions/M08.ts\" download>M08 정답 소스</a> <span class=\"note\">M08.ts</span></li><li><a href=\"resources/basic-missions/M09.ts\" download>M09 정답 소스</a> <span class=\"note\">M09.ts</span></li><li><a href=\"resources/basic-missions/M10.ts\" download>M10 정답 소스</a> <span class=\"note\">M10.ts</span></li><li><a href=\"resources/basic-missions/M11.ts\" download>M11 정답 소스</a> <span class=\"note\">M11.ts</span></li><li><a href=\"resources/basic-missions/M12.ts\" download>M12 정답 소스</a> <span class=\"note\">M12.ts</span></li><li><a href=\"resources/basic-missions/MonsterSnackHunt_final.ts\" download>MONSTER SNACK HUNT 완성</a> <span class=\"note\">MonsterSnackHunt_final.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>DUNGEON ESCAPE</h4><ul style=\"font-size:17px\"><li><a href=\"resources/dungeon-escape/README.md\" download>설명서·설계도·디버깅</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_START.ts\" download>시작 프로젝트</a> <span class=\"note\">DungeonEscape_START.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_MID.ts\" download>중간 프로젝트</a> <span class=\"note\">DungeonEscape_MID.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_FINAL.ts\" download>완성 프로젝트</a> <span class=\"note\">DungeonEscape_FINAL.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_ADVANCED.ts\" download>심화 정답</a> <span class=\"note\">DungeonEscape_ADVANCED.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>GALAXY DEFENDER</h4><ul style=\"font-size:17px\"><li><a href=\"resources/galaxy-defender/README.md\" download>설명서·밸런스·디버깅</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_START.ts\" download>시작 프로젝트</a> <span class=\"note\">GalaxyDefender_START.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_MID.ts\" download>중간 프로젝트</a> <span class=\"note\">GalaxyDefender_MID.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_FINAL.ts\" download>완성 프로젝트</a> <span class=\"note\">GalaxyDefender_FINAL.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_ADVANCED.ts\" download>심화 정답</a> <span class=\"note\">GalaxyDefender_ADVANCED.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>게임 템플릿</h4><ul style=\"font-size:17px\"><li><a href=\"resources/game-templates/README.md\" download>템플릿 6종 설명서</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/game-templates/T01_PlatformAdventure.ts\" download>T01 PLATFORM ADVENTURE</a> <span class=\"note\">T01_PlatformAdventure.ts</span></li><li><a href=\"resources/game-templates/T02_MonsterRPG.ts\" download>T02 MONSTER RPG</a> <span class=\"note\">T02_MonsterRPG.ts</span></li><li><a href=\"resources/game-templates/T03_GalaxyShooter.ts\" download>T03 GALAXY SHOOTER</a> <span class=\"note\">T03_GalaxyShooter.ts</span></li><li><a href=\"resources/game-templates/T04_PixelRacer.ts\" download>T04 PIXEL RACER</a> <span class=\"note\">T04_PixelRacer.ts</span></li><li><a href=\"resources/game-templates/T05_PuzzleDungeon.ts\" download>T05 PUZZLE DUNGEON</a> <span class=\"note\">T05_PuzzleDungeon.ts</span></li><li><a href=\"resources/game-templates/T06_PixelArena.ts\" download>T06 PIXEL ARENA</a> <span class=\"note\">T06_PixelArena.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>PIXEL CODE BOOK</h4><ul style=\"font-size:17px\"><li><a href=\"resources/codebook/README.md\" download>개념 사전 30 (문서)</a> <span class=\"note\">README.md</span></li></ul></div><div class=\"card pframe dark\"><h4>교사용</h4><ul style=\"font-size:17px\"><li><a href=\"resources/lesson-plans/ALL_LESSON_PLANS.md\" download>교수학습 지도안 10차시</a> <span class=\"note\">ALL_LESSON_PLANS.md</span></li><li><a href=\"resources/teacher/TEACHER_CHECKLIST.md\" download>수업 준비 체크리스트</a> <span class=\"note\">TEACHER_CHECKLIST.md</span></li><li><a href=\"resources/teacher/DEBUG_GUIDE.md\" download>오류 해결 가이드</a> <span class=\"note\">DEBUG_GUIDE.md</span></li><li><a href=\"resources/teacher/CODE_CHALLENGE_answer_key.md\" download>퀴즈 정답·해설</a> <span class=\"note\">CODE_CHALLENGE_answer_key.md</span></li><li><a href=\"resources/teacher/ALL_ANSWERS.md\" download>전체 정답 코드</a> <span class=\"note\">ALL_ANSWERS.md</span></li></ul></div></div><p class=\"note\" style=\"margin-top:10px\">.ts 파일은 MakeCode Arcade → 새 프로젝트 → JavaScript 탭에 붙여 넣어 사용합니다. 학생 배부용 PNG 프로젝트 파일은 붙여 넣은 뒤 💾 저장으로 만들 수 있어요 (README 참고). 교사용 자료는 학생에게 링크하지 마세요.</p>";
+window.AQ_RESOURCES_HTML = "<div class=\"grid2\"><div class=\"card pframe dark\"><h4>클래스룸 과제 안내문</h4><ul style=\"font-size:17px\"><li><a href=\"resources/classroom/DAY01_assignment.txt\" download>DAY 1 과제 안내문</a> <span class=\"note\">DAY01_assignment.txt</span></li><li><a href=\"resources/classroom/DAY02_assignment.txt\" download>DAY 2 과제 안내문</a> <span class=\"note\">DAY02_assignment.txt</span></li><li><a href=\"resources/classroom/DAY03_assignment.txt\" download>DAY 3 과제 안내문</a> <span class=\"note\">DAY03_assignment.txt</span></li><li><a href=\"resources/classroom/DAY04_assignment.txt\" download>DAY 4 과제 안내문</a> <span class=\"note\">DAY04_assignment.txt</span></li><li><a href=\"resources/classroom/DAY05_assignment.txt\" download>DAY 5 과제 안내문</a> <span class=\"note\">DAY05_assignment.txt</span></li></ul></div><div class=\"card pframe dark\"><h4>활동지</h4><ul style=\"font-size:17px\"><li><a href=\"resources/worksheets/GAME_DESIGN_DOCUMENT.txt\" download>게임 기획서 (텍스트)</a> <span class=\"note\">GAME_DESIGN_DOCUMENT.txt</span></li><li><a href=\"resources/worksheets/GAME_DESIGN_DOCUMENT_print.html\" download>게임 기획서 (인쇄용)</a> <span class=\"note\">GAME_DESIGN_DOCUMENT_print.html</span></li><li><a href=\"resources/worksheets/GAME_TEST_REPORT.txt\" download>게임 테스트 보고서 (텍스트)</a> <span class=\"note\">GAME_TEST_REPORT.txt</span></li><li><a href=\"resources/worksheets/GAME_TEST_REPORT_print.html\" download>게임 테스트 보고서 (인쇄용)</a> <span class=\"note\">GAME_TEST_REPORT_print.html</span></li><li><a href=\"resources/worksheets/GOOGLE_FORMS_QUESTIONS.md\" download>Google Forms 문항</a> <span class=\"note\">GOOGLE_FORMS_QUESTIONS.md</span></li><li><a href=\"resources/worksheets/CODE_CHALLENGE_student.md\" download>CODE CHALLENGE 문제지</a> <span class=\"note\">CODE_CHALLENGE_student.md</span></li></ul></div><div class=\"card pframe dark\"><h4>기초 미션</h4><ul style=\"font-size:17px\"><li><a href=\"resources/basic-missions/README.md\" download>미션 12종 설명서</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/basic-missions/M01.ts\" download>M01 정답 소스</a> <span class=\"note\">M01.ts</span></li><li><a href=\"resources/basic-missions/M02.ts\" download>M02 정답 소스</a> <span class=\"note\">M02.ts</span></li><li><a href=\"resources/basic-missions/M03.ts\" download>M03 정답 소스</a> <span class=\"note\">M03.ts</span></li><li><a href=\"resources/basic-missions/M04.ts\" download>M04 정답 소스</a> <span class=\"note\">M04.ts</span></li><li><a href=\"resources/basic-missions/M05.ts\" download>M05 정답 소스</a> <span class=\"note\">M05.ts</span></li><li><a href=\"resources/basic-missions/M06.ts\" download>M06 정답 소스</a> <span class=\"note\">M06.ts</span></li><li><a href=\"resources/basic-missions/M07.ts\" download>M07 정답 소스</a> <span class=\"note\">M07.ts</span></li><li><a href=\"resources/basic-missions/M08.ts\" download>M08 정답 소스</a> <span class=\"note\">M08.ts</span></li><li><a href=\"resources/basic-missions/M09.ts\" download>M09 정답 소스</a> <span class=\"note\">M09.ts</span></li><li><a href=\"resources/basic-missions/M10.ts\" download>M10 정답 소스</a> <span class=\"note\">M10.ts</span></li><li><a href=\"resources/basic-missions/M11.ts\" download>M11 정답 소스</a> <span class=\"note\">M11.ts</span></li><li><a href=\"resources/basic-missions/M12.ts\" download>M12 정답 소스</a> <span class=\"note\">M12.ts</span></li><li><a href=\"resources/basic-missions/MonsterSnackHunt_final.ts\" download>MONSTER SNACK HUNT 완성</a> <span class=\"note\">MonsterSnackHunt_final.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>DUNGEON ESCAPE</h4><ul style=\"font-size:17px\"><li><a href=\"resources/dungeon-escape/README.md\" download>설명서·설계도·디버깅</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_START.ts\" download>시작 프로젝트</a> <span class=\"note\">DungeonEscape_START.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_MID.ts\" download>중간 프로젝트</a> <span class=\"note\">DungeonEscape_MID.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_FINAL.ts\" download>완성 프로젝트</a> <span class=\"note\">DungeonEscape_FINAL.ts</span></li><li><a href=\"resources/dungeon-escape/DungeonEscape_ADVANCED.ts\" download>심화 정답</a> <span class=\"note\">DungeonEscape_ADVANCED.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>GALAXY DEFENDER</h4><ul style=\"font-size:17px\"><li><a href=\"resources/galaxy-defender/README.md\" download>설명서·밸런스·디버깅</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_START.ts\" download>시작 프로젝트</a> <span class=\"note\">GalaxyDefender_START.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_MID.ts\" download>중간 프로젝트</a> <span class=\"note\">GalaxyDefender_MID.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_FINAL.ts\" download>완성 프로젝트</a> <span class=\"note\">GalaxyDefender_FINAL.ts</span></li><li><a href=\"resources/galaxy-defender/GalaxyDefender_ADVANCED.ts\" download>심화 정답</a> <span class=\"note\">GalaxyDefender_ADVANCED.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>게임 템플릿</h4><ul style=\"font-size:17px\"><li><a href=\"resources/game-templates/README.md\" download>템플릿 6종 설명서</a> <span class=\"note\">README.md</span></li><li><a href=\"resources/game-templates/T01_PlatformAdventure.ts\" download>T01 PLATFORM ADVENTURE</a> <span class=\"note\">T01_PlatformAdventure.ts</span></li><li><a href=\"resources/game-templates/T02_MonsterRPG.ts\" download>T02 MONSTER RPG</a> <span class=\"note\">T02_MonsterRPG.ts</span></li><li><a href=\"resources/game-templates/T03_GalaxyShooter.ts\" download>T03 GALAXY SHOOTER</a> <span class=\"note\">T03_GalaxyShooter.ts</span></li><li><a href=\"resources/game-templates/T04_PixelRacer.ts\" download>T04 PIXEL RACER</a> <span class=\"note\">T04_PixelRacer.ts</span></li><li><a href=\"resources/game-templates/T05_PuzzleDungeon.ts\" download>T05 PUZZLE DUNGEON</a> <span class=\"note\">T05_PuzzleDungeon.ts</span></li><li><a href=\"resources/game-templates/T06_PixelArena.ts\" download>T06 PIXEL ARENA</a> <span class=\"note\">T06_PixelArena.ts</span></li></ul></div><div class=\"card pframe dark\"><h4>PIXEL CODE BOOK</h4><ul style=\"font-size:17px\"><li><a href=\"resources/codebook/README.md\" download>개념 사전 30 (문서)</a> <span class=\"note\">README.md</span></li></ul></div><div class=\"card pframe dark\"><h4>교사용</h4><ul style=\"font-size:17px\"><li><a href=\"resources/lesson-plans/ALL_LESSON_PLANS.md\" download>교수학습 지도안 10차시</a> <span class=\"note\">ALL_LESSON_PLANS.md</span></li><li><a href=\"resources/teacher/TEACHER_CHECKLIST.md\" download>수업 준비 체크리스트</a> <span class=\"note\">TEACHER_CHECKLIST.md</span></li><li><a href=\"resources/teacher/DEBUG_GUIDE.md\" download>오류 해결 가이드</a> <span class=\"note\">DEBUG_GUIDE.md</span></li><li><a href=\"resources/teacher/CODE_CHALLENGE_answer_key.md\" download>퀴즈 정답·해설</a> <span class=\"note\">CODE_CHALLENGE_answer_key.md</span></li><li><a href=\"resources/teacher/ALL_ANSWERS.md\" download>전체 정답 코드</a> <span class=\"note\">ALL_ANSWERS.md</span></li></ul></div></div><p class=\"note\" style=\"margin-top:10px\">.ts 파일은 교사 확인용 소스입니다 (학생은 블록으로만 수업, DAY 4 템플릿만 붙여 넣기). 학생 배부용 PNG 프로젝트 파일은 붙여 넣은 뒤 💾 저장으로 만들 수 있어요 (README 참고). 교사용 자료는 학생에게 링크하지 마세요.</p>";
 
 </script>
 <script>
@@ -2299,16 +2304,16 @@ window.AQ_DAYS = [
   add({ type: 'title', day: 0, id: 'title', title: 'PRESS START' });
   add({ type: 'worldmap', day: 0, id: 'map', title: 'WORLD MAP' });
   add({ type: 'text', day: 0, id: 'camp', sec: 'CAMP GUIDE', title: '5일 동안 게임 개발자가 된다!',
-    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩 ↔ JavaScript)', '제출: Google Classroom (매일 1개 과제)'])) +
+    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
       box('RULES OF THE GUILD', ul(['미션 성공·퀴즈 정답·체크리스트 완료 → <b style="color:var(--gold)">EXP 획득</b>', '막히면 ① BLOCK GUIDE 다시 보기 → ② 짝에게 묻기 → ③ 손 들기', '매 차시 끝 5분: 💾 저장 → 클래스룸 제출', '생성형 AI는 사용하지 않아요. 내 손으로 직접 만든 게임이 진짜 실력!'], 'dark')),
     side: '<div class="inv">' + ['dev', 'slime', 'hero', 'key', 'ship', 'alien', 'boss', 'heart', 'coin', 'crystal', 'trophy', 'gamepad'].map(function (a) { return '<div class="slot">' + px(a, 56) + '</div>'; }).join('') + '</div><p class="note">이번 캠프에서 만나는 캐릭터와 아이템</p>' });
   add({ type: 'text', day: 0, id: 'howto', sec: 'HOW TO USE', title: '이 교재 사용법',
-    body: box('전자칠판 (교사)', ul(['<span class="kbd">→</span> <span class="kbd">←</span> 슬라이드 이동 · <span class="kbd">F</span> 전체 화면 · <span class="kbd">T</span> 목차 · <span class="kbd">M</span> 월드맵', '<span class="kbd">C</span> PIXEL CODE BOOK · <span class="kbd">Q</span> CODE CHALLENGE · 오른쪽 위 시계 = 활동 타이머', '정답 코드·해결 방법은 버튼을 눌러야 보여요 (수업 진행용 가림 기능)'])) +
-      box('크롬북 (학생)', ul(['클래스룸의 교재 링크로 같은 페이지 열기', '왼쪽: 교재 / 오른쪽: MakeCode (창 2개 나란히: 창 끌어서 화면 양쪽 끝에 붙이기)', '<b>⧉ 코드 복사</b> → MakeCode <b>JavaScript</b> 탭에 붙여 넣으면 정답 확인 가능', '체크리스트와 위치는 이 크롬북에만 저장(개인정보 저장 없음)'], 'dark')),
+    body: box('전자칠판 (교사)', ul(['<span class="kbd">→</span> <span class="kbd">←</span> 슬라이드 이동 · <span class="kbd">F</span> 전체 화면 · <span class="kbd">T</span> 목차 · <span class="kbd">M</span> 월드맵', '<span class="kbd">C</span> PIXEL CODE BOOK · <span class="kbd">Q</span> CODE CHALLENGE · 오른쪽 위 시계 = 활동 타이머', 'BONUS 정답·해결 방법은 버튼을 눌러야 보여요 (수업 진행용 가림 기능)'])) +
+      box('크롬북 (학생)', ul(['클래스룸의 교재 링크로 같은 페이지 열기', '왼쪽: 교재 / 오른쪽: MakeCode (창 2개 나란히: 창 끌어서 화면 양쪽 끝에 붙이기)', 'BLOCK GUIDE를 보며 MakeCode <b>블록</b>으로 직접 조립 (정답도 블록 그림으로 확인)', '체크리스트와 위치는 이 크롬북에만 저장(개인정보 저장 없음)'], 'dark')),
     side: '<div class="pframe pad center" style="gap:10px">' + px('gamepad', 120) + '<p style="font-size:22px">BLOCK GUIDE 읽는 법</p>' + blk([['^loops', '시작하면', [['~sprites', '{mySprite} 위치 설정 x (20) y (100)'], ['!sprites', '{mySprite} 화면에 머무르기 기능 <켜기>']]]]) + '<p class="note">흐린 블록 = 이미 있는 블록<br>금색 테두리 NEW = 이번에 넣을 블록</p></div>' });
   add({ type: 'text', day: 0, id: 'tour', sec: 'MAKECODE TOUR', title: 'MakeCode Arcade 화면 둘러보기',
     body: '<div class="grid2">' + [['① 시뮬레이터', '왼쪽 게임기. 블록을 바꾸면 자동으로 다시 실행. 화면 클릭 후 키보드로 조작 (방향키/WASD, A=스페이스, B=엔터)'], ['② 블록 카테고리', '스프라이트(파랑), 컨트롤러(주황), 게임(보라), 장면(남색), 정보(분홍), 반복(초록), 논리(하늘), 변수(빨강), 계산(보라)…'],
-      ['③ 작업 공간', '블록을 끌어다 조립하는 곳. "시작하면" 블록 안에 끼운 블록만 처음에 실행'], ['④ 블록 ↔ JavaScript', '위쪽 탭으로 전환. 교재의 정답 코드는 JavaScript 탭에 붙여 넣기'],
+      ['③ 작업 공간', '블록을 끌어다 조립하는 곳. "시작하면" 블록 안에 끼운 블록만 처음에 실행'], ['④ 블록 탭', '위쪽 탭이 <b>블록</b>인지 확인! 우리 캠프는 블록으로만 만들어요 (JavaScript 탭은 쓰지 않아요)'],
       ['⑤ 저장 💾', '아래 이름 칸 + 디스크 버튼 → 게임이 들어 있는 PNG 파일 다운로드'], ['⑥ 홈 → 가져오기', '저장한 PNG를 다시 불러와 이어서 만들기']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
     side: box('카테고리 색 = 블록 색', '<div class="row" style="flex-wrap:wrap;gap:8px">' + ['sprites', 'controller', 'game', 'music', 'scene', 'info', 'loops', 'logic', 'variables', 'math'].map(function (c) { return window.AQ_catChip(c); }).join('') + '</div><p class="note" style="margin-top:10px">교재 BLOCK GUIDE의 색 칩을 보고 같은 색 카테고리를 여세요. 함수·배열·이미지는 [고급] 아래에 있어요.</p><p style="margin-top:12px"><a class="pbtn sky" href="https://arcade.makecode.com/" target="_blank" rel="noopener">arcade.makecode.com 열기 ↗</a></p>', 'dark') });
   add({ type: 'text', day: 0, id: 'savehow', sec: 'SAVE POINT', title: '저장 · 불러오기 · 제출 약속',
@@ -2394,7 +2399,7 @@ window.AQ_DAYS = [
     side: '<div class="pframe pad center" style="gap:10px"><div class="row" style="gap:6px">' + px('key', 64) + px('key', 64) + px('key', 64) + '</div><div class="big" style="color:var(--gold)">keyCount = 3</div><div class="row" style="gap:8px;align-items:center">' + px('hero', 72) + '<span class="vs">→</span>' + px('exit', 72) + '</div><p>3개 이상이면 → <b class="good">탈출!</b><br>아니면 → "Find 3 keys!"</p></div>' });
   for (n = 6; n <= 9; n++) add({ type: 'step', day: 2, lv: 4, game: 'dungeon', n: n, exp: 50, title: 'STEP ' + n + ' ' + window.AQ_DUNGEON.steps[n - 1].t,
     rt: { 6: '열쇠 자리(이끼 바닥) 3곳에 황금 열쇠가 나타난다.', 7: '열쇠를 주우면 사라지고 점수 +100.', 8: '열쇠가 부족하면 말풍선, 3개면 YOU WIN!', 9: '해골이 쫓아오고 닿으면 하트 -1(1초 무적). 120초 제한.' }[n] });
-  add({ type: 'fullcode', day: 2, lv: 4, id: 'l4full', title: 'DUNGEON ESCAPE 최종 완성 코드', file: 'dungeon-escape/DungeonEscape_FINAL.ts', treeKey: 'dungeon', note: 'START(맵·캐릭터) → MID(열쇠 수집까지) → FINAL 단계별 파일은 자료실에서 받을 수 있어요. 코드의 타일맵 데이터는 블록 화면에서 회색 블록으로 보이므로, 블록 수업에서는 타일맵 편집기로 직접 그리세요.' });
+  add({ type: 'fullcode', day: 2, lv: 4, id: 'l4full', title: 'DUNGEON ESCAPE 최종 완성 블록', file: 'dungeon-escape/DungeonEscape_FINAL.ts', treeKey: 'dungeon', note: '타일맵은 MAP BLUEPRINT를 보며 타일맵 편집기로 직접 그려요. 블록은 위에서 아래로 차례대로 조립!' });
   add({ type: 'challenge', day: 2, lv: 4, id: 'l4ch', game: 'dungeon', title: 'CHALLENGE — 심화 과제 7종', file: 'dungeon-escape/DungeonEscape_ADVANCED.ts', play: 'DUNGEON_ADV' });
   add({ type: 'debug', day: 2, lv: 4, id: 'l4d', game: 'dungeon', title: 'DEBUG LAB — 던전 오류 해결' });
   add({ type: 'build', day: 2, lv: 4, id: 'l4test', title: 'PLAY TEST — 친구 던전 탈출하기', min: 5, timer: 5,
@@ -2430,9 +2435,9 @@ window.AQ_DAYS = [
   add({ type: 'step', day: 3, lv: 6, game: 'galaxy', n: 11, exp: 50, title: 'STEP 11 승리 및 실패 조건', rt: '20점이면 YOU WIN!, 하트 0이면 GAME OVER.' });
   add({ type: 'mission', day: 3, lv: 6, m: 'M12', exp: 120, title: 'M12 목표 점수에 도달하면 승리' });
   add({ type: 'widget', day: 3, lv: 6, id: 'l6bal', sec: 'BALANCE LAB', title: '게임 밸런스 실험실', widget: 'balance',
-    body: '<p>숫자 5개를 바꾸고 직접 플레이해 보세요. <b>적 등장 주기를 줄이면? 체력을 늘리면?</b> 오른쪽 코드가 MakeCode의 어느 숫자인지 바로 보여 줘요. (이 화면은 개념 체험용 HTML 체험판이에요)</p>' });
+    body: '<p>숫자 5개를 바꾸고 직접 플레이해 보세요. <b>적 등장 주기를 줄이면? 체력을 늘리면?</b> 오른쪽 블록이 MakeCode의 어느 숫자인지 바로 보여 줘요. (이 화면은 개념 체험용 HTML 체험판이에요)</p>' });
   add({ type: 'step', day: 3, lv: 6, game: 'galaxy', n: 12, exp: 50, title: 'STEP 12 게임 밸런스 조정', rt: '내가 정한 숫자로 난이도가 바뀐다. 친구에게 난이도를 물어보자.' });
-  add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 코드', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 표시 주석이 밸런스 숫자입니다. START(이동까지) → MID(격추까지) → FINAL 파일은 자료실에 있어요.' });
+  add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 블록', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 밸런스 숫자(속도·생성 간격·생명)를 바꿔 가며 난이도를 맞춰 보세요.' });
   add({ type: 'challenge', day: 3, lv: 6, id: 'l6ch', game: 'galaxy', title: 'CHALLENGE — 심화 과제 7종', file: 'galaxy-defender/GalaxyDefender_ADVANCED.ts', play: 'GALAXY_ADV' });
   add({ type: 'debug', day: 3, lv: 6, id: 'l6d', game: 'galaxy', title: 'DEBUG LAB — 슈팅 게임 오류 해결' });
   add({ type: 'clear', day: 3, lv: 6, id: 'l6clear', exp: 200, quiz: [14, 15, 16, 17, 19], checks: ['레이저로 적을 맞히면 점수가 오른다', '부딪히면 체력이 1만 줄어든다', '20점 승리 / 체력 0 패배가 작동한다', '밸런스 숫자를 2개 이상 바꿨다'], title: 'LEVEL 06 CLEAR' });
@@ -2452,7 +2457,7 @@ window.AQ_DAYS = [
     side: '<div class="pframe pad center" style="gap:10px">' + px('scroll', 110) + '<p style="font-size:22px">너무 큰 게임은 NO!<br><b style="color:var(--gold)">40분 안에 핵심이 돌아가는</b><br>작은 게임부터</p></div>', timer: 10 });
   add({ type: 'form', day: 4, lv: 7, id: 'l7gdd', form: 'gdd', title: 'GAME DESIGN DOCUMENT', timer: 10 });
   add({ type: 'build', day: 4, lv: 7, id: 'l7b', title: 'BUILD TIME — 템플릿 + 내 캐릭터', min: 15, timer: 15,
-    tasks: ['템플릿의 ⧉ 엔진 코드 복사 → MakeCode 새 프로젝트 → JavaScript 탭에 붙여넣기', '블록 탭으로 돌아와 구조 살펴보기', '주인공 그림을 내 캐릭터로 다시 그리기', '적·아이템 그림 바꾸기', '처음부터 만들고 싶으면: 기획서의 핵심 기능 1부터 블록으로'],
+    tasks: ['템플릿의 ⧉ 엔진 코드 복사 → MakeCode 새 프로젝트 → 위쪽 JavaScript 탭에 붙여넣기 (이때 한 번만!)', '바로 블록 탭으로 돌아와 블록 구조 살펴보기 — 이후는 블록으로만 수정', '주인공 그림을 내 캐릭터로 다시 그리기', '적·아이템 그림 바꾸기', '처음부터 만들고 싶으면: 기획서의 핵심 기능 1부터 블록으로'],
     hint: '템플릿의 타일맵은 블록 화면에서 회색 블록으로 보여요. 맵을 바꾸려면 "타일 맵 설정" 블록을 새로 넣고 직접 그리면 돼요.' });
   add({ type: 'break', day: 4, id: 'd4break', title: '쉬는 시간', timer: 10 });
   add({ type: 'level', day: 4, lv: 8, id: 'l8', title: 'LEVEL 08 시작', npc: 'robot', speaker: '함장 로봇 B-07', art: 'hammer',
@@ -2461,7 +2466,7 @@ window.AQ_DAYS = [
   add({ type: 'text', day: 4, lv: 8, id: 'l8loop', sec: 'DEV LOOP — 개발 루틴', title: '만들기 → 실행 → 고치기 → 저장',
     body: '<div class="row" style="gap:14px;align-items:center;justify-content:center;margin:10px 0">' + [['hammer', '① 기능 1개 만들기'], ['gamepad', '② 바로 실행'], ['bug', '③ 버그 고치기'], ['disk', '④ 💾 저장']].map(function (x, i) { return (i ? '<span class="vs">→</span>' : '') + '<div class="pframe pad center" style="width:220px;gap:8px">' + px(x[0], 80) + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
       box('REMIX RULE — 꼭 지키기', ul(['템플릿을 쓴 경우 <b>규칙 1가지 이상 변경</b> 또는 <b>새 기능 1가지 이상 추가</b>', '바꾼 내용은 클래스룸 과제에 적기 ("무엇을 → 어떻게")', '추천 추가 기능: 타이틀 화면, 효과음, 회복 아이템, 제한 시간, 보스, 2단계 스테이지']), 'gold'),
-    side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 코드 예제 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
+    side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 실행 결과 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
   add({ type: 'build', day: 4, lv: 8, id: 'l8b', title: 'BUILD TIME — 핵심 시스템 구현', min: 25, timer: 25,
     tasks: ['핵심 기능 1 구현 + 실행 확인', '핵심 기능 2 구현 + 실행 확인', '핵심 기능 3 구현 + 실행 확인', '성공 조건 작동', '실패 조건 작동', '나만의 특별한 기능 (시간이 되면)'],
     hint: '10분마다 💾 저장! 한 번에 여러 개를 바꾸지 말고 하나 바꾸고 실행하세요. 오류가 나면 마지막에 바꾼 블록부터 의심!' });
@@ -2491,7 +2496,7 @@ window.AQ_DAYS = [
   add({ type: 'goals', day: 5, lv: 10, id: 'l10g', title: '학습 목표' });
   add({ type: 'build', day: 5, lv: 10, id: 'l10gal', title: 'GAME GALLERY — 상호 체험', min: 15, timer: 15,
     tasks: ['내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
-    hint: '체험 규칙: 다른 사람의 코드를 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
+    hint: '체험 규칙: 다른 사람의 블록을 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
   add({ type: 'text', day: 5, lv: 10, id: 'l10pres', sec: 'PRESENTATION — 대표 개발자 발표', title: '1분 발표 템플릿',
     body: box('발표 순서', '<ol class="gsteps" style="font-size:24px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
     side: box('CODE CHALLENGE 20', '<p>내 게임의 성공 조건을 알고리즘(순서)으로 설명하기</p><button class="pbtn lav" data-open="quiz">퀴즈 열기</button>', 'dark') + timerBox10(), timer: 10 });
@@ -2548,7 +2553,7 @@ window.AQ_DAYS = [
    정답은 사용자가 보기를 고르거나 [정답 보기]를 누르기 전에는 화면에 표시되지 않는다.
    (수업 진행용 표시 제어일 뿐, 보안 기능이 아니다: 정답 데이터는 content/quiz.js 에 들어 있다.) */
 (function () {
-  var TYPE = { mc: '객관식', predict: '결과 예측', fill: '빈칸 채우기', order: '실행 순서 배열', bug: '잘못된 코드 찾기', rule: '게임 규칙 변경', essay: '서술형' };
+  var TYPE = { mc: '객관식', predict: '결과 예측', fill: '빈칸 채우기', order: '실행 순서 배열', bug: '잘못된 블록 찾기', rule: '게임 규칙 변경', essay: '서술형' };
   var LETTER = ['A', 'B', 'C', 'D', 'E'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shuffle(a, seed) { a = a.slice(); var s = seed || 7; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -2652,9 +2657,9 @@ window.AQ_DAYS = [
     host.innerHTML = '<div class="game-box"><div class="cvh"></div><div class="gctl"><span>화면을 클릭하면 슬라임이 그 좌표로 이동해요.</span></div>' +
       '<div class="slider-row"><span>x (0~160)</span><input type="range" min="0" max="160" value="80" class="sx"><output class="ox">80</output></div>' +
       '<div class="slider-row"><span>y (0~120)</span><input type="range" min="0" max="120" value="60" class="sy"><output class="oy">60</output></div>' +
-      '<pre class="code" style="flex:none;font-size:18px" class="cd"></pre></div>';
+      '<div class="wblk"></div></div>';
     var r = cv(host.querySelector('.cvh'), W, H), c = r[0], g = r[1], slime = art('slime');
-    var sx = host.querySelector('.sx'), sy = host.querySelector('.sy'), pre = host.querySelector('pre');
+    var sx = host.querySelector('.sx'), sy = host.querySelector('.sy'), pre = host.querySelector('.wblk');
     function draw() {
       var x = +sx.value, y = +sy.value;
       host.querySelector('.ox').textContent = x; host.querySelector('.oy').textContent = y;
@@ -2663,7 +2668,7 @@ window.AQ_DAYS = [
       g.fillText('(0,0)', 1, 7); g.fillText('(160,120)', 122, 117); g.fillText('x →', 140, 7); g.fillText('y ↓', 1, 116);
       g.fillStyle = 'rgba(255,33,33,.6)'; g.fillRect(x, 0, 1, H); g.fillRect(0, y, W, 1);
       g.drawImage(slime, Math.round(x - 8), Math.round(y - 8));
-      pre.innerHTML = window.AQ_highlight('mySprite.setPosition(' + x + ', ' + y + ')');
+      pre.innerHTML = window.AQ_renderBlocks([['sprites', '{mySprite} 위치 설정 x (' + x + ') y (' + y + ')']]);
     }
     sx.oninput = sy.oninput = draw;
     c.onclick = function (e) { var b = c.getBoundingClientRect(); sx.value = Math.round((e.clientX - b.left) / b.width * W); sy.value = Math.round((e.clientY - b.top) / b.height * H); draw(); };
@@ -2674,11 +2679,11 @@ window.AQ_DAYS = [
     host.innerHTML = '<div class="game-box"><div class="cvh"></div>' +
       '<div class="slider-row"><span>vx (좌우)</span><input type="range" min="-150" max="150" value="0" class="vx"><output class="ox">0</output></div>' +
       '<div class="slider-row"><span>vy (상하)</span><input type="range" min="-150" max="150" value="50" class="vy"><output class="oy">50</output></div>' +
-      '<pre class="code" style="flex:none;font-size:18px"></pre></div>';
+      '<div class="wblk"></div></div>';
     var r = cv(host.querySelector('.cvh'), W, H), g = r[1], img = art('alien');
-    var vx = host.querySelector('.vx'), vy = host.querySelector('.vy'), pre = host.querySelector('pre');
+    var vx = host.querySelector('.vx'), vy = host.querySelector('.vy'), pre = host.querySelector('.wblk');
     var x = 80, y = 60;
-    function upd() { host.querySelector('.ox').textContent = vx.value; host.querySelector('.oy').textContent = vy.value; pre.innerHTML = window.AQ_highlight('enemy.setVelocity(' + vx.value + ', ' + vy.value + ')  // 1초에 x ' + vx.value + ', y ' + vy.value + ' 픽셀'); }
+    function upd() { host.querySelector('.ox').textContent = vx.value; host.querySelector('.oy').textContent = vy.value; pre.innerHTML = window.AQ_renderBlocks([['sprites', '{enemy} 속도 설정 vx (' + vx.value + ') vy (' + vy.value + ')']]) + '<p class="note" style="margin:4px 0 0">1초에 x ' + vx.value + ', y ' + vy.value + ' 픽셀 이동</p>'; }
     vx.oninput = vy.oninput = upd; upd();
     loop(function (dt) {
       x += vx.value * dt; y += vy.value * dt;
@@ -2754,7 +2759,7 @@ window.AQ_DAYS = [
     host.innerHTML = '<div class="row" style="gap:20px"><div class="col f3 game-box"><div class="cvh" style="position:relative"></div>' +
       '<div class="gctl"><span class="preview-badge">HTML 체험판</span><span>←→↑↓ 이동 · 스페이스 발사 (화면 클릭 후)</span><button class="pbtn small sky st">▶ 시작 / 다시</button><button class="pbtn small ghost df">기본값</button></div></div>' +
       '<div class="col f2"><div class="sl"></div><div class="panel-title">예상 난이도</div><div class="diff-meter">' + '<i></i>'.repeat(10) + '</div><div class="dtx note"></div>' +
-      '<pre class="code" style="flex:none;font-size:15px;line-height:1.45"></pre></div></div>';
+      '<div class="wblk"></div></div></div>';
     var sl = host.querySelector('.sl');
     S.forEach(function (s) {
       var d = document.createElement('div'); d.className = 'slider-row';
@@ -2768,7 +2773,7 @@ window.AQ_DAYS = [
       var n = Math.max(1, Math.min(10, Math.round(d)));
       host.querySelectorAll('.diff-meter i').forEach(function (i, k) { i.className = k < n ? 'on' : ''; });
       host.querySelector('.dtx').textContent = n <= 3 ? '쉬움 — 초보자도 쉽게 이길 수 있어요' : n <= 6 ? '적당함 — 집중하면 이길 수 있어요' : n <= 8 ? '어려움 — 연습이 필요해요' : '매우 어려움 — 거의 불가능할 수도!';
-      host.querySelector('pre').innerHTML = window.AQ_highlight('controller.moveSprite(ship, ' + P.speed + ', ' + P.speed + ')\ninfo.setLife(' + P.life + ')\ngame.onUpdateInterval(' + P.spawn + ', function () {\n    enemy.setVelocity(0, ' + P.enemy + ')\n})\nif (info.score() >= ' + P.goal + ') {\n    game.gameOver(true)\n}');
+      host.querySelector('.wblk').innerHTML = window.AQ_renderBlocks([['controller', '{ship} 를 버튼으로 이동, vx (' + P.speed + ') vy (' + P.speed + ')'], ['info', '생명치 정하기 (' + P.life + ')'], ['^game', '게임 업데이트하기 시간 <' + P.spawn + '> ms', [['sprites', '{enemy} 속도 설정 vx (0) vy (' + P.enemy + ')']]], ['logic', '만약 ⟪logic|«info|현재 점수» <≥> (' + P.goal + ')⟫ 이면', [['game', '게임 오버 <승리>']]]], 's');
     }
     meter();
     var r = cv(host.querySelector('.cvh'), W, H), c = r[0], g = r[1]; c.tabIndex = 0;
@@ -2941,15 +2946,14 @@ window.AQ_DAYS = [
     // o: {qno, title, path, npc, tree, guide, shot, resultText, bonus, bonusAns, file, hl}
     return '<div class="slide" data-day="' + s.day + '" style="gap:14px">' + kick(s, o.head) +
       '<div class="quest-head pframe">' + img(o.npc || 'dev', 84, 'npc') + '<div class="f1"><div class="qno">' + o.qno + '</div><div class="qtitle">' + esc(o.title) + '</div><div class="qpath">' + esc(o.path) + '</div></div>' +
-      '<div class="col" style="gap:8px;align-items:flex-end"><button class="pbtn small sky" data-show-code>⟨/⟩ 정답 코드</button>' + (o.extra || '') + '</div></div>' +
+      '<div class="col" style="gap:8px;align-items:flex-end">' + (o.extra || '') + '</div></div>' +
       '<div class="row quest-body"><div class="col f3" style="min-height:0"><div class="pframe dark pad f1" style="overflow:auto;min-height:0"><div class="panel-title">BLOCK GUIDE<span class="grow"></span><span class="note" style="font-family:var(--font-body)">금색 테두리 = 새로 넣는 블록</span></div>' +
       '<div class="row" style="gap:18px;align-items:flex-start"><div class="f1" style="min-width:0">' + window.AQ_renderBlocks(o.tree) + '</div><div style="flex:0 0 40%">' + window.AQ_renderGuide(o.guide) + '</div></div></div></div>' +
       '<div class="col f2" style="min-height:0"><div class="pframe dark pad"><div class="result-hud"><span>RESULT</span><span>' + (o.hud || '') + '</span></div>' +
       (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:18px">실행 화면은 직접 확인!</div>') +
       '<div class="screen-cap">' + esc(o.resultText || '') + '</div></div>' + (o.side || '') + '</div></div>' +
       (o.bonus ? bonusBox(o.bonus, o.bonusAns) : '') + foot(s) +
-      '<div class="code-drawer" hidden style="position:absolute;inset:150px 56px 60px;z-index:8;display:flex;flex-direction:column"><div class="pframe" style="flex:1;display:flex;flex-direction:column;padding:12px;min-height:0;background:#1b1c35">' +
-      '<div class="row" style="align-items:center;margin-bottom:8px"><div class="panel-title f1" style="margin:0">ANSWER CODE — 정답 JavaScript (노란 줄 = 이번에 추가)</div><button class="pbtn small coral" data-show-code>닫기 ✕</button></div>' + codePanel(o.file, { hl: o.hl }) + '</div></div></div>';
+      '</div>';
   }
   R.mission = function (s) {
     var m = MIS[s.m];
@@ -2968,9 +2972,9 @@ window.AQ_DAYS = [
       bonus: s.bonus || null });
   };
   R.fullcode = function (s) {
-    return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'COMPLETE SOURCE — 전체 블록과 코드') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
-      '<div class="col f1 pframe dark pad" style="overflow:auto;min-height:0">' + ((s.tree || window.AQ_FULLTREES[s.treeKey]) ? window.AQ_renderBlocks(s.tree || window.AQ_FULLTREES[s.treeKey], 's') : '') + (s.note ? '<p class="note" style="margin-top:12px">' + s.note + '</p>' : '') + '</div>' +
-      '<div class="col f1" style="min-height:0">' + codePanel(s.file, { cls: 'code-small' }) + '</div></div>' + foot(s) + '</div>';
+    return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'COMPLETE BLOCKS — 전체 블록 구조') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
+      '<div class="col f1 pframe dark pad fullblocks" style="overflow:auto;min-height:0">' + ((s.tree || window.AQ_FULLTREES[s.treeKey]) ? window.AQ_renderBlocks(s.tree || window.AQ_FULLTREES[s.treeKey], 's') : '') + (s.note ? '<p class="note" style="margin-top:12px">' + s.note + '</p>' : '') + '</div>' +
+      '</div>' + foot(s) + '</div>';
   };
   R.blueprint = function (s) {
     var G = GAMES.dungeon, M = window.AQ_MAPS[s.map || 'dungeon'];
@@ -2990,7 +2994,7 @@ window.AQ_DAYS = [
     var list = s.items || (GAMES[s.game] ? GAMES[s.game].advanced : []);
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'CHALLENGE — 추가 미션') + '<h2>' + esc(s.title) + '</h2><div class="grid3 f1" style="align-content:start">' +
       list.map(function (a) { return '<div class="card pframe dark"><h4>' + esc(a.id) + ' ' + esc(a.t) + ' <span style="float:right;color:var(--gold)">' + (a.lv || '') + '</span></h4><p>' + esc(a.d) + '</p></div>'; }).join('') + '</div>' +
-      (s.file ? '<div class="row" style="gap:10px;align-items:center"><span class="note">정답 모음(모두 컴파일·실행 검증):</span><button class="pbtn small sky" data-copy="' + s.file + '">⧉ 정답 코드 복사</button><a class="pbtn small ghost" href="resources/' + s.file + '" download>⬇ .ts</a>' + (s.play ? playBtn(s.play, '정답 게임 플레이') : '') + '</div>' : '') + foot(s) + '</div>';
+      (s.file ? '<div class="row" style="gap:10px;align-items:center"><span class="note">힌트: 필요한 블록은 PIXEL CODE BOOK(C 키)에서 찾아보세요.</span>' + (s.play ? playBtn(s.play, '정답 게임 플레이') : '') + '</div>' : '') + foot(s) + '</div>';
   };
   R.debug = function (s) {
     var list = s.items || GAMES[s.game].debug;
@@ -3118,7 +3122,7 @@ window.AQ_DAYS = [
       var file = 'codebook/G' + String(g.no).padStart(2, '0') + '_' + g.en.replace(/[^A-Za-z]+/g, '') + '.ts';
       $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:20px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
         '<div class="sec">뜻</div><p>' + esc(g.desc) + '</p><div class="sec">게임에서는 이렇게!</div><p>' + esc(g.use) + '</p><div class="sec">MakeCode 블록</div>' + window.AQ_renderBlocks(g.tree, 's') +
-        '<div class="sec">JavaScript 예제</div>' + codePanel(file, { style: 'flex:none' }) + '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
+        '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
     },
     fit: function () {
       var st = $('#stage'), host = $('#slideHost');
@@ -3194,7 +3198,7 @@ window.AQ_DAYS = [
       this.overlay('playOverlay', true);
     },
     copy: function (text, msg) {
-      function ok() { App.toast(msg || '복사했어요! MakeCode의 JavaScript 탭에 붙여 넣으세요.'); }
+      function ok() { App.toast(msg || '복사했어요! 템플릿 시작 코드만 JavaScript 탭에 붙여 넣고, 바로 블록 탭으로 돌아가세요.'); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
       function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { App.toast('복사 실패: 코드를 직접 선택해 복사하세요.'); } t.remove(); }
     },
@@ -3218,7 +3222,7 @@ window.AQ_DAYS = [
           return;
         }
       }
-      var t = e.target.closest('[data-goto],[data-go],[data-copy],[data-copy-text],[data-reveal],[data-show-code],[data-play],[data-timer],[data-open],[data-close],[data-cb],[data-cbcat],[data-qpick],[data-tpl-tab],[data-toggle-next],[data-print],[data-act]');
+      var t = e.target.closest('[data-goto],[data-go],[data-copy],[data-copy-text],[data-reveal],[data-play],[data-timer],[data-open],[data-close],[data-cb],[data-cbcat],[data-qpick],[data-tpl-tab],[data-toggle-next],[data-print],[data-act]');
       if (!t) return;
       var a;
       if ((a = t.getAttribute('data-goto')) != null) { this.overlay(null, false); if (t.hasAttribute('data-tpl')) SL[+a].cur = +t.getAttribute('data-tpl'); this.go(+a); return; }
@@ -3226,7 +3230,6 @@ window.AQ_DAYS = [
       if ((a = t.getAttribute('data-copy'))) { this.copy(code(a)); return; }
       if ((a = t.getAttribute('data-copy-text'))) { this.copy(this.textFor(a), '복사했어요! 클래스룸/구글 문서에 붙여 넣으세요.'); return; }
       if (t.hasAttribute('data-reveal')) { t.closest('.reveal').classList.add('open'); return; }
-      if (t.hasAttribute('data-show-code')) { var d = $('.code-drawer'); if (d) d.hidden = !d.hidden; return; }
       if (t.hasAttribute('data-toggle-next')) { var n = t.nextElementSibling; n.hidden = !n.hidden; return; }
       if ((a = t.getAttribute('data-play'))) { this.play(a); return; }
       if ((a = t.getAttribute('data-timer'))) {

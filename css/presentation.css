@@ -344,3 +344,8 @@ body.flow .slide .f1, body.flow .slide .f2, body.flow .slide .f3, body.flow .que
 body.flow .slide [style*="min-height:0"], body.flow .slide .col { min-height: auto !important; }
 body.flow .slide [style*="overflow:auto"] { overflow: visible !important; }
 body.flow .quest-body .screen { max-height: none; width: 100%; }
+
+/* 전체 완성 블록: 블록 묶음을 2단으로 배치 (JavaScript 패널 제거 후) */
+.fullblocks > .blocks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 28px; align-items: start; }
+.fullblocks > .blocks > * { justify-self: start; max-width: 100%; margin: 0 !important; }
+body.flow .fullblocks > .blocks { grid-template-columns: 1fr; }

@@ -38,7 +38,7 @@
     ▪ mySprite 에 스프라이트 [그림:slime] 종류 [Player▾] 저장   〔변수〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M01.ts`)
+### 교사용 정답 소스 (`basic-missions/M01.ts`)
 ```typescript
 scene.setBackgroundColor(9)
 let mySprite = sprites.create(img`
@@ -98,7 +98,7 @@ let mySprite = sprites.create(img`
     ▪ mySprite 를 버튼으로 이동,   〔컨트롤러〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M02.ts`)
+### 교사용 정답 소스 (`basic-missions/M02.ts`)
 ```typescript
 scene.setBackgroundColor(9)
 let mySprite = sprites.create(img`
@@ -157,7 +157,7 @@ controller.moveSprite(mySprite)
     ▪ mySprite 를 버튼으로 이동, vx (150) vy (150)   〔컨트롤러〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M03.ts`)
+### 교사용 정답 소스 (`basic-missions/M03.ts`)
 ```typescript
 scene.setBackgroundColor(9)
 let mySprite = sprites.create(img`
@@ -216,7 +216,7 @@ controller.moveSprite(mySprite, 150, 150)
     ▪ mySprite 위치 설정 x (20) y (100)   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M04.ts`)
+### 교사용 정답 소스 (`basic-missions/M04.ts`)
 ```typescript
 scene.setBackgroundColor(9)
 let mySprite = sprites.create(img`
@@ -276,7 +276,7 @@ mySprite.setPosition(20, 100)
     ▪ mySprite 화면에 머무르기 기능 [켜기▾]   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M05.ts`)
+### 교사용 정답 소스 (`basic-missions/M05.ts`)
 ```typescript
 scene.setBackgroundColor(9)
 let mySprite = sprites.create(img`
@@ -341,7 +341,7 @@ mySprite.setStayInScreen(true)
     ▪ snack 위치 설정 x (120) y (30)   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M06.ts`)
+### 교사용 정답 소스 (`basic-missions/M06.ts`)
 ```typescript
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     sprites.destroy(otherSprite)
@@ -407,7 +407,7 @@ snack.setPosition(120, 30)
     ▪ 점수 변화 값 (1)   〔정보〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M07.ts`)
+### 교사용 정답 소스 (`basic-missions/M07.ts`)
 ```typescript
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     sprites.destroy(otherSprite)
@@ -475,7 +475,7 @@ snack.setPosition(120, 30)
     ▪ otherSprite 위치 설정 x (10) 부터 (150) 까지의 정수 랜덤값 y (10) 부터 (110) 까지의 정수 랜덤값   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M08.ts`)
+### 교사용 정답 소스 (`basic-missions/M08.ts`)
 ```typescript
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     info.changeScoreBy(1)
@@ -545,7 +545,7 @@ snack.setPosition(randint(10, 150), randint(10, 110))
     ▪ 카운트다운 시작 (30) (s)   〔정보〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M09.ts`)
+### 교사용 정답 소스 (`basic-missions/M09.ts`)
 ```typescript
 info.onCountdownEnd(function () {
     game.gameOver(true)
@@ -627,7 +627,7 @@ info.startCountdown(30)
     ▪ ghost 가 mySprite 를 추적 속도 (30)   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M10.ts`)
+### 교사용 정답 소스 (`basic-missions/M10.ts`)
 ```typescript
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
     info.changeLifeBy(-1)
@@ -732,7 +732,7 @@ ghost.follow(mySprite, 30)
     ▪ otherSprite 위치 설정 x (10) 부터 (150) 까지의 정수 랜덤값 y (20)   〔스프라이트〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M11.ts`)
+### 교사용 정답 소스 (`basic-missions/M11.ts`)
 ```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     laser = sprites.createProjectileFromSprite(img`
@@ -827,7 +827,7 @@ B 버튼을 누르면 레이저 2발이 대각선(vx -50, 50)으로 나가게 �
         ▪ 게임 오버 [승리▾]   〔게임〕  ← NEW
 ```
 
-### 정답 JavaScript (`basic-missions/M12.ts`)
+### 교사용 정답 소스 (`basic-missions/M12.ts`)
 ```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     laser = sprites.createProjectileFromSprite(img`

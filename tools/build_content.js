@@ -92,7 +92,7 @@ wr(`${RES}/lesson-plans/ALL_LESSON_PLANS.md`, allPlans);
 let md = '# 기초 코딩 미션 12종 (문제 · 블록 · 정답 · 해설)\n\n모든 정답 코드는 pxt-arcade 4.2.1 컴파일러로 컴파일·블록 변환을 검증했고, 실행 화면은 공식 Arcade 시뮬레이터 런타임으로 캡처했습니다.\n\n| 번호 | 미션 | 핵심 학습 요소 | 구분 | 차시 |\n|---|---|---|---|---|\n';
 W.AQ_MISSIONS.forEach(m => md += `| ${String(m.no).padStart(2, '0')} | ${m.title} | ${m.key} | ${m.tier === 'core' ? '필수(DAY 1)' : '심화(DAY 3 / 빠른 학습자)'} | LEVEL ${String(m.level).padStart(2, '0')} |\n`);
 W.AQ_MISSIONS.forEach(m => {
-  md += `\n---\n\n## MISSION ${String(m.no).padStart(2, '0')}. ${m.title} — ${m.en}\n\n- **학습 목표**: ${m.goal}\n- **학생용 문제**: ${m.problem}\n- **필요한 블록 위치**: ${m.path}\n- **실행 화면**: ../../assets/images/sim/${m.result}.png\n\n### 블록 배치 순서\n${guideText(m.guide).replace(/<[^>]+>/g, '')}\n\n### 블록 구조\n\`\`\`text\n${treeText(m.tree)}\`\`\`\n\n### 정답 JavaScript (\`${m.code}\`)\n${fence(CODE[m.code])}\n\n### 실행 결과\n${m.resultText}\n\n### 흔히 발생하는 오류\n${m.errors.map(e => `- **${e.bug}** → ${e.fix}`).join('\n')}\n\n### 심화 미션 (BONUS QUEST)\n${m.bonus.q}\n\n\`\`\`text\n${treeText(m.bonus.a)}\`\`\`\n`;
+  md += `\n---\n\n## MISSION ${String(m.no).padStart(2, '0')}. ${m.title} — ${m.en}\n\n- **학습 목표**: ${m.goal}\n- **학생용 문제**: ${m.problem}\n- **필요한 블록 위치**: ${m.path}\n- **실행 화면**: ../../assets/images/sim/${m.result}.png\n\n### 블록 배치 순서\n${guideText(m.guide).replace(/<[^>]+>/g, '')}\n\n### 블록 구조\n\`\`\`text\n${treeText(m.tree)}\`\`\`\n\n### 교사용 정답 소스 (\`${m.code}\`)\n${fence(CODE[m.code])}\n\n### 실행 결과\n${m.resultText}\n\n### 흔히 발생하는 오류\n${m.errors.map(e => `- **${e.bug}** → ${e.fix}`).join('\n')}\n\n### 심화 미션 (BONUS QUEST)\n${m.bonus.q}\n\n\`\`\`text\n${treeText(m.bonus.a)}\`\`\`\n`;
 });
 md += `\n---\n\n## MONSTER SNACK HUNT 완성본 (\`basic-missions/MonsterSnackHunt_final.ts\`)\n\n\`\`\`text\n${treeText(W.AQ_SNACK_TREE)}\`\`\`\n\n${fence(CODE['basic-missions/MonsterSnackHunt_final.ts'])}\n`;
 wr(`${RES}/basic-missions/README.md`, md);
@@ -102,14 +102,14 @@ function gameDoc(G, dir, extra) {
   const PF = dir === 'dungeon-escape' ? 'DungeonEscape' : 'GalaxyDefender';
   let s = `# ${G.title} — ${G.ko}\n\n${G.story}\n\n## 게임 규칙\n${G.rules.map(r => '- ' + r).join('\n')}\n\n## 오브젝트 및 변수 목록\n\n| 이름 | 종류 | 역할 | 비고 |\n|---|---|---|---|\n${G.objects.map(o => `| ${o.join(' | ')} |`).join('\n')}\n\n${extra || ''}## 제공 파일\n\n| 파일 | 내용 |\n|---|---|\n| ${PF}_START.ts | 시작 프로젝트 |\n| ${PF}_MID.ts | 중간 단계 프로젝트 |\n| ${PF}_FINAL.ts | 최종 완성 프로젝트 |\n| ${PF}_ADVANCED.ts | 심화 과제 정답 모음 |\n| steps/ | 단계별 누적 소스 (각 단계 블록과 동일) |\n\n## 단계별 블록 조립 (학생용 설명서)\n`;
   G.steps.forEach(st => { s += `\n### STEP ${st.n}. ${st.t}\n\n${guideText(st.guide)}\n\n\`\`\`text\n${treeText(st.tree)}\`\`\`\n\n<details><summary>이 단계까지의 전체 코드 (${st.file})</summary>\n\n${fence(CODE[st.file])}\n\n</details>\n`; });
-  s += `\n## 블록코딩 전체 구조 (FINAL)\n\n\`\`\`text\n${treeText(W.AQ_FULLTREES[dir === 'dungeon-escape' ? 'dungeon' : 'galaxy'])}\`\`\`\n\n## 완성 게임 전체 JavaScript\n\n${fence(CODE[`${dir}/${PF}_FINAL.ts`])}\n\n## 학생용 심화 과제\n\n| 번호 | 과제 | 설명 | 난이도 |\n|---|---|---|---|\n${G.advanced.map(a => `| ${a.id} | ${a.t} | ${a.d} | ${a.lv} |`).join('\n')}\n\n정답: \`${PF}_ADVANCED.ts\`\n\n${fence(CODE[`${dir}/${PF}_ADVANCED.ts`])}\n\n## 교사용 오류 해결 가이드\n\n| 증상 | 원인과 해결 |\n|---|---|\n${G.debug.map(d => `| ${d[0]} | ${d[1]} |`).join('\n')}\n\n## MakeCode 프로젝트 만들기 (정확한 절차)\n\n1. https://arcade.makecode.com → **새 프로젝트** → 이름 입력 → 생성\n2. 위쪽 **JavaScript** 탭 클릭 → 기존 내용을 모두 지우고 위 소스를 붙여 넣기\n3. 시뮬레이터에서 실행 확인 → **블록** 탭으로 돌아가면 블록으로 변환됨\n4. 아래 이름 칸 옆 💾 → 게임이 담긴 **PNG 프로젝트 파일** 다운로드 → 이 PNG가 학생에게 배부할 시작/중간/완성 프로젝트 파일\n\n> 소스의 타일맵은 \`tiles.createTilemap(...)\` 데이터로 들어 있어 블록 화면에서 **회색 블록 1개**로 보입니다(정상 동작, 실행에는 문제 없음). 블록으로 지도를 고치게 하려면 해당 블록 자리에 장면 → **타일 맵 설정** 블록을 넣고 타일맵 편집기에서 설계도를 보며 그리세요.\n`;
+  s += `\n## 블록코딩 전체 구조 (FINAL)\n\n\`\`\`text\n${treeText(W.AQ_FULLTREES[dir === 'dungeon-escape' ? 'dungeon' : 'galaxy'])}\`\`\`\n\n## 완성 게임 전체 소스 (교사 확인용)\n\n${fence(CODE[`${dir}/${PF}_FINAL.ts`])}\n\n## 학생용 심화 과제\n\n| 번호 | 과제 | 설명 | 난이도 |\n|---|---|---|---|\n${G.advanced.map(a => `| ${a.id} | ${a.t} | ${a.d} | ${a.lv} |`).join('\n')}\n\n정답: \`${PF}_ADVANCED.ts\`\n\n${fence(CODE[`${dir}/${PF}_ADVANCED.ts`])}\n\n## 교사용 오류 해결 가이드\n\n| 증상 | 원인과 해결 |\n|---|---|\n${G.debug.map(d => `| ${d[0]} | ${d[1]} |`).join('\n')}\n\n## MakeCode 프로젝트 만들기 (정확한 절차)\n\n1. https://arcade.makecode.com → **새 프로젝트** → 이름 입력 → 생성\n2. 위쪽 **JavaScript** 탭 클릭 → 기존 내용을 모두 지우고 위 소스를 붙여 넣기\n3. 시뮬레이터에서 실행 확인 → **블록** 탭으로 돌아가면 블록으로 변환됨\n4. 아래 이름 칸 옆 💾 → 게임이 담긴 **PNG 프로젝트 파일** 다운로드 → 이 PNG가 학생에게 배부할 시작/중간/완성 프로젝트 파일\n\n> 소스의 타일맵은 \`tiles.createTilemap(...)\` 데이터로 들어 있어 블록 화면에서 **회색 블록 1개**로 보입니다(정상 동작, 실행에는 문제 없음). 블록으로 지도를 고치게 하려면 해당 블록 자리에 장면 → **타일 맵 설정** 블록을 넣고 타일맵 편집기에서 설계도를 보며 그리세요.\n`;
   return s;
 }
 const bp = (maps.dungeon || []).map(r => '    ' + r).join('\n');
 wr(`${RES}/dungeon-escape/README.md`, gameDoc(W.AQ_DUNGEON, 'dungeon-escape',
   `## 타일맵 설계도 (20×15)\n\n\`\`\`text\n${bp}\n\`\`\`\n\n| 기호 | 갤러리 타일 | 의미 |\n|---|---|---|\n${W.AQ_DUNGEON.tiles.map(t => `| \`${t[0]}\` | ${t[1]} | ${t[2]} |`).join('\n')}\n\n**경로 검증(BFS)**: 출발점(S)에서 바닥 138칸 전부 도달 가능 — 열쇠 3곳 (18,1) (5,7) (1,11), 몬스터 (9,7), 탈출 (18,13). 스테이지 2 지도(12×11)도 55칸 전부 도달 가능.\n\n`));
 wr(`${RES}/galaxy-defender/README.md`, gameDoc(W.AQ_GALAXY, 'galaxy-defender',
-  `## 게임 밸런스 숫자 (STEP 12)\n\n| 코드 | 의미 | 효과 |\n|---|---|---|\n${W.AQ_GALAXY.balance.map(b => `| \`${b[0]}\` | ${b[1]} | ${b[2]} |`).join('\n')}\n\n**정리·중복 처리 검증**: 적은 \`AutoDestroy\`로 화면 밖에서 자동 삭제(5초 후 생존 적 0~4개로 일정), 발사체는 화면 밖 자동 삭제, 충돌 시 적을 먼저 삭제해 체력이 1만 감소(시뮬레이터 테스트로 확인).\n\n`));
+  `## 게임 밸런스 숫자 (STEP 12)\n\n| 블록 | 의미 | 효과 |\n|---|---|---|\n${W.AQ_GALAXY.balance.map(b => `| \`${b[0]}\` | ${b[1]} | ${b[2]} |`).join('\n')}\n\n**정리·중복 처리 검증**: 적은 \`AutoDestroy\`로 화면 밖에서 자동 삭제(5초 후 생존 적 0~4개로 일정), 발사체는 화면 밖 자동 삭제, 충돌 시 적을 먼저 삭제해 체력이 1만 감소(시뮬레이터 테스트로 확인).\n\n`));
 
 let tdoc = '# 자율 게임 제작 참고 템플릿 6종\n\n모든 템플릿은 실제 MakeCode Arcade에서 실행되는 기본 게임 엔진이며, 교재의 [▶ 플레이]로 공식 런타임에서 바로 체험할 수 있습니다. 학생은 **규칙 1가지 이상 변경 또는 새 기능 1가지 이상 추가**해야 합니다.\n\n';
 W.AQ_TEMPLATES.forEach(t => {
@@ -118,12 +118,12 @@ W.AQ_TEMPLATES.forEach(t => {
 wr(`${RES}/game-templates/README.md`, tdoc);
 
 /* ---------------- codebook doc */
-let cdoc = '# PIXEL CODE BOOK — 코딩 개념 및 함수 사전 30\n\n각 예제는 MakeCode JavaScript 탭에 그대로 붙여 넣으면 실행되며, 모두 컴파일 검증했습니다.\n';
+let cdoc = '# PIXEL CODE BOOK — 코딩 개념 및 함수 사전 30\n\n학생은 교재의 블록 그림을 보고 블록으로 조립합니다. 아래 소스는 교사 확인용이며 모두 컴파일 검증했습니다.\n';
 W.AQ_GLOSSARY.forEach(g => { cdoc += `\n---\n\n## ${String(g.no).padStart(2, '0')}. ${g.term} (${g.en}) · ${g.cat} · ${g.lesson}\n\n**뜻** ${g.desc}\n\n**게임에서는** ${g.use}\n\n**블록**\n\`\`\`text\n${treeText(g.tree)}\`\`\`\n\n**코드**\n${fence(g.code)}\n\n**실행 결과** ${g.result}\n\n**공식 문서** ${g.doc}\n`; });
 wr(`${RES}/codebook/README.md`, cdoc);
 
 /* ---------------- quiz + teacher answer key */
-const TYPE = { mc: '객관식', predict: '코드 결과 예측', fill: '빈칸 코드 채우기', order: '블록 실행 순서 배열', bug: '잘못된 코드 찾기', rule: '게임 규칙 변경', essay: '서술형' };
+const TYPE = { mc: '객관식', predict: '코드 결과 예측', fill: '빈칸 블록 채우기', order: '블록 실행 순서 배열', bug: '잘못된 블록 찾기', rule: '게임 규칙 변경', essay: '서술형' };
 let q = '# CODE CHALLENGE 20 — 문제지 (학생용)\n\n';
 let key = '# CODE CHALLENGE 20 — 정답 및 해설 (교사용)\n\n> 서술형은 표현이 달라도 채점 포인트가 들어 있으면 정답으로 인정합니다.\n\n';
 W.AQ_QUIZ.forEach(x => {
@@ -165,7 +165,7 @@ const groups = [
   ['교사용', [['lesson-plans/ALL_LESSON_PLANS.md', '교수학습 지도안 10차시'], ['teacher/TEACHER_CHECKLIST.md', '수업 준비 체크리스트'], ['teacher/DEBUG_GUIDE.md', '오류 해결 가이드'], ['teacher/CODE_CHALLENGE_answer_key.md', '퀴즈 정답·해설'], ['teacher/ALL_ANSWERS.md', '전체 정답 코드']]]
 ];
 const RESHTML = '<div class="grid2">' + groups.map(g => `<div class="card pframe dark"><h4>${g[0]}</h4><ul style="font-size:17px">${g[1].map(x => `<li><a href="resources/${x[0]}" download>${x[1]}</a> <span class="note">${x[0].split('/').pop()}</span></li>`).join('')}</ul></div>`).join('') +
-  '</div><p class="note" style="margin-top:10px">.ts 파일은 MakeCode Arcade → 새 프로젝트 → JavaScript 탭에 붙여 넣어 사용합니다. 학생 배부용 PNG 프로젝트 파일은 붙여 넣은 뒤 💾 저장으로 만들 수 있어요 (README 참고). 교사용 자료는 학생에게 링크하지 마세요.</p>';
+  '</div><p class="note" style="margin-top:10px">.ts 파일은 교사 확인용 소스입니다 (학생은 블록으로만 수업, DAY 4 템플릿만 붙여 넣기). 학생 배부용 PNG 프로젝트 파일은 붙여 넣은 뒤 💾 저장으로 만들 수 있어요 (README 참고). 교사용 자료는 학생에게 링크하지 마세요.</p>';
 
 /* ---------------- write generated.js */
 const out = `/* AUTO-GENERATED by tools/build_content.js — 직접 수정하지 마세요 */

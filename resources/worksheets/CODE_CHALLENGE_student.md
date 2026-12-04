@@ -32,19 +32,18 @@ B. 게임이 시작할 때 딱 한 번
 C. 1초마다 자동으로
 D. A 버튼을 누르고 있는 동안 계속
 
-## 5. [빈칸 코드 채우기] 아이템(Food)에 닿았을 때 점수를 1점 올리려면 빈칸에 어떤 코드가 들어가야 할까?
+## 5. [빈칸 블록 채우기] 아이템(Food)에 닿았을 때 점수를 1점 올리려면 빈칸(❓)에 어떤 블록이 들어가야 할까?
 
-```typescript
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
-    sprites.destroy(otherSprite)
-    ________
-})
+```text
+■ 스프라이트 종류 [Player▾] 스프라이트 가 스프라이트 종류 [Food▾] otherSprite 와 닿았을 때   〔스프라이트〕
+    ▪ otherSprite 삭제   〔스프라이트〕
+    ▪ ❓ 빈칸   〔논리〕  ← NEW
 ```
 
-A. info.changeScoreBy(1)
-B. info.setScore(1)
-C. info.changeLifeBy(1)
-D. game.gameOver(true)
+A. 점수 변화 값 1
+B. 점수 정하기 1
+C. 생명치 변화 값 1
+D. 게임 오버 승리
 
 ## 6. [객관식] 아이템 위치에 무작위 수(정수 랜덤값)를 쓰는 가장 큰 이유는?
 
@@ -74,18 +73,17 @@ B. 벽돌 그림을 보이게 하려고
 C. 점수를 올리려고
 D. 카메라가 따라오게 하려고
 
-## 10. [빈칸 코드 채우기] 점수가 3점 이상일 때만 실행되는 조건문은?
+## 10. [빈칸 블록 채우기] 점수가 3점 이상일 때만 게임 오버(승리)가 되도록 빈칸(❓)에 넣을 조건 블록은?
 
-```typescript
-if (________) {
-    game.gameOver(true)
-}
+```text
+▪ 만약 ❓ 빈칸 이면   〔논리〕
+    ▪ 게임 오버 [승리▾]   〔게임〕
 ```
 
-A. info.score() >= 3
-B. info.score() < 3
-C. info.score() == 30
-D. info.life() >= 3
+A. 현재 점수 ≥ 3
+B. 현재 점수 < 3
+C. 현재 점수 = 30
+D. 현재 생명치 ≥ 3
 
 ## 11. [객관식] 아이템을 획득한 뒤 삭제(또는 이동)하지 않으면 어떤 문제가 생길까?
 
@@ -128,25 +126,23 @@ B. 정보 → "카운트다운 종료 시" 이벤트
 C. 컨트롤러 → "A 버튼 누를 때"
 D. 반복 → "무한반복"
 
-## 16. [잘못된 코드 찾기] 적과 부딪힐 때 하트가 한꺼번에 2~3개 줄어든다. 가장 알맞은 원인과 해결은?
+## 16. [잘못된 블록 찾기] 적과 부딪힐 때 하트가 한꺼번에 2~3개 줄어든다. 가장 알맞은 원인과 해결은?
 
-```typescript
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
-    info.changeLifeBy(-1)
-})
+```text
+■ 스프라이트 종류 [Player▾] 스프라이트 가 스프라이트 종류 [Enemy▾] otherSprite 와 닿았을 때   〔스프라이트〕
+    ▪ 생명치 변화 값 (-1)   〔정보〕
 ```
 
 A. 적이 겹친 채 남아 이벤트가 반복 실행된다 → 적을 삭제하거나 일시 중지로 무적 시간을 준다
 B. 생명치 정하기를 3이 아니라 1로 바꾼다
-C. changeLifeBy(-1)을 changeLifeBy(1)로 바꾼다
+C. 생명치 변화 값 -1을 1로 바꾼다
 D. 충돌 이벤트를 시작하면 안에 넣는다
 
 ## 17. [게임 규칙 변경] GALAXY DEFENDER의 목표 점수를 20점에서 30점으로 바꾸려면 어디를 고쳐야 할까?
 
-```typescript
-if (info.score() >= 20) {
-    game.gameOver(true)
-}
+```text
+▪ 만약 현재 점수 [≥▾] (20) 이면   〔논리〕
+    ▪ 게임 오버 [승리▾]   〔게임〕
 ```
 
 A. 발사체-적 충돌 이벤트 안의 조건문 숫자 20을 30으로
@@ -158,17 +154,16 @@ D. 점수 변화 값 1을 30으로
 
 답: ______________________________
 
-## 19. [잘못된 코드 찾기] 레이저가 아래로 날아간다. 잘못된 부분을 찾아 고치시오.
+## 19. [잘못된 블록 찾기] 레이저가 아래로 날아간다. 잘못된 부분을 찾아 고치시오.
 
-```typescript
-controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
-    laser = sprites.createProjectileFromSprite(laserImage, ship, 0, 150)
-})
+```text
+■ [A▾] 버튼 [누를 때▾]   〔컨트롤러〕
+    ▪ laser 에 발사체 [그림:laser] 를 ship 에서 속도 vx (0) vy (150) 저장   〔스프라이트〕
 ```
 
 A. vy 150을 -150으로 바꾼다
 B. vx 0을 150으로 바꾼다
-C. Pressed를 Released로 바꾼다
+C. "누를 때"를 "뗄 때"로 바꾼다
 D. ship을 laser로 바꾼다
 
 ## 20. [서술형] 내가 만든 게임의 성공 조건을 알고리즘(순서)으로 설명하시오.

@@ -26,16 +26,16 @@ window.AQ_DAYS = [
   add({ type: 'title', day: 0, id: 'title', title: 'PRESS START' });
   add({ type: 'worldmap', day: 0, id: 'map', title: 'WORLD MAP' });
   add({ type: 'text', day: 0, id: 'camp', sec: 'CAMP GUIDE', title: '5일 동안 게임 개발자가 된다!',
-    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩 ↔ JavaScript)', '제출: Google Classroom (매일 1개 과제)'])) +
+    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
       box('RULES OF THE GUILD', ul(['미션 성공·퀴즈 정답·체크리스트 완료 → <b style="color:var(--gold)">EXP 획득</b>', '막히면 ① BLOCK GUIDE 다시 보기 → ② 짝에게 묻기 → ③ 손 들기', '매 차시 끝 5분: 💾 저장 → 클래스룸 제출', '생성형 AI는 사용하지 않아요. 내 손으로 직접 만든 게임이 진짜 실력!'], 'dark')),
     side: '<div class="inv">' + ['dev', 'slime', 'hero', 'key', 'ship', 'alien', 'boss', 'heart', 'coin', 'crystal', 'trophy', 'gamepad'].map(function (a) { return '<div class="slot">' + px(a, 56) + '</div>'; }).join('') + '</div><p class="note">이번 캠프에서 만나는 캐릭터와 아이템</p>' });
   add({ type: 'text', day: 0, id: 'howto', sec: 'HOW TO USE', title: '이 교재 사용법',
-    body: box('전자칠판 (교사)', ul(['<span class="kbd">→</span> <span class="kbd">←</span> 슬라이드 이동 · <span class="kbd">F</span> 전체 화면 · <span class="kbd">T</span> 목차 · <span class="kbd">M</span> 월드맵', '<span class="kbd">C</span> PIXEL CODE BOOK · <span class="kbd">Q</span> CODE CHALLENGE · 오른쪽 위 시계 = 활동 타이머', '정답 코드·해결 방법은 버튼을 눌러야 보여요 (수업 진행용 가림 기능)'])) +
-      box('크롬북 (학생)', ul(['클래스룸의 교재 링크로 같은 페이지 열기', '왼쪽: 교재 / 오른쪽: MakeCode (창 2개 나란히: 창 끌어서 화면 양쪽 끝에 붙이기)', '<b>⧉ 코드 복사</b> → MakeCode <b>JavaScript</b> 탭에 붙여 넣으면 정답 확인 가능', '체크리스트와 위치는 이 크롬북에만 저장(개인정보 저장 없음)'], 'dark')),
+    body: box('전자칠판 (교사)', ul(['<span class="kbd">→</span> <span class="kbd">←</span> 슬라이드 이동 · <span class="kbd">F</span> 전체 화면 · <span class="kbd">T</span> 목차 · <span class="kbd">M</span> 월드맵', '<span class="kbd">C</span> PIXEL CODE BOOK · <span class="kbd">Q</span> CODE CHALLENGE · 오른쪽 위 시계 = 활동 타이머', 'BONUS 정답·해결 방법은 버튼을 눌러야 보여요 (수업 진행용 가림 기능)'])) +
+      box('크롬북 (학생)', ul(['클래스룸의 교재 링크로 같은 페이지 열기', '왼쪽: 교재 / 오른쪽: MakeCode (창 2개 나란히: 창 끌어서 화면 양쪽 끝에 붙이기)', 'BLOCK GUIDE를 보며 MakeCode <b>블록</b>으로 직접 조립 (정답도 블록 그림으로 확인)', '체크리스트와 위치는 이 크롬북에만 저장(개인정보 저장 없음)'], 'dark')),
     side: '<div class="pframe pad center" style="gap:10px">' + px('gamepad', 120) + '<p style="font-size:22px">BLOCK GUIDE 읽는 법</p>' + blk([['^loops', '시작하면', [['~sprites', '{mySprite} 위치 설정 x (20) y (100)'], ['!sprites', '{mySprite} 화면에 머무르기 기능 <켜기>']]]]) + '<p class="note">흐린 블록 = 이미 있는 블록<br>금색 테두리 NEW = 이번에 넣을 블록</p></div>' });
   add({ type: 'text', day: 0, id: 'tour', sec: 'MAKECODE TOUR', title: 'MakeCode Arcade 화면 둘러보기',
     body: '<div class="grid2">' + [['① 시뮬레이터', '왼쪽 게임기. 블록을 바꾸면 자동으로 다시 실행. 화면 클릭 후 키보드로 조작 (방향키/WASD, A=스페이스, B=엔터)'], ['② 블록 카테고리', '스프라이트(파랑), 컨트롤러(주황), 게임(보라), 장면(남색), 정보(분홍), 반복(초록), 논리(하늘), 변수(빨강), 계산(보라)…'],
-      ['③ 작업 공간', '블록을 끌어다 조립하는 곳. "시작하면" 블록 안에 끼운 블록만 처음에 실행'], ['④ 블록 ↔ JavaScript', '위쪽 탭으로 전환. 교재의 정답 코드는 JavaScript 탭에 붙여 넣기'],
+      ['③ 작업 공간', '블록을 끌어다 조립하는 곳. "시작하면" 블록 안에 끼운 블록만 처음에 실행'], ['④ 블록 탭', '위쪽 탭이 <b>블록</b>인지 확인! 우리 캠프는 블록으로만 만들어요 (JavaScript 탭은 쓰지 않아요)'],
       ['⑤ 저장 💾', '아래 이름 칸 + 디스크 버튼 → 게임이 들어 있는 PNG 파일 다운로드'], ['⑥ 홈 → 가져오기', '저장한 PNG를 다시 불러와 이어서 만들기']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
     side: box('카테고리 색 = 블록 색', '<div class="row" style="flex-wrap:wrap;gap:8px">' + ['sprites', 'controller', 'game', 'music', 'scene', 'info', 'loops', 'logic', 'variables', 'math'].map(function (c) { return window.AQ_catChip(c); }).join('') + '</div><p class="note" style="margin-top:10px">교재 BLOCK GUIDE의 색 칩을 보고 같은 색 카테고리를 여세요. 함수·배열·이미지는 [고급] 아래에 있어요.</p><p style="margin-top:12px"><a class="pbtn sky" href="https://arcade.makecode.com/" target="_blank" rel="noopener">arcade.makecode.com 열기 ↗</a></p>', 'dark') });
   add({ type: 'text', day: 0, id: 'savehow', sec: 'SAVE POINT', title: '저장 · 불러오기 · 제출 약속',
@@ -121,7 +121,7 @@ window.AQ_DAYS = [
     side: '<div class="pframe pad center" style="gap:10px"><div class="row" style="gap:6px">' + px('key', 64) + px('key', 64) + px('key', 64) + '</div><div class="big" style="color:var(--gold)">keyCount = 3</div><div class="row" style="gap:8px;align-items:center">' + px('hero', 72) + '<span class="vs">→</span>' + px('exit', 72) + '</div><p>3개 이상이면 → <b class="good">탈출!</b><br>아니면 → "Find 3 keys!"</p></div>' });
   for (n = 6; n <= 9; n++) add({ type: 'step', day: 2, lv: 4, game: 'dungeon', n: n, exp: 50, title: 'STEP ' + n + ' ' + window.AQ_DUNGEON.steps[n - 1].t,
     rt: { 6: '열쇠 자리(이끼 바닥) 3곳에 황금 열쇠가 나타난다.', 7: '열쇠를 주우면 사라지고 점수 +100.', 8: '열쇠가 부족하면 말풍선, 3개면 YOU WIN!', 9: '해골이 쫓아오고 닿으면 하트 -1(1초 무적). 120초 제한.' }[n] });
-  add({ type: 'fullcode', day: 2, lv: 4, id: 'l4full', title: 'DUNGEON ESCAPE 최종 완성 코드', file: 'dungeon-escape/DungeonEscape_FINAL.ts', treeKey: 'dungeon', note: 'START(맵·캐릭터) → MID(열쇠 수집까지) → FINAL 단계별 파일은 자료실에서 받을 수 있어요. 코드의 타일맵 데이터는 블록 화면에서 회색 블록으로 보이므로, 블록 수업에서는 타일맵 편집기로 직접 그리세요.' });
+  add({ type: 'fullcode', day: 2, lv: 4, id: 'l4full', title: 'DUNGEON ESCAPE 최종 완성 블록', file: 'dungeon-escape/DungeonEscape_FINAL.ts', treeKey: 'dungeon', note: '타일맵은 MAP BLUEPRINT를 보며 타일맵 편집기로 직접 그려요. 블록은 위에서 아래로 차례대로 조립!' });
   add({ type: 'challenge', day: 2, lv: 4, id: 'l4ch', game: 'dungeon', title: 'CHALLENGE — 심화 과제 7종', file: 'dungeon-escape/DungeonEscape_ADVANCED.ts', play: 'DUNGEON_ADV' });
   add({ type: 'debug', day: 2, lv: 4, id: 'l4d', game: 'dungeon', title: 'DEBUG LAB — 던전 오류 해결' });
   add({ type: 'build', day: 2, lv: 4, id: 'l4test', title: 'PLAY TEST — 친구 던전 탈출하기', min: 5, timer: 5,
@@ -157,9 +157,9 @@ window.AQ_DAYS = [
   add({ type: 'step', day: 3, lv: 6, game: 'galaxy', n: 11, exp: 50, title: 'STEP 11 승리 및 실패 조건', rt: '20점이면 YOU WIN!, 하트 0이면 GAME OVER.' });
   add({ type: 'mission', day: 3, lv: 6, m: 'M12', exp: 120, title: 'M12 목표 점수에 도달하면 승리' });
   add({ type: 'widget', day: 3, lv: 6, id: 'l6bal', sec: 'BALANCE LAB', title: '게임 밸런스 실험실', widget: 'balance',
-    body: '<p>숫자 5개를 바꾸고 직접 플레이해 보세요. <b>적 등장 주기를 줄이면? 체력을 늘리면?</b> 오른쪽 코드가 MakeCode의 어느 숫자인지 바로 보여 줘요. (이 화면은 개념 체험용 HTML 체험판이에요)</p>' });
+    body: '<p>숫자 5개를 바꾸고 직접 플레이해 보세요. <b>적 등장 주기를 줄이면? 체력을 늘리면?</b> 오른쪽 블록이 MakeCode의 어느 숫자인지 바로 보여 줘요. (이 화면은 개념 체험용 HTML 체험판이에요)</p>' });
   add({ type: 'step', day: 3, lv: 6, game: 'galaxy', n: 12, exp: 50, title: 'STEP 12 게임 밸런스 조정', rt: '내가 정한 숫자로 난이도가 바뀐다. 친구에게 난이도를 물어보자.' });
-  add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 코드', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 표시 주석이 밸런스 숫자입니다. START(이동까지) → MID(격추까지) → FINAL 파일은 자료실에 있어요.' });
+  add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 블록', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 밸런스 숫자(속도·생성 간격·생명)를 바꿔 가며 난이도를 맞춰 보세요.' });
   add({ type: 'challenge', day: 3, lv: 6, id: 'l6ch', game: 'galaxy', title: 'CHALLENGE — 심화 과제 7종', file: 'galaxy-defender/GalaxyDefender_ADVANCED.ts', play: 'GALAXY_ADV' });
   add({ type: 'debug', day: 3, lv: 6, id: 'l6d', game: 'galaxy', title: 'DEBUG LAB — 슈팅 게임 오류 해결' });
   add({ type: 'clear', day: 3, lv: 6, id: 'l6clear', exp: 200, quiz: [14, 15, 16, 17, 19], checks: ['레이저로 적을 맞히면 점수가 오른다', '부딪히면 체력이 1만 줄어든다', '20점 승리 / 체력 0 패배가 작동한다', '밸런스 숫자를 2개 이상 바꿨다'], title: 'LEVEL 06 CLEAR' });
@@ -179,7 +179,7 @@ window.AQ_DAYS = [
     side: '<div class="pframe pad center" style="gap:10px">' + px('scroll', 110) + '<p style="font-size:22px">너무 큰 게임은 NO!<br><b style="color:var(--gold)">40분 안에 핵심이 돌아가는</b><br>작은 게임부터</p></div>', timer: 10 });
   add({ type: 'form', day: 4, lv: 7, id: 'l7gdd', form: 'gdd', title: 'GAME DESIGN DOCUMENT', timer: 10 });
   add({ type: 'build', day: 4, lv: 7, id: 'l7b', title: 'BUILD TIME — 템플릿 + 내 캐릭터', min: 15, timer: 15,
-    tasks: ['템플릿의 ⧉ 엔진 코드 복사 → MakeCode 새 프로젝트 → JavaScript 탭에 붙여넣기', '블록 탭으로 돌아와 구조 살펴보기', '주인공 그림을 내 캐릭터로 다시 그리기', '적·아이템 그림 바꾸기', '처음부터 만들고 싶으면: 기획서의 핵심 기능 1부터 블록으로'],
+    tasks: ['템플릿의 ⧉ 엔진 코드 복사 → MakeCode 새 프로젝트 → 위쪽 JavaScript 탭에 붙여넣기 (이때 한 번만!)', '바로 블록 탭으로 돌아와 블록 구조 살펴보기 — 이후는 블록으로만 수정', '주인공 그림을 내 캐릭터로 다시 그리기', '적·아이템 그림 바꾸기', '처음부터 만들고 싶으면: 기획서의 핵심 기능 1부터 블록으로'],
     hint: '템플릿의 타일맵은 블록 화면에서 회색 블록으로 보여요. 맵을 바꾸려면 "타일 맵 설정" 블록을 새로 넣고 직접 그리면 돼요.' });
   add({ type: 'break', day: 4, id: 'd4break', title: '쉬는 시간', timer: 10 });
   add({ type: 'level', day: 4, lv: 8, id: 'l8', title: 'LEVEL 08 시작', npc: 'robot', speaker: '함장 로봇 B-07', art: 'hammer',
@@ -188,7 +188,7 @@ window.AQ_DAYS = [
   add({ type: 'text', day: 4, lv: 8, id: 'l8loop', sec: 'DEV LOOP — 개발 루틴', title: '만들기 → 실행 → 고치기 → 저장',
     body: '<div class="row" style="gap:14px;align-items:center;justify-content:center;margin:10px 0">' + [['hammer', '① 기능 1개 만들기'], ['gamepad', '② 바로 실행'], ['bug', '③ 버그 고치기'], ['disk', '④ 💾 저장']].map(function (x, i) { return (i ? '<span class="vs">→</span>' : '') + '<div class="pframe pad center" style="width:220px;gap:8px">' + px(x[0], 80) + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
       box('REMIX RULE — 꼭 지키기', ul(['템플릿을 쓴 경우 <b>규칙 1가지 이상 변경</b> 또는 <b>새 기능 1가지 이상 추가</b>', '바꾼 내용은 클래스룸 과제에 적기 ("무엇을 → 어떻게")', '추천 추가 기능: 타이틀 화면, 효과음, 회복 아이템, 제한 시간, 보스, 2단계 스테이지']), 'gold'),
-    side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 코드 예제 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
+    side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 실행 결과 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
   add({ type: 'build', day: 4, lv: 8, id: 'l8b', title: 'BUILD TIME — 핵심 시스템 구현', min: 25, timer: 25,
     tasks: ['핵심 기능 1 구현 + 실행 확인', '핵심 기능 2 구현 + 실행 확인', '핵심 기능 3 구현 + 실행 확인', '성공 조건 작동', '실패 조건 작동', '나만의 특별한 기능 (시간이 되면)'],
     hint: '10분마다 💾 저장! 한 번에 여러 개를 바꾸지 말고 하나 바꾸고 실행하세요. 오류가 나면 마지막에 바꾼 블록부터 의심!' });
@@ -218,7 +218,7 @@ window.AQ_DAYS = [
   add({ type: 'goals', day: 5, lv: 10, id: 'l10g', title: '학습 목표' });
   add({ type: 'build', day: 5, lv: 10, id: 'l10gal', title: 'GAME GALLERY — 상호 체험', min: 15, timer: 15,
     tasks: ['내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
-    hint: '체험 규칙: 다른 사람의 코드를 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
+    hint: '체험 규칙: 다른 사람의 블록을 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
   add({ type: 'text', day: 5, lv: 10, id: 'l10pres', sec: 'PRESENTATION — 대표 개발자 발표', title: '1분 발표 템플릿',
     body: box('발표 순서', '<ol class="gsteps" style="font-size:24px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
     side: box('CODE CHALLENGE 20', '<p>내 게임의 성공 조건을 알고리즘(순서)으로 설명하기</p><button class="pbtn lav" data-open="quiz">퀴즈 열기</button>', 'dark') + timerBox10(), timer: 10 });

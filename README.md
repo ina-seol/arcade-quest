@@ -66,7 +66,7 @@ arcade-quest/
 ├── games/                     ← 게임 미리보기 플레이어 (MakeCode 런타임, MIT)
 │   ├── player.html · runtime/ (pxtsim·sim, 라이선스) · bin/ (미리 컴파일된 게임 11개)
 ├── assets/ images/sim (실제 시뮬레이터 캡처) · images/gallery · sprites · icons · backgrounds · fonts (Galmuri, OFL) · sounds
-├── resources/                 ← 학생·교사 배부 자료 (모든 .ts는 MakeCode JavaScript 탭에 붙여 넣는 실제 소스)
+├── resources/                 ← 학생·교사 배부 자료 (.ts = 교사 확인용 실제 소스. 학생은 블록으로만 수업)
 │   ├── basic-missions/ · dungeon-escape/ · galaxy-defender/ · game-templates/ · codebook/
 │   ├── classroom/ · worksheets/ · lesson-plans/ · teacher/
 ├── dist/ArcadeQuest_offline.html   ← 단일 HTML 오프라인판
@@ -79,6 +79,8 @@ arcade-quest/
 ---
 
 ## 4. MakeCode 프로젝트 파일(PNG) 만드는 법
+
+> **수업 원칙: 5학년 학생은 블록 코딩만 합니다.** 교재의 정답·코드북·완성본은 모두 블록 그림으로 보여 주고, 학생이 JavaScript 탭을 쓰는 곳은 DAY 4 템플릿 시작 코드 붙여 넣기 한 번뿐입니다. 아래는 교사가 시작 PNG를 미리 만들어 줄 때의 방법입니다.
 
 이 패키지는 MakeCode가 불러올 수 있는 **프로젝트 PNG를 직접 생성하지 않았습니다** (일반 이미지를 프로젝트 PNG로 잘못 배포하지 않기 위해서). 대신 실행 가능한 소스(.ts)를 제공합니다. 학생 배부용 시작/중간/완성 PNG는 교사가 1분이면 만들 수 있습니다.
 

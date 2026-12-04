@@ -19,9 +19,9 @@
     host.innerHTML = '<div class="game-box"><div class="cvh"></div><div class="gctl"><span>화면을 클릭하면 슬라임이 그 좌표로 이동해요.</span></div>' +
       '<div class="slider-row"><span>x (0~160)</span><input type="range" min="0" max="160" value="80" class="sx"><output class="ox">80</output></div>' +
       '<div class="slider-row"><span>y (0~120)</span><input type="range" min="0" max="120" value="60" class="sy"><output class="oy">60</output></div>' +
-      '<pre class="code" style="flex:none;font-size:18px" class="cd"></pre></div>';
+      '<div class="wblk"></div></div>';
     var r = cv(host.querySelector('.cvh'), W, H), c = r[0], g = r[1], slime = art('slime');
-    var sx = host.querySelector('.sx'), sy = host.querySelector('.sy'), pre = host.querySelector('pre');
+    var sx = host.querySelector('.sx'), sy = host.querySelector('.sy'), pre = host.querySelector('.wblk');
     function draw() {
       var x = +sx.value, y = +sy.value;
       host.querySelector('.ox').textContent = x; host.querySelector('.oy').textContent = y;
@@ -30,7 +30,7 @@
       g.fillText('(0,0)', 1, 7); g.fillText('(160,120)', 122, 117); g.fillText('x →', 140, 7); g.fillText('y ↓', 1, 116);
       g.fillStyle = 'rgba(255,33,33,.6)'; g.fillRect(x, 0, 1, H); g.fillRect(0, y, W, 1);
       g.drawImage(slime, Math.round(x - 8), Math.round(y - 8));
-      pre.innerHTML = window.AQ_highlight('mySprite.setPosition(' + x + ', ' + y + ')');
+      pre.innerHTML = window.AQ_renderBlocks([['sprites', '{mySprite} 위치 설정 x (' + x + ') y (' + y + ')']]);
     }
     sx.oninput = sy.oninput = draw;
     c.onclick = function (e) { var b = c.getBoundingClientRect(); sx.value = Math.round((e.clientX - b.left) / b.width * W); sy.value = Math.round((e.clientY - b.top) / b.height * H); draw(); };
@@ -41,11 +41,11 @@
     host.innerHTML = '<div class="game-box"><div class="cvh"></div>' +
       '<div class="slider-row"><span>vx (좌우)</span><input type="range" min="-150" max="150" value="0" class="vx"><output class="ox">0</output></div>' +
       '<div class="slider-row"><span>vy (상하)</span><input type="range" min="-150" max="150" value="50" class="vy"><output class="oy">50</output></div>' +
-      '<pre class="code" style="flex:none;font-size:18px"></pre></div>';
+      '<div class="wblk"></div></div>';
     var r = cv(host.querySelector('.cvh'), W, H), g = r[1], img = art('alien');
-    var vx = host.querySelector('.vx'), vy = host.querySelector('.vy'), pre = host.querySelector('pre');
+    var vx = host.querySelector('.vx'), vy = host.querySelector('.vy'), pre = host.querySelector('.wblk');
     var x = 80, y = 60;
-    function upd() { host.querySelector('.ox').textContent = vx.value; host.querySelector('.oy').textContent = vy.value; pre.innerHTML = window.AQ_highlight('enemy.setVelocity(' + vx.value + ', ' + vy.value + ')  // 1초에 x ' + vx.value + ', y ' + vy.value + ' 픽셀'); }
+    function upd() { host.querySelector('.ox').textContent = vx.value; host.querySelector('.oy').textContent = vy.value; pre.innerHTML = window.AQ_renderBlocks([['sprites', '{enemy} 속도 설정 vx (' + vx.value + ') vy (' + vy.value + ')']]) + '<p class="note" style="margin:4px 0 0">1초에 x ' + vx.value + ', y ' + vy.value + ' 픽셀 이동</p>'; }
     vx.oninput = vy.oninput = upd; upd();
     loop(function (dt) {
       x += vx.value * dt; y += vy.value * dt;
@@ -121,7 +121,7 @@
     host.innerHTML = '<div class="row" style="gap:20px"><div class="col f3 game-box"><div class="cvh" style="position:relative"></div>' +
       '<div class="gctl"><span class="preview-badge">HTML 체험판</span><span>←→↑↓ 이동 · 스페이스 발사 (화면 클릭 후)</span><button class="pbtn small sky st">▶ 시작 / 다시</button><button class="pbtn small ghost df">기본값</button></div></div>' +
       '<div class="col f2"><div class="sl"></div><div class="panel-title">예상 난이도</div><div class="diff-meter">' + '<i></i>'.repeat(10) + '</div><div class="dtx note"></div>' +
-      '<pre class="code" style="flex:none;font-size:15px;line-height:1.45"></pre></div></div>';
+      '<div class="wblk"></div></div></div>';
     var sl = host.querySelector('.sl');
     S.forEach(function (s) {
       var d = document.createElement('div'); d.className = 'slider-row';
@@ -135,7 +135,7 @@
       var n = Math.max(1, Math.min(10, Math.round(d)));
       host.querySelectorAll('.diff-meter i').forEach(function (i, k) { i.className = k < n ? 'on' : ''; });
       host.querySelector('.dtx').textContent = n <= 3 ? '쉬움 — 초보자도 쉽게 이길 수 있어요' : n <= 6 ? '적당함 — 집중하면 이길 수 있어요' : n <= 8 ? '어려움 — 연습이 필요해요' : '매우 어려움 — 거의 불가능할 수도!';
-      host.querySelector('pre').innerHTML = window.AQ_highlight('controller.moveSprite(ship, ' + P.speed + ', ' + P.speed + ')\ninfo.setLife(' + P.life + ')\ngame.onUpdateInterval(' + P.spawn + ', function () {\n    enemy.setVelocity(0, ' + P.enemy + ')\n})\nif (info.score() >= ' + P.goal + ') {\n    game.gameOver(true)\n}');
+      host.querySelector('.wblk').innerHTML = window.AQ_renderBlocks([['controller', '{ship} 를 버튼으로 이동, vx (' + P.speed + ') vy (' + P.speed + ')'], ['info', '생명치 정하기 (' + P.life + ')'], ['^game', '게임 업데이트하기 시간 <' + P.spawn + '> ms', [['sprites', '{enemy} 속도 설정 vx (0) vy (' + P.enemy + ')']]], ['logic', '만약 ⟪logic|«info|현재 점수» <≥> (' + P.goal + ')⟫ 이면', [['game', '게임 오버 <승리>']]]], 's');
     }
     meter();
     var r = cv(host.querySelector('.cvh'), W, H), c = r[0], g = r[1]; c.tabIndex = 0;
