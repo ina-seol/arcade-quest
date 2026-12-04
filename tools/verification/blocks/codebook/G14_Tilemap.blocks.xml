@@ -1,0 +1,15 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="cUMgP29cQloc0IyKgn$y" type="set_current_tilemap">
+<value name="tilemap">
+<shadow type="tiles_tilemap_editor"/>
+<block type="typescript_expression">
+<field name="EXPRESSION">tiles.createTilemap&#40;hex&#96;04000300010101010100000101010101&#96;&#44; img&#96;&#10;    2 2 2 2&#10;    2 . . 2&#10;    2 2 2 2&#10;    &#96;&#44; &#91;sprites.dungeon.floorLight0&#44; sprites.builtin.brick&#93;&#44; TileScale.Sixteen&#41;</field>
+</block>
+</value>
+<comment pinned="false">PIXEL CODE BOOK 14. &#53440;&#51068;&#47605; &#40;Tilemap&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

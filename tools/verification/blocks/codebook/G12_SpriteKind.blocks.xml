@@ -1,0 +1,28 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<variables>
+<variable type="KIND_SpriteKind">Boss</variable>
+</variables>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="J63i.`9e38d`5T`fZm{;" type="variables_set">
+<field name="VAR">boss</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.skellyFront</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Boss</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</statement>
+</block>
+</xml>

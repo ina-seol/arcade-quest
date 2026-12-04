@@ -1,0 +1,404 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="]t6H@53c*Vi30.*9KYuN" type="gamelifeevent">
+<statement name="HANDLER">
+<block id="#Qz@#(TBD35c(k1X}{Mr" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">false</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block id="MKxzOY2Q`BQSj[]J129W" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="PFt9nhL*3ROVYz?`%ii_" type="spritedestroy2">
+<mutation _expanded="2" />
+<field name="effect">effects.disintegrate</field>
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">200</field>
+</shadow>
+</value>
+<next>
+<block id="oh7~e5;@ZB@2mvh?w)y#" type="hudChangeLifeBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<next>
+<block id="FF:hma_)oK@/!I$!uVW." type="camerashake">
+<value name="amplitude">
+<shadow type="math_number_minmax">
+<mutation min="1" max="8" label="Amplitude" />
+<field name="SLIDER">4</field>
+</shadow>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">300</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="|t}MSrJu^KhW`}SqPGE-" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Projectile</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="oFzH=v2Sep8#2lyJxrb2" type="spritedestroy2">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<next>
+<block id="@:2h]p+@5!IurR^!$DCf" type="spritedestroy2">
+<mutation _expanded="2" />
+<field name="effect">effects.fire</field>
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">200</field>
+</shadow>
+</value>
+<next>
+<block id=":Usj}:gWYNIqmid_1]FZ" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="B1/wQNO`tiXnK9!)g*bc" type="controls_if">
+<mutation elseif="0" else="0" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GTE</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="hudScore">
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">20</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="ULwc6m(FWH{vYnp[D^As" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="MEGZ5GSwRmLpbz__nMan" type="keyonevent">
+<field name="button">controller.A</field>
+<field name="event">ControllerButtonEvent.Pressed</field>
+<statement name="HANDLER">
+<block id=",irD$Xeikk!g?=!/Gij8" type="variables_set">
+<field name="VAR">laser</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreateprojectilefromsprite">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . 5 5 . . . . . . .&#10;        . . . . . . 5 1 1 5 . . . . . .&#10;        . . . . . . 5 1 1 5 . . . . . .&#10;        . . . . . . 5 1 1 5 . . . . . .&#10;        . . . . . . . 4 4 . . . . . . .&#10;        . . . . . . . 4 4 . . . . . . .&#10;        . . . . . . . 2 2 . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;    &#96;</field>
+</shadow>
+</value>
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">ship</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">-150</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</statement>
+</block>
+<block id="i5,2BGa^Zg9+b!yz?sl(" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="U6Lm~N%U(vyO`-fzOhs." type="variables_set">
+<field name="VAR">enemy</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.space.spaceSmallAsteroid0</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="BSE(=rl/ZckG_P,^N$pc" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">0</field>
+</shadow>
+</value>
+<next>
+<block id="(w~;pEjPMktq?,r;G(QQ" type="spritesetvel">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">50</field>
+</shadow>
+</value>
+<next>
+<block id="YfK?D:EGB~HG7*72-mKi" type="spritesetsetflag">
+<field name="flag">SpriteFlag.AutoDestroy</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="hCYbY%LY_4$Hlv_h(U-#" type="particlesStartScreenAnimation">
+<field name="effect">effects.starField</field>
+<next>
+<block id="=T)^A[3etqI^8q#mn=;8" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">15</field>
+</shadow>
+</value>
+<next>
+<block id="1m`wH=r-J!LR:|I}jnqu" type="variables_set">
+<field name="VAR">ship</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.space.spaceRedShip</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="%bJ2ewfF!yV=Wk+0`;2(" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">ship</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">80</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+<next>
+<block id="s42(zCIEPxE[6z)CAP52" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">ship</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">100</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">100</field>
+</shadow>
+</value>
+<next>
+<block id="05_o+ojy.xwa9f^(:wUG" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">ship</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="p3i^o=iBmMRDBH,HXAxT" type="hudSetLife">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+<next>
+<block id="akIwAwuvtXhC/%;UBd:9" type="hudsetScore">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

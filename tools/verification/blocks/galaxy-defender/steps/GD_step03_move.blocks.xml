@@ -1,0 +1,78 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="~sQa.,]bd3]03~%0x@g|" type="particlesStartScreenAnimation">
+<field name="effect">effects.starField</field>
+<next>
+<block id="=tQ@CQ09;Sgo~gfEmn|{" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">15</field>
+</shadow>
+</value>
+<next>
+<block id="U[{uBR%n4ewLo+]sI,yA" type="variables_set">
+<field name="VAR">ship</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.space.spaceRedShip</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="Mgr~_0S4.FLylJur48nB" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">ship</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">80</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+<next>
+<block id="ekr#J%)th::w5/#=qSx`" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">ship</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">100</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">100</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

@@ -1,0 +1,82 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="}+reH4oRY1fZ:4#$XE#;" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="eXa//Nt#pT|`IW`aQ]c~" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">30</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">60</field>
+</shadow>
+</value>
+<next>
+<block id="ELlcuKV_t.GcMIB]343/" type="spritesaytext">
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text">
+<field name="TEXT">1</field>
+</shadow>
+</value>
+<next>
+<block id="Co^GaZ@DyLq$ZTuez,|0" type="device_pause">
+<value name="pause">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<next>
+<block id="EJOv]]CGilm4?5]!MKWQ" type="spritesaytext">
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text">
+<field name="TEXT">2</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 2. &#49692;&#52264; &#44396;&#51312; &#40;Sequence&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

@@ -1,0 +1,170 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="/XDWBc)wZh3YQnQEcm)@" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="XO9QyuwDDj]n.9|8GXh~" type="spritedestroy2">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<next>
+<block id="qBSk%DMlyTm@{lpJFXt3" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="4%oPD(Yg26#j^+]A**e[" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">9</field>
+</shadow>
+</value>
+<next>
+<block id="qu#QCP$$Y`IC^!/waj4U" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . 7 7 . . . . . . .&#10;    . . . . . 7 7 7 7 7 7 . . . . .&#10;    . . . . 7 7 7 7 7 7 7 7 . . . .&#10;    . . . 7 7 1 7 7 7 7 7 7 7 . . .&#10;    . . 7 7 1 7 7 7 7 7 7 7 7 7 . .&#10;    . . 7 7 7 f 1 7 7 7 7 f 1 7 . .&#10;    . . 7 7 7 f f 7 7 7 7 f f 7 . .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 3 3 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 6 7 7 7 7 7 7 7 7 7 7 7 7 6 .&#10;    . 6 6 7 7 7 7 7 7 7 7 7 7 6 6 .&#10;    . . 6 6 6 6 6 6 6 6 6 6 6 6 . .&#10;    . . . . . . . . . . . . . . . .&#10;&#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="Wxh1AyMDPgCL?QBnBEi3" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+<next>
+<block id="C.Knj%ufQXOGBi3:LV`2" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">20</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+<next>
+<block id="I-p?In*=%Ptor9mh]Li6" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="c$28:lVn|~Zpi;6xH)rh" type="variables_set">
+<field name="VAR">snack</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.food.smallBurger</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="mQ,dYi@U2fpV?YBQ`}N]" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">snack</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">120</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">30</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

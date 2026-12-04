@@ -1,0 +1,777 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<variables>
+<variable type="KIND_SpriteKind">Player2</variable>
+<variable type="KIND_SpriteKind">Bomb</variable>
+</variables>
+<block id="f2s{o0s7[+QW?3O-{rQ7" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">1200</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="nYjsW4%9KRW)-_5Ub}2t" type="variables_set">
+<field name="VAR">coin</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . 5 5 5 5 5 5 . . . . .&#10;            . . . . 5 5 5 5 5 5 5 5 . . . .&#10;            . . . 5 5 1 1 5 5 5 4 4 5 . . .&#10;            . . 5 5 1 1 5 5 5 5 5 5 4 4 . .&#10;            . . 5 5 1 5 5 4 4 5 5 5 4 e . .&#10;            . . 5 5 1 5 5 4 5 5 5 5 4 e . .&#10;            . . 5 5 5 5 5 4 5 5 5 5 4 e . .&#10;            . . 5 5 5 5 5 4 5 5 5 5 4 e . .&#10;            . . 5 5 5 5 5 4 5 5 5 5 4 e . .&#10;            . . 5 5 5 5 5 4 4 5 5 5 e e . .&#10;            . . . 5 5 5 5 5 5 5 5 e e . . .&#10;            . . . . 4 5 5 5 5 4 e e . . . .&#10;            . . . . . e e e e e e . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;        &#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="u=rl/T]30PDN[hGv;*3g" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">coin</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">15</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">110</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="_K_MEtiBk[Z;GIdq2?=V" type="Sprite_blockCombine_set">
+<field name="property">Sprite.lifespan</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">coin</field>
+</block>
+</value>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">4000</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id=",-c@)3(MgMT5iK*,qnFo" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">2500</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="=xTu!I,9xcE?Hpvg[?q9" type="variables_set">
+<field name="VAR">bomb</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.projectile.explosion1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Bomb</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="?gbT({8sT=QS%6UvR6Yu" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">bomb</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">0</field>
+</shadow>
+</value>
+<next>
+<block id="FhJiBtKFv@M!kA81uiDY" type="spritesetvel">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">bomb</field>
+</block>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">-30</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">30</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">50</field>
+</shadow>
+</value>
+<next>
+<block id="axH^+x%=H^SSG-IGbd0k" type="spritesetsetflag">
+<field name="flag">SpriteFlag.AutoDestroy</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">bomb</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="cQaj:Q;WGFP;sp/jY[RW" type="function_definition">
+<mutation name="checkWin" >
+</mutation>
+<statement name="STACK">
+<block id="Z6QyG{(+N1L4:L},kpai" type="controls_if">
+<mutation elseif="1" else="0" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GTE</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player1</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">winScore</field>
+</block>
+</value>
+</block>
+</value>
+<value name="IF1">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GTE</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player2</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">winScore</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="8k6y$|@Xo$iT]N#9l$Vw" type="game_setgameovermessage">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+<value name="message">
+<shadow type="text">
+<field name="TEXT">PLAYER 1 WINS!</field>
+</shadow>
+</value>
+<next>
+<block id="kF-a,~{LF7Zk{q)9XZMP" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<statement name="DO1">
+<block id="R`0b#oPP#e)$=E1h)gUh" type="game_setgameovermessage">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+<value name="message">
+<shadow type="text">
+<field name="TEXT">PLAYER 2 WINS!</field>
+</shadow>
+</value>
+<next>
+<block id="{{jx;f{U7^zMoLPMjD~C" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+<block id="6svx:fa)G+U2Zf^ks$:`" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="FvYuU1J9GQ0WZ~3EgJ@|" type="spritedestroy2">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<next>
+<block id="P^m[Vw63*2c#gRwAYDQO" type="pichangescore">
+<field name="player">info.player1</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="Jvl)vdNPJjMfv[#ggm9*" type="function_call">
+<mutation name="checkWin" />
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="2tB7c,+O3T0]Iht}y$bS" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player2</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="hc78^d:.7|zo=uSM+iT)" type="spritedestroy2">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<next>
+<block id="4Q#l|tbjrWrQ=)N2eikF" type="pichangescore">
+<field name="player">info.player2</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="?f!L^Qy}(yfGRBJSWA{9" type="function_call">
+<mutation name="checkWin" />
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="+0@;Qh=;]O7zu@M(FJ$L" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Bomb</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="z0.CdL0Hx50LgXvm#8e0" type="spritedestroy2">
+<mutation _expanded="2" />
+<field name="effect">effects.fire</field>
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">200</field>
+</shadow>
+</value>
+<next>
+<block id="B}(OC61~+lltp$W/FTvD" type="pichangescore">
+<field name="player">info.player1</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-2</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="$-0RE9;C8pq):qw*4kNS" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player2</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Bomb</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="^39CNHZh?4%o+q:zd!cf" type="spritedestroy2">
+<mutation _expanded="2" />
+<field name="effect">effects.fire</field>
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">200</field>
+</shadow>
+</value>
+<next>
+<block id="nH*klnhr?.?Xv1Pcw+o8" type="pichangescore">
+<field name="player">info.player2</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-2</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="8!t1uyo=9_Nc90B-;itQ" type="gamecountdownevent">
+<statement name="HANDLER">
+<block id="9eo-EtZmT5ie0ZNuCdxL" type="controls_if">
+<mutation elseif="1" else="1" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GT</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player1</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player2</field>
+</block>
+</value>
+</block>
+</value>
+<value name="IF1">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GT</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player2</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="piscore">
+<field name="player">info.player1</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="7w;)mzf9fnTH*mC5gm4Z" type="game_setgameovermessage">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+<value name="message">
+<shadow type="text">
+<field name="TEXT">PLAYER 1 WINS!</field>
+</shadow>
+</value>
+</block>
+</statement>
+<statement name="DO1">
+<block id="Gc14}cB2j_p[tv6J|D|_" type="game_setgameovermessage">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+<value name="message">
+<shadow type="text">
+<field name="TEXT">PLAYER 2 WINS!</field>
+</shadow>
+</value>
+</block>
+</statement>
+<statement name="ELSE">
+<block id="]IqFMF!|p=$)Evb~y.;%" type="game_setgameovermessage">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+<value name="message">
+<shadow type="text">
+<field name="TEXT">DRAW!</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block id="c2SL}6~.DQdXF^Y{qk2*" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="d5!xp5y1;A^Fpg5|CIJ6" type="variables_set">
+<field name="VAR">winScore</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<next>
+<block id="tdX15_1S~(zN!E={gTQn" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">6</field>
+</shadow>
+</value>
+<next>
+<block id="Q*EB5U(Z4rSGUR-[=O,J" type="variables_set">
+<field name="VAR">p1</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="X[WYX1V@4}MF#%s#6jY~" type="variables_set">
+<field name="VAR">p2</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.princess2Front</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player2</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="%U1nSep8*N|@7g+:8Gq@" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">p1</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">30</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">60</field>
+</shadow>
+</value>
+<next>
+<block id="T]fu2:l@4Tdo2)S$^N:X" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">p2</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">130</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">60</field>
+</shadow>
+</value>
+<next>
+<block id="11Js,n}SHGnB|o_0AVp%" type="ctrlgame_control_sprite">
+<mutation _expanded="2" />
+<field name="controller">controller.player1</field>
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">p1</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">90</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">90</field>
+</shadow>
+</value>
+<next>
+<block id="p~UMBY{GU@M8k5^=]/w`" type="ctrlgame_control_sprite">
+<mutation _expanded="2" />
+<field name="controller">controller.player2</field>
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">p2</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">90</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">90</field>
+</shadow>
+</value>
+<next>
+<block id="9aR95NoFCNG)bkOvfKFF" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">p1</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="b7Psz6+)_a+1~,cFQA+{" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">p2</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="efr5fA{.JU:1~jN[Fm)7" type="pisetscore">
+<field name="player">info.player1</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block id="{py5||Qee[dg$*p;F9JC" type="pisetscore">
+<field name="player">info.player2</field>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block id="MRW[0Dx|=gKUm?9^0ox+" type="gamecountdown">
+<value name="duration">
+<shadow type="math_number">
+<field name="NUM">60</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

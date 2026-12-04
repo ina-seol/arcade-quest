@@ -1,0 +1,94 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="Up/pd-=IKO+hI%a+O@3*" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="eaz`m,j7-_2zsmc;Isy^" type="variables_set">
+<field name="VAR">enemy</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.space.spaceSmallAsteroid0</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="Z7Uc@mCsFl.Z!,(H7Z6U" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">0</field>
+</shadow>
+</value>
+<next>
+<block id="31lleoE6Y/I8pwiVcu`x" type="spritesetvel">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">50</field>
+</shadow>
+</value>
+<next>
+<block id="3,7NQVhRcni#AC`YX9s}" type="spritesetsetflag">
+<field name="flag">SpriteFlag.AutoDestroy</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">enemy</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">PIXEL CODE BOOK 25. &#49828;&#54532;&#46972;&#51060;&#53944; &#51088;&#46041; &#49373;&#49457; &#40;Spawning&#41;</comment>
+</block>
+</xml>

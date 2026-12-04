@@ -1,0 +1,16 @@
+control.runInParallel(function () {
+    pause(300)
+    tiles.placeOnTile(hero, tiles.getTileLocation(8, 3))
+    pause(1200)
+    console.log("T door_without_key opened=" + tiles.tileAtLocationEquals(tiles.getTileLocation(9, 3), sprites.dungeon.doorOpenEast))
+    tiles.placeOnRandomTile(hero, sprites.dungeon.buttonOrange)
+    pause(300)
+    console.log("T pressed=" + buttonPressed + " keys=" + sprites.allOfKind(SpriteKind.Food).length)
+    let k = sprites.allOfKind(SpriteKind.Food)[0]
+    hero.setPosition(k.x, k.y)
+    pause(200)
+    console.log("T hasKey=" + hasKey)
+    tiles.placeOnTile(hero, tiles.getTileLocation(8, 3))
+    pause(1500)
+    console.log("T door_with_key opened=" + tiles.tileAtLocationEquals(tiles.getTileLocation(9, 3), sprites.dungeon.doorOpenEast) + " x=" + Math.round(hero.x))
+})

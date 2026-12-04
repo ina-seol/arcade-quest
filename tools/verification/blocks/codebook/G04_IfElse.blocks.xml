@@ -1,0 +1,79 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="zHrRslEI/[ch.f%wX(`N" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="|0,bhW]_l{v:O~mb,#(|" type="hudsetScore">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">2</field>
+</shadow>
+</value>
+<next>
+<block id="X7r:M3b(U^QjcUSpQj,," type="controls_if">
+<mutation elseif="0" else="1" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GTE</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="hudScore">
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="}/qcB7W.CXaTvuY:w.-," type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+<statement name="ELSE">
+<block id="w//=:^lm+++5Z8wJZj~e" type="spritesaytext">
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text">
+<field name="TEXT">Not yet!</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 4. &#51312;&#44148;&#47928; &#40;If &#47; Else&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

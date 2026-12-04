@@ -1,0 +1,6 @@
+// PIXEL CODE BOOK 26. 스프라이트 제거 (Destroy)
+let enemy = sprites.create(sprites.space.spaceSmallAsteroid0, SpriteKind.Enemy)
+enemy.setFlag(SpriteFlag.AutoDestroy, true)
+enemy.setVelocity(0, 80)
+let apple = sprites.create(sprites.food.smallApple, SpriteKind.Food)
+sprites.destroy(apple, effects.fire, 500)

@@ -1,0 +1,18 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="yJV(DN{1(JdH!aWAZ%]s" type="particlesStartScreenAnimation">
+<field name="effect">effects.starField</field>
+<next>
+<block id="e_Z#`e2b26s4zB-D;vza" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">15</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

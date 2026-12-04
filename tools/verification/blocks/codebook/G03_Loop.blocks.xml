@@ -1,0 +1,74 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="PAQSJhww$(^Fc=+XNU]t" type="controls_repeat_ext">
+<value name="TIMES">
+<shadow type="math_whole_number">
+<field name="NUM">5</field>
+</shadow>
+</value>
+<statement name="DO">
+<block id="InY*j)U#s81@6qIv})F(" type="variables_set">
+<field name="VAR">coin</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.food.smallApple</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="i+Tr-}ks#m6[xFOnnraN" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">coin</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">110</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">PIXEL CODE BOOK 3. &#48152;&#48373; &#44396;&#51312; &#40;Loop&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

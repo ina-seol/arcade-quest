@@ -1,0 +1,69 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="V?LZ0E%5nBbyx2S}uwCO" type="function_definition">
+<mutation name="spawnCoin" >
+</mutation>
+<statement name="STACK">
+<block id="-*#Ee4DM(SEN~ldxb+X}" type="variables_set">
+<field name="VAR">coin</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.food.smallApple</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="rF?RyG_K)38Peb#QN#_1" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">coin</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">60</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">PIXEL CODE BOOK 7. &#54632;&#49688; &#40;Function&#41;</comment>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="o3!@HjH#z;cdY_Rlu;H+" type="function_call">
+<mutation name="spawnCoin" />
+<next>
+<block id="l.0]r{^V3!~,AM9#vWe{" type="function_call">
+<mutation name="spawnCoin" />
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

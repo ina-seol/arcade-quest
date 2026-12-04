@@ -1,0 +1,340 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="6nkpq_vG$ar%@0Jf^KbL" type="keyonevent">
+<field name="button">controller.A</field>
+<field name="event">ControllerButtonEvent.Pressed</field>
+<statement name="HANDLER">
+<block id="bu!^}TPfFh`p~z.`v[]?" type="controls_if">
+<mutation elseif="0" else="0" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="spritehasobstacle">
+<field name="direction">CollisionDirection.Bottom</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="545Q!Odx+Y(2po`jAMhu" type="Sprite_blockCombine_set">
+<field name="property">Sprite.vy&#64;set</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="value">
+<block type="math_arithmetic">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">jumpPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+<block id="y9/OG6_0U1+[Egt*@f$4" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.collectibleBlueCrystal</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="yr1]-:6Y)%oS$+c!Oiaf" type="mapsettileat">
+<value name="loc">
+<shadow type="mapgettile"/>
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;    </field>
+</shadow>
+</value>
+<next>
+<block id="!b)6jp^xznOCh)i[nW/G" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="j)j-3EiIeAZDk45]cf6B" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.hazardLava0</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="Hsuls6x;Auc}])EEdml^" type="controls_if">
+<mutation elseif="0" else="0" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="spritetileat">
+<field name="direction">TileDirection.Center</field>
+<value name="this">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.hazardLava0</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="XtX]-CrnLi(zBO^oT8hI" type="mapplaceonrandomtile">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">hero</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.stairNorth</field>
+</shadow>
+</value>
+<next>
+<block id="iG(4UmG;9t+ctw{ZEb,2" type="hudChangeLifeBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</statement>
+<comment pinned="false">&#50857;&#50516; &#52856; 2&#44060;&#50640; &#46041;&#49884;&#50640; &#45823;&#51004;&#47732; &#51060;&#48292;&#53944;&#44032; 2&#48264; &#49892;&#54665;&#46120; &#8594; &#45236; &#47800; &#44032;&#50868;&#45936;&#44032; &#50857;&#50516;&#51068; &#46412;&#47564; &#52376;&#47532;&#40;&#51473;&#48373; &#52649;&#46028; &#48169;&#51648;&#41;</comment>
+</block>
+<block id="gY,MnJs0:}.R~Ll`^dHV" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.chestClosed</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="cjy]8TEtkO-(_;i_l!Re" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="/!dFm$NdpD8^TUaB,@r9" type="variables_set">
+<field name="VAR">jumpPower</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">170</field>
+</shadow>
+</value>
+<next>
+<block id="d#p9K}_PC6p0`w;%P@lC" type="variables_set">
+<field name="VAR">gravity</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">400</field>
+</shadow>
+</value>
+<next>
+<block id="v-7uRxR0Rs40Vb#Ohhg%" type="variables_set">
+<field name="VAR">runSpeed</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">80</field>
+</shadow>
+</value>
+<next>
+<block id="29mX|[~f7+;QpKi;.S]8" type="set_current_tilemap">
+<value name="tilemap">
+<shadow type="tiles_tilemap_editor"/>
+<block type="typescript_expression">
+<field name="EXPRESSION">tiles.createTilemap&#40;hex&#96;280008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000050000000000000000000000000000050000000000000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000400000000000000000000000001010101000002020202010101000001010101000000000006000101010101010101030301010101020202020303020202020202020303020202020303010101010102020202020202020303020202020202020203030202020202020203030202020203030202020202&#96;&#44; img&#96;&#10;    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . . . . . . 2 2 2 2 . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . 2 2 2 2 . . 2 2 2 2 2 2 2 . . 2 2 2 2 . . . . . . .&#10;    2 2 2 2 2 2 2 2 . . 2 2 2 2 2 2 2 2 . . 2 2 2 2 2 2 2 . . 2 2 2 2 . . 2 2 2 2 2&#10;    2 2 2 2 2 2 2 2 . . 2 2 2 2 2 2 2 2 . . 2 2 2 2 2 2 2 . . 2 2 2 2 . . 2 2 2 2 2&#10;&#96;&#44; &#91;img&#96;&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;        . . . . . . . . . . . . . . . .&#10;    &#96;&#44; sprites.builtin.forestTiles0&#44; sprites.builtin.forestTiles5&#44; sprites.dungeon.hazardLava0&#44; sprites.dungeon.stairNorth&#44; sprites.dungeon.collectibleBlueCrystal&#44; sprites.dungeon.chestClosed&#93;&#44; TileScale.Sixteen&#41;</field>
+</block>
+</value>
+<next>
+<block id="eIq[T=Oc4CFHp6@`U9-g" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">9</field>
+</shadow>
+</value>
+<next>
+<block id="rH?C7|D7#%8X^SHe=]o-" type="variables_set">
+<field name="VAR">hero</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="!trVeQBcCI!xmZHzB49x" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">hero</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker"/>
+<block type="variables_get">
+<field name="VAR">runSpeed</field>
+</block>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<next>
+<block id="sgo`^d9@cr(wjP*djhYF" type="Sprite_blockCombine_set">
+<field name="property">Sprite.ay&#64;set</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="value">
+<block type="variables_get">
+<field name="VAR">gravity</field>
+</block>
+</value>
+<next>
+<block id="^$CY1Msc`Q0J6y6Siwoq" type="mapplaceonrandomtile">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">hero</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.stairNorth</field>
+</shadow>
+</value>
+<next>
+<block id="z9#Gg1vBpK0M!4|a9wh+" type="camerafollow">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">hero</field>
+</shadow>
+</value>
+<next>
+<block id="#.%D!)MWVW$CE`Dh:nAe" type="hudSetLife">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+<comment pinned="false">TEMPLATE 01 &#8212; PLATFORM ADVENTURE &#40;&#51216;&#54532; &#50529;&#49496;&#41;&#10;&#51312;&#51089;&#58; &#8592; &#8594; &#51060;&#46041;&#44; A&#40;&#49828;&#54168;&#51060;&#49828;&#41; &#51216;&#54532; &#47; &#47785;&#54364;&#58; &#50857;&#50516;&#51012; &#54588;&#54644; &#48372;&#47932; &#49345;&#51088;&#50640; &#46020;&#52265;&#10;&#9999; &#48148;&#45012; &#48380; &#48320;&#49688;&#58; jumpPower&#40;&#51216;&#54532; &#55192;&#41;&#44; gravity&#40;&#51473;&#47141;&#41;&#44; runSpeed&#40;&#45804;&#47532;&#44592; &#49549;&#46020;&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

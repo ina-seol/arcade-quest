@@ -1,0 +1,74 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="uiz(pOMlmY2nR5H[YG|_" type="keyonevent">
+<field name="button">controller.A</field>
+<field name="event">ControllerButtonEvent.Pressed</field>
+<statement name="HANDLER">
+<block id="W1/Gi9vM,FMr}p:Z!aYJ" type="Sprite_blockCombine_set">
+<field name="property">Sprite.vy&#64;set</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-170</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="it:D4i5R+]#**MYCyLnF" type="variables_set">
+<field name="VAR">hero</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="p_or{l:~_7,oK$@$jb`M" type="Sprite_blockCombine_set">
+<field name="property">Sprite.ay&#64;set</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">400</field>
+</shadow>
+</value>
+<next>
+<block id="6H(klF?0vcFq,F+CdI`0" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">hero</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 19. &#51473;&#47141; &#40;Gravity&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

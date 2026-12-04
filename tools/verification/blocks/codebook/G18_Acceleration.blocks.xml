@@ -1,0 +1,60 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="euYi$7P)LLRkHxz)Rp^G" type="variables_set">
+<field name="VAR">car</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.vehicle.carRedRight</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="P4HN%pIF6]e!In+b;3{6" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">car</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">10</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">60</field>
+</shadow>
+</value>
+<next>
+<block id="wBl!#{Yrzkp(zxG~ywUG" type="Sprite_blockCombine_set">
+<field name="property">Sprite.ax&#64;set</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">car</field>
+</block>
+</value>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">30</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 18. &#44032;&#49549;&#46020; &#40;Acceleration&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

@@ -1,0 +1,45 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="7W$NiZ_pNV95}6R|]8|o" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.space.spaceRedShip</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="0$Hj6GYMvs}01qOR{Vn?" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">80</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 9. &#51340;&#54364; &#40;Coordinates &#40;x&#44; y&#41;&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<div id="root"><div id="wrap"><div class="game-player">
+<div id="safari-enable-game"></div>
+<canvas id="game-screen" width="160" height="120" style="width:480px;height:360px;image-rendering:pixelated"></canvas>
+<div id="game-buttons-container"></div><div id="joystick-container"></div>
+<div id="debug-stats"></div>
+</div></div></div>
+<script src="pxtsim.js"></script><script src="common-sim.js"></script><script src="sim.js"></script>
+<script>
+window.__logs=[];
+const ol=console.log; console.log=function(){__logs.push([].join.call(arguments,' '));ol.apply(console,arguments)};
+window.__serial=[];window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='serial'){__serial.push(d.data)}});
+window.runCode=function(code){
+  pxsim.Embed.start();
+  window.postMessage({type:'run', id:'x'+Date.now(), code:code, options:{}, boardDefinition:undefined, parts:[], partDefinitions:{}, fnArgs:{}, frameCounter:1, refCountingDebug:false, mute:true, activePlayer: undefined}, '*');
+};
+</script></body></html>

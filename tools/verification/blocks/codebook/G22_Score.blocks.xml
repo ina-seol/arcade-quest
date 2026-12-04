@@ -1,0 +1,23 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="7immI`EK{^t|uQB^0u8*" type="hudsetScore">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block id="W{qrH(T5/?T|2wK9`,|A" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 22. &#51216;&#49688; &#40;Score&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

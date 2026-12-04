@@ -1,0 +1,254 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="+9/(Z3!cKMZJ~.Tm-f=Z" type="gamecountdownevent">
+<statement name="HANDLER">
+<block id="/6R3IGrqQ4=l#EM3}mmr" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block id="9TgJC}~_ctSB@e(5PA_(" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="Md{=J20tXLC62JDG%)$1" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="mmhZjHuYEZwTBFg[MFj=" type="spritesetpos">
+<value name="sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">110</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="Q`~kP%fUVdXXNaldS[(H" type="gameSplash">
+<mutation _expanded="1" />
+<value name="title">
+<shadow type="text">
+<field name="TEXT">MONSTER SNACK HUNT</field>
+</shadow>
+</value>
+<value name="subtitle">
+<shadow type="text">
+<field name="TEXT">Eat snacks for 30 sec!</field>
+</shadow>
+</value>
+<next>
+<block id="0hEg%.tT[PkE-ubCMXQw" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">9</field>
+</shadow>
+</value>
+<next>
+<block id="PLVQNTexh*n,cg_+Aeo^" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . 7 7 . . . . . . .&#10;    . . . . . 7 7 7 7 7 7 . . . . .&#10;    . . . . 7 7 7 7 7 7 7 7 . . . .&#10;    . . . 7 7 1 7 7 7 7 7 7 7 . . .&#10;    . . 7 7 1 7 7 7 7 7 7 7 7 7 . .&#10;    . . 7 7 7 f 1 7 7 7 7 f 1 7 . .&#10;    . . 7 7 7 f f 7 7 7 7 f f 7 . .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 3 3 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 6 7 7 7 7 7 7 7 7 7 7 7 7 6 .&#10;    . 6 6 7 7 7 7 7 7 7 7 7 7 6 6 .&#10;    . . 6 6 6 6 6 6 6 6 6 6 6 6 . .&#10;    . . . . . . . . . . . . . . . .&#10;&#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="5-oI{Z3Q^W#h))1@p%#d" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+<next>
+<block id="7O,l+wtica46oU{s]7ue" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">20</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+<next>
+<block id="fx##7IDy-Av~lKW6=M^K" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">mySprite</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="}n22;I*eCv#6vO:ktk/w" type="variables_set">
+<field name="VAR">snack</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.food.smallBurger</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="RuygtjAB$GdTOI4tXq*l" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">snack</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">150</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">110</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="!kZv:6WvO)wCsKRIL4Nv" type="gamecountdown">
+<value name="duration">
+<shadow type="math_number">
+<field name="NUM">30</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

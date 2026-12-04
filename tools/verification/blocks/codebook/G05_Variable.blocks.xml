@@ -1,0 +1,53 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="y,,8}GD|PyUGLs@NFd9I" type="variables_change">
+<field name="VAR">keyCount</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="kYx~{F#iT+9m!RmU~.di" type="variables_set">
+<field name="VAR">hero</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="r5~XYVT7cOby_TBcS.y6" type="spritesaytext">
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">hero</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text"><field name="TEXT"></field></shadow>
+<block type="variables_get">
+<field name="VAR">keyCount</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<comment h="120" w="320" data="0">
+PIXEL CODE BOOK 5. &#48320;&#49688; &#40;Variable&#41;
+</comment>
+</xml>

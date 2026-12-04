@@ -1,0 +1,118 @@
+[
+ {
+  "test": "M09 Snack: 간식 먹으면 점수 +1",
+  "file": "basic-missions/M09.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T start score=0",
+   "T after1 score=1",
+   "T after2 score=2"
+  ]
+ },
+ {
+  "test": "DUNGEON FINAL: 열쇠·탈출·몬스터",
+  "file": "dungeon-escape/DungeonEscape_FINAL.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T keys_on_map=3",
+   "T monsters=1 life=3",
+   "T at_exit_without_keys keyCount=0",
+   "T collected keyCount=3 score=300",
+   "T after_monster life=2",
+   "T reached_exit"
+  ]
+ },
+ {
+  "test": "DUNGEON ADVANCED: 스테이지2·상자·포털",
+  "file": "dungeon-escape/DungeonEscape_ADVANCED.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T stage=1 keys=3 monsters=1",
+   "T stage=2 keys=3 monsters=1 score=300",
+   "T chest score=800",
+   "T portal onRed=true",
+   "T stage2 keys=3"
+  ]
+ },
+ {
+  "test": "GALAXY FINAL: 자동삭제·격추·충돌",
+  "file": "galaxy-defender/GalaxyDefender_FINAL.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T enemies_alive_after5s=2 score=0",
+   "T after_fire score=1",
+   "T after_crash lost=1 crashedEnemyGone=yes"
+  ]
+ },
+ {
+  "test": "GALAXY ADVANCED: 보스",
+  "file": "galaxy-defender/GalaxyDefender_ADVANCED.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T bossMode=true bossHP=0",
+   "T bossHP=0"
+  ]
+ },
+ {
+  "test": "T01 PLATFORM: 자동 플레이 완주",
+  "file": "game-templates/T01_PlatformAdventure.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T t=0 col=1 life=3 score=0",
+   "T t=1 col=4 life=3 score=0",
+   "T t=2 col=9 life=3 score=0",
+   "T t=3 col=13 life=3 score=0",
+   "T t=4 col=18 life=3 score=10",
+   "T t=5 col=23 life=3 score=10",
+   "T t=6 col=28 life=3 score=10",
+   "T t=7 col=33 life=3 score=20"
+  ]
+ },
+ {
+  "test": "T01 PLATFORM: 용암 2칸 동시 = 생명 -1",
+  "file": "game-templates/T01_PlatformAdventure.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T life0=3",
+   "T after life=2"
+  ]
+ },
+ {
+  "test": "T03 SHOOTER: 보스 격파",
+  "file": "game-templates/T03_GalaxyShooter.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T bossOn=true score=10",
+   "T bossHP=0"
+  ]
+ },
+ {
+  "test": "T04 RACER: 생존 점수·가속",
+  "file": "game-templates/T04_PixelRacer.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T score=6 trafficSpeed=70 sprites=1/2"
+  ]
+ },
+ {
+  "test": "T05 PUZZLE: 순서 퍼즐",
+  "file": "game-templates/T05_PuzzleDungeon.ts",
+  "result": "PASS",
+  "missing": [],
+  "log": [
+   "T door_without_key opened=false",
+   "T pressed=true keys=1",
+   "T hasKey=true",
+   "T door_with_key opened=true x=169"
+  ]
+ }
+]

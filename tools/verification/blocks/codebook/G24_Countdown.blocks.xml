@@ -1,0 +1,25 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="*0aM[?/6Ev;z2=Y{nqpW" type="gamecountdownevent">
+<statement name="HANDLER">
+<block id="CsDLT=ZK!!![l?h~zCa-" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="}Z2[)kEJ*pf:kv5k26L@" type="gamecountdown">
+<value name="duration">
+<shadow type="math_number">
+<field name="NUM">30</field>
+</shadow>
+</value>
+<comment pinned="false">PIXEL CODE BOOK 24. &#52852;&#50868;&#53944;&#45796;&#50868; &#40;Countdown&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

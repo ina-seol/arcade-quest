@@ -1,0 +1,445 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<variables>
+<variable type="KIND_SpriteKind">Line</variable>
+</variables>
+<block id="rX[@R~}0fh{4}oP4/(?l" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">400</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="T8}[W{OuVdm3MhzO0*GD" type="variables_set">
+<field name="VAR">line</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;        1 1&#10;        1 1&#10;        1 1&#10;        1 1&#10;        1 1&#10;        1 1&#10;        &#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Line</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="JWcnFWdba!}8!KgM^w}v" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">line</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">80</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">0</field>
+</shadow>
+</value>
+<next>
+<block id="LVKNL66JiWx!I)Cm$D`:" type="spritesetvel">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">line</field>
+</block>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker"/>
+<block type="math_arithmetic">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">trafficSpeed</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">40</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="hjhp2z*CoKjQ)]GRTh5y" type="spritesetsetflag">
+<field name="flag">SpriteFlag.AutoDestroy</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">line</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="]it(pY3;!V~$BSpxGg}u" type="Sprite_blockCombine_set">
+<field name="property">Sprite.z</field>
+<value name="mySprite">
+<block type="variables_get">
+<field name="VAR">line</field>
+</block>
+</value>
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#46020;&#47196; &#51473;&#50521;&#49440;&#40;&#51109;&#49885;&#41;</comment>
+</block>
+<block id="YYxWy=KJ?HQ/r5d%eM74" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">1200</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="!X~Ur:jNW^).MQ0.e?*n" type="variables_set">
+<field name="VAR">traffic</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.vehicle.carBlueFront</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="bhvxGm4Q=DL5i65Gp}r5" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">traffic</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker"/>
+<block type="device_random">
+<value name="min">
+<shadow type="math_number">
+<field name="NUM">20</field>
+</shadow>
+</value>
+<value name="limit">
+<shadow type="math_number">
+<field name="NUM">140</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">0</field>
+</shadow>
+</value>
+<next>
+<block id="U6VD~-E`!4#NS0[Y#lov" type="spritesetvel">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">traffic</field>
+</block>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker"/>
+<block type="variables_get">
+<field name="VAR">trafficSpeed</field>
+</block>
+</value>
+<next>
+<block id="[~-hI#LHmdv~-=j2o?8X" type="spritesetsetflag">
+<field name="flag">SpriteFlag.AutoDestroy</field>
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">traffic</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#45796;&#47480; &#52264; &#46321;&#51109;</comment>
+</block>
+<block id="!G5Q-6~NJ2tC(i!T8A@N" type="gameinterval">
+<value name="period">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<statement name="HANDLER">
+<block id="S3Uj|}v_?[;%3E~{r~^9" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="2H:h:*RVfkiMe126W*(k" type="controls_if">
+<mutation elseif="0" else="0" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">EQ</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="math_modulo">
+<value name="DIVIDEND">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="hudScore">
+</block>
+</value>
+<value name="DIVISOR">
+<shadow type="math_number">
+<field name="NUM">5</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="hmMxU`pS(Jkb^=vAa}Ro" type="variables_change">
+<field name="VAR">trafficSpeed</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">1&#52488; &#48260;&#54008; &#46412;&#47560;&#45796; 1&#51216;&#44; 5&#51216;&#47560;&#45796; &#45908; &#48744;&#46972;&#51664;</comment>
+</block>
+<block id="fQ=U=0IsXzL9R;D-4Z6/" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="*j)56P/H3!mG6?S8Ix{r" type="spritedestroy2">
+<mutation _expanded="2" />
+<field name="effect">effects.fire</field>
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">200</field>
+</shadow>
+</value>
+<next>
+<block id="A4Y02nJi_,Wt{+IM_QHW" type="hudChangeLifeBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<next>
+<block id="M3o/%RT(^H013z0n(~/t" type="camerashake">
+<value name="amplitude">
+<shadow type="math_number_minmax">
+<mutation min="1" max="8" label="Amplitude" />
+<field name="SLIDER">6</field>
+</shadow>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">400</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="eU@XKM5fAy/$%tc_r/u@" type="variables_set">
+<field name="VAR">carSpeed</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">120</field>
+</shadow>
+</value>
+<next>
+<block id="(GEO|jEuFE{/[feiocBV" type="variables_set">
+<field name="VAR">trafficSpeed</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">60</field>
+</shadow>
+</value>
+<next>
+<block id="m|Ns$JKEQ41s(r^lYWXr" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">11</field>
+</shadow>
+</value>
+<next>
+<block id="G%J,*B#@DpowuUWO7!Kb" type="variables_set">
+<field name="VAR">car</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.vehicle.carRedBack</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="0$_z[d5N@^jj|.f#P_L0" type="spritesetpos">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">car</field>
+</block>
+</value>
+<value name="x">
+<shadow type="positionPicker">
+<field name="index">80</field>
+</shadow>
+</value>
+<value name="y">
+<shadow type="positionPicker">
+<field name="index">100</field>
+</shadow>
+</value>
+<next>
+<block id="mGin5`jDFWl}@[/P(2!u" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">car</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker"/>
+<block type="variables_get">
+<field name="VAR">carSpeed</field>
+</block>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">0</field>
+</shadow>
+</value>
+<next>
+<block id="`xmaC{4x4/m{W[qtcVcX" type="spritesetsetstayinscreen">
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">car</field>
+</block>
+</value>
+<value name="on">
+<shadow type="toggleOnOff">
+<field name="on">true</field>
+</shadow>
+</value>
+<next>
+<block id="q6xKm`|gs%e.HPE~W/f:" type="hudSetLife">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

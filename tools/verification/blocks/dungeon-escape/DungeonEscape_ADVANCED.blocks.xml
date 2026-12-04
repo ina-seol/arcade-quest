@@ -1,0 +1,723 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="JTg7xIBt]A-=$,(SDw8(" type="function_definition">
+<mutation name="startStage" >
+</mutation>
+<statement name="STACK">
+<block id=",EER-QQtgi5~;#qA9f8|" type="sprites_destroy_all_sprites_of_kind">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<next>
+<block id="v8Gh}hKXi@Z?{.R]fxKS" type="sprites_destroy_all_sprites_of_kind">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+<next>
+<block id="qBttP.-2W,{$:jfRz5+z" type="variables_set">
+<field name="VAR">keyCount</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block id="lyy!d1}QNKY{):5R@(u(" type="controls_if">
+<mutation elseif="0" else="1" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">EQ</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">stage</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="evf{8*.5X;^jycDcNFLi" type="set_current_tilemap">
+<value name="tilemap">
+<shadow type="tiles_tilemap_editor"/>
+<block type="typescript_expression">
+<field name="EXPRESSION">tiles.createTilemap&#40;hex&#96;14000f00010101010101010101010101010101010101010101020000000000010000000000000001000003010100010101010001000101010101000100010001010001000000000100010000000100000000000101000100010101010001000100010101010100010100000000000000010100010000000000010001010101000100010101000001010101010001000101000000010300000005000100000001000000010100010101010100010101010001000101010001010000000000010000000000000100000001000101010101010001010101010101000100010100010103000001000000000000000000010000000001010001000101010101000100010101000101000101000100000000000000010000000000010004010101010101010101010101010101010101010101&#96;&#44; img&#96;&#10;        2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2&#10;        2 . . . . . . 2 . . . . . . . 2 . . . 2&#10;        2 . 2 2 2 2 . 2 . 2 2 2 2 2 . 2 . 2 . 2&#10;        2 . 2 . . . . 2 . 2 . . . 2 . . . . . 2&#10;        2 . 2 . 2 2 2 2 . 2 . 2 . 2 2 2 2 2 . 2&#10;        2 . . . . . . . 2 2 . 2 . . . . . 2 . 2&#10;        2 2 2 . 2 . 2 2 2 . . 2 2 2 2 2 . 2 . 2&#10;        2 . . . 2 . . . . . . 2 . . . 2 . . . 2&#10;        2 . 2 2 2 2 2 . 2 2 2 2 . 2 . 2 2 2 . 2&#10;        2 . . . . . 2 . . . . . . 2 . . . 2 . 2&#10;        2 2 2 2 2 . 2 2 2 2 2 2 2 . 2 . 2 2 . 2&#10;        2 . . . 2 . . . . . . . . . 2 . . . . 2&#10;        2 . 2 . 2 2 2 2 2 . 2 . 2 2 2 . 2 2 . 2&#10;        2 . 2 . . . . . . . 2 . . . . . 2 . . 2&#10;        2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2&#10;    &#96;&#44; &#91;sprites.dungeon.floorDark0&#44; sprites.builtin.brick&#44; sprites.dungeon.stairNorth&#44; sprites.dungeon.floorLightMoss&#44; sprites.dungeon.stairLarge&#44; sprites.dungeon.floorDark2&#93;&#44; TileScale.Sixteen&#41;</field>
+</block>
+</value>
+</block>
+</statement>
+<statement name="ELSE">
+<block id="=HMli^?I/4pW-@yp3V{E" type="set_current_tilemap">
+<value name="tilemap">
+<shadow type="tiles_tilemap_editor"/>
+<block type="typescript_expression">
+<field name="EXPRESSION">tiles.createTilemap&#40;hex&#96;0c000b00010101010101010101010101010200000001000000000701010001010001000100000001010001030001000106010001010001010101000101010001010000000000000000000001010101010101000101010101010800000301000100000401010001010000050000010001010300010101010100000001010101010101010101010101&#96;&#44; img&#96;&#10;        2 2 2 2 2 2 2 2 2 2 2 2&#10;        2 . . . . 2 . . . . . 2&#10;        2 . 2 2 . 2 . 2 . . . 2&#10;        2 . 2 . . 2 . 2 . 2 . 2&#10;        2 . 2 2 2 2 . 2 2 2 . 2&#10;        2 . . . . . . . . . . 2&#10;        2 2 2 2 2 2 . 2 2 2 2 2&#10;        2 . . . . 2 . 2 . . . 2&#10;        2 . 2 2 . . . . . 2 . 2&#10;        2 . . 2 2 2 2 2 . . . 2&#10;        2 2 2 2 2 2 2 2 2 2 2 2&#10;    &#96;&#44; &#91;sprites.dungeon.floorDark0&#44; sprites.builtin.brick&#44; sprites.dungeon.stairNorth&#44; sprites.dungeon.floorLightMoss&#44; sprites.dungeon.stairLarge&#44; sprites.dungeon.floorDark2&#44; sprites.dungeon.chestClosed&#44; sprites.dungeon.collectibleBlueCrystal&#44; sprites.dungeon.collectibleRedCrystal&#44; sprites.dungeon.chestOpen&#93;&#44; TileScale.Sixteen&#41;</field>
+</block>
+</value>
+</block>
+</statement>
+<next>
+<block id="1P0:#Lw3?t:;Wa)1021F" type="mapplaceonrandomtile">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.stairNorth</field>
+</shadow>
+</value>
+<next>
+<block id="x@kU$jK~un@oKvJ8{?:N" type="pxt_controls_for_of">
+<value name="LIST">
+<block type="mapgettilestype">
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.floorLightMoss</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="VAR">
+<block type="variables_get_reporter">
+<mutation duplicateondrag="true" />
+<field name="VAR">value</field>
+</block>
+</value>
+<statement name="DO">
+<block id="cb)X0v=2:K4d{)o4Rl3W" type="variables_set">
+<field name="VAR">key</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . 5 5 5 5 . . . . . . . . . .&#10;            . 5 5 5 5 5 5 . . . . . . . . .&#10;            5 5 . 4 4 . 5 5 . . . . . . . .&#10;            5 5 4 4 4 4 5 5 5 5 5 5 5 5 5 5&#10;            5 5 4 4 4 4 5 5 4 4 4 4 4 4 4 5&#10;            5 5 . 4 4 . 5 5 5 5 5 . 5 . 5 5&#10;            . 5 5 5 5 5 5 . . . . 5 . 5 . .&#10;            . . 5 5 5 5 . . . . . 5 5 5 . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;            . . . . . . . . . . . . . . . .&#10;        &#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="w$a)MJ@HRNkh~;A1h4WO" type="mapplaceontile">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">key</field>
+</shadow>
+</value>
+<value name="loc">
+<shadow type="mapgettile"/>
+<block type="variables_get">
+<field name="VAR">value</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block id="?:ODr?xBz:bVWP.$L%1#" type="pxt_controls_for_of">
+<value name="LIST">
+<block type="mapgettilestype">
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.floorDark2</field>
+</shadow>
+</value>
+</block>
+</value>
+<value name="VAR">
+<block type="variables_get_reporter">
+<mutation duplicateondrag="true" />
+<field name="VAR">value2</field>
+</block>
+</value>
+<statement name="DO">
+<block id="Lm[#zEq^grc+~@i}n[{~" type="variables_set">
+<field name="VAR">monster</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.skellyFront</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="-~htszVIm^Wv%04rLc#`" type="mapplaceontile">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">monster</field>
+</shadow>
+</value>
+<value name="loc">
+<shadow type="mapgettile"/>
+<block type="variables_get">
+<field name="VAR">value2</field>
+</block>
+</value>
+<next>
+<block id="|s,|5R5#mN?ksjT9Y$}m" type="spriteFollowOtherSprite">
+<mutation _expanded="1" />
+<value name="sprite">
+<block type="variables_get">
+<field name="VAR">monster</field>
+</block>
+</value>
+<value name="target">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="speed">
+<block type="math_arithmetic">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number">
+<field name="NUM">25</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="math_arithmetic">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">stage</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#91;A4&#93; &#47788;&#49828;&#53552; &#52856;&#47560;&#45796; &#47788;&#49828;&#53552; &#49548;&#54872; &#40;&#49828;&#53580;&#51060;&#51648; 2&#45716; &#52636;&#48156; &#52856; &#48152;&#45824;&#54200;&#41;</comment>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">DUNGEON ESCAPE &#8212; ADVANCED PACK &#40;&#49900;&#54868; &#44284;&#51228; &#51221;&#45813; &#47784;&#51020;&#41;&#10;&#91;A1&#93; &#48372;&#47932; &#49345;&#51088;  &#91;A2&#93; &#49692;&#44036;&#51060;&#46041; &#54252;&#53560;  &#91;A3&#93; &#47924;&#51201; &#49884;&#44036;&#40;&#44636;&#48737;&#51076;&#41;&#10;&#91;A4&#93; &#47788;&#49828;&#53552; &#50668;&#47084; &#47560;&#47532;  &#91;A5&#93; &#50676;&#49632; &#61; &#49884;&#44036; &#48372;&#45320;&#49828;  &#91;A6&#93; &#45796;&#51020; &#49828;&#53580;&#51060;&#51648;  &#91;A7&#93; &#50676;&#49632; &#44060;&#49688; &#47568;&#54616;&#44592;</comment>
+</block>
+<block id="18pp,,8-zr~v8f{P_AXh" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.chestClosed</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="t)vyXFoVtZdM7kge8W?H" type="mapsettileat">
+<value name="loc">
+<shadow type="mapgettile"/>
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.chestOpen</field>
+</shadow>
+</value>
+<next>
+<block id="zCE?l5Hw!qP91Glc[ZPM" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">500</field>
+</shadow>
+</value>
+<next>
+<block id="o=ym+{?R5TGe32/D1PMh" type="mixer_play_sound">
+<field name="sound">music.baDing</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#91;A1&#93; &#48372;&#47932; &#49345;&#51088;&#58; &#45803;&#55180; &#49345;&#51088;&#47484; &#50676;&#47536; &#49345;&#51088;&#47196; &#48148;&#44984;&#44256; 500&#51216;</comment>
+</block>
+<block id="LD.?xHAN^Mz4=Z0GPQkH" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.collectibleBlueCrystal</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="Jg[8Tu5NMu9]yJYks7[$" type="mapplaceonrandomtile">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.collectibleRedCrystal</field>
+</shadow>
+</value>
+<next>
+<block id="f86MgD~8oJ[z?/Og*h(3" type="startEffectOnSprite">
+<mutation _expanded="1" />
+<field name="effect">effects.halo</field>
+<value name="sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">500</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#91;A2&#93; &#54028;&#46976; &#53356;&#47532;&#49828;&#53448; &#54252;&#53560; &#8594; &#48744;&#44036; &#53356;&#47532;&#49828;&#53448; &#50948;&#52824;&#47196; &#49692;&#44036;&#51060;&#46041;</comment>
+</block>
+<block id="fX$D+HnT,*jUj%nxUnxj" type="spriteshittile">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="tile">
+<shadow type="tileset_tile_picker">
+<field name="tile">sprites.dungeon.stairLarge</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_location">
+<block type="argument_reporter_custom">
+<mutation typename="tiles.Location" duplicateondrag="true" />
+<field name="VALUE">location</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id=")K~|MCvcn#`-8Oh@?tu4" type="controls_if">
+<mutation elseif="0" else="1" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">GTE</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">keyCount</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="BOQ-QnS%rVK)4,0r+^Fg" type="controls_if">
+<mutation elseif="0" else="1" />
+<value name="IF0">
+<shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow>
+<block type="logic_compare">
+<field name="OP">EQ</field>
+<value name="A">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="variables_get">
+<field name="VAR">stage</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block id="@*ypfiJhlh0c^Yn.q6|T" type="variables_set">
+<field name="VAR">stage</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">2</field>
+</shadow>
+</value>
+<next>
+<block id="J|[;TAug3@Y%{^6nic#7" type="gameSplash">
+<value name="title">
+<shadow type="text">
+<field name="TEXT">STAGE 2</field>
+</shadow>
+</value>
+<next>
+<block id=":Nn8x%YH;m-aj.t7aW5B" type="function_call">
+<mutation name="startStage" />
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block id="*2!$oC$ix@jBwO3.}G4H" type="gameOver2">
+<value name="win">
+<shadow type="toggleWinLose">
+<field name="win">true</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</statement>
+<statement name="ELSE">
+<block id="e4Vp0nw=f`-=faRf1K}`" type="spritesaytext">
+<mutation _expanded="2" />
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text">
+<field name="TEXT">Find 3 keys!</field>
+</shadow>
+</value>
+<value name="timeOnScreen">
+<shadow type="timePicker">
+<field name="ms">500</field>
+</shadow>
+</value>
+<value name="animated">
+<shadow type="logic_boolean">
+<field name="BOOL">FALSE</field>
+</shadow>
+</value>
+</block>
+</statement>
+</block>
+</statement>
+<comment pinned="false">&#91;A6&#93; &#53448;&#52636;&#44396;&#58; &#49828;&#53580;&#51060;&#51648; 1&#51060;&#47732; &#45796;&#51020; &#49828;&#53580;&#51060;&#51648;&#47196;&#44; &#49828;&#53580;&#51060;&#51648; 2&#47732; &#49849;&#47532;</comment>
+</block>
+<block id="CT+/-M}~X5KsiA:_4?/P" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Food</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="50kT}m_L|lJ^Tldk~Mv3" type="spritedestroy2">
+<value name="sprite">
+<shadow type="variables_get"/>
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<next>
+<block id="HjItLBV]+X_mv5eY#88I" type="variables_change">
+<field name="VAR">keyCount</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="QB*7!?#}qrx:X2O52P7k" type="hudChangeScoreBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">100</field>
+</shadow>
+</value>
+<next>
+<block id="W{@Nk=UnK^:IPPrgJeAR" type="gamechangecountdown">
+<value name="seconds">
+<shadow type="math_number">
+<field name="NUM">10</field>
+</shadow>
+</value>
+<next>
+<block id="`w4cpW1iSNIoM!}sqA9D" type="spritesaytext">
+<mutation _expanded="2" />
+<value name="this">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="text">
+<shadow type="text"><field name="TEXT"></field></shadow>
+<block type="variables_get">
+<field name="VAR">keyCount</field>
+</block>
+</value>
+<value name="timeOnScreen">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<value name="animated">
+<shadow type="logic_boolean">
+<field name="BOOL">FALSE</field>
+</shadow>
+</value>
+<comment pinned="false">&#91;A7&#93; &#51648;&#44552;&#44620;&#51648; &#47784;&#51008; &#50676;&#49632; &#44060;&#49688; &#47568;&#54616;&#44592;</comment>
+</block>
+</next>
+<comment pinned="false">&#91;A5&#93; &#50676;&#49632;&#47484; &#52286;&#51004;&#47732; &#49884;&#44036; &#43;10&#52488;</comment>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block id="=HX#3j+A,uHJxj+[uUHk" type="spritesoverlap">
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+<value name="otherKind">
+<shadow type="spritekind">
+<field name="MEMBER">Enemy</field>
+</shadow>
+</value>
+<value name="HANDLER_DRAG_PARAM_sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="HANDLER_DRAG_PARAM_otherSprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" duplicateondrag="true" />
+<field name="VALUE">otherSprite</field>
+</block>
+</value>
+<statement name="HANDLER">
+<block id="t/x.rdh1tQsz2Od]x8eH" type="hudChangeLifeBy">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">-1</field>
+</shadow>
+</value>
+<next>
+<block id="-mK`uxg*@QVzixv-,=z=" type="camerashake">
+<value name="amplitude">
+<shadow type="math_number_minmax">
+<mutation min="1" max="8" label="Amplitude" />
+<field name="SLIDER">4</field>
+</shadow>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">300</field>
+</shadow>
+</value>
+<next>
+<block id="LFScs7V/s(2GI1r!b$8L" type="startEffectOnSprite">
+<mutation _expanded="1" />
+<field name="effect">effects.blizzard</field>
+<value name="sprite">
+<block type="argument_reporter_custom">
+<mutation typename="Sprite" />
+<field name="VALUE">sprite</field>
+</block>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+<next>
+<block id="NKF]MxsG#zzKp_rrU.;S" type="device_pause">
+<value name="pause">
+<shadow type="timePicker">
+<field name="ms">1000</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<comment pinned="false">&#91;A3&#93; &#47924;&#51201; &#49884;&#44036;&#58; 1&#52488; &#46041;&#50504; &#44636;&#48737;&#51060;&#47728; &#45796;&#49884; &#47582;&#51648; &#50506;&#51020;</comment>
+</block>
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="meyNgxl[cOCi?5=?od2S" type="variables_set">
+<field name="VAR">stage</field>
+<value name="VALUE">
+<shadow type="math_number">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block id="V#m9+j9/5Lkz/2V58sM0" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker"/>
+<block type="image_picker">
+<field name="image">sprites.castle.heroWalkFront1</field>
+</block>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="G:JiN#*,:z-n(tCGv$}:" type="game_control_sprite">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<next>
+<block id="`jW6sT6^^pm5[:jTnP=(" type="camerafollow">
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<next>
+<block id="KYhiM{e0*84aDYm:7!te" type="hudSetLife">
+<value name="value">
+<shadow type="math_number">
+<field name="NUM">3</field>
+</shadow>
+</value>
+<next>
+<block id="F:z~xek8y|$ZMj5Y%2^}" type="gamecountdown">
+<value name="duration">
+<shadow type="math_number">
+<field name="NUM">120</field>
+</shadow>
+</value>
+<next>
+<block id="yt:AJc,,.pl|kR}?F[sg" type="function_call">
+<mutation name="startStage" />
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

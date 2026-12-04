@@ -1,0 +1,53 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="h^=B~dPiAr.DPL.Vw3VA" type="gamesetbackgroundcolor">
+<value name="color">
+<shadow type="colorindexpicker">
+<field name="index">9</field>
+</shadow>
+</value>
+<next>
+<block id="?{c]-TsQO95~Zg~dwo2x" type="variables_set">
+<field name="VAR">mySprite</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . . . . . . . . . .&#10;    . . . . . . . 7 7 . . . . . . .&#10;    . . . . . 7 7 7 7 7 7 . . . . .&#10;    . . . . 7 7 7 7 7 7 7 7 . . . .&#10;    . . . 7 7 1 7 7 7 7 7 7 7 . . .&#10;    . . 7 7 1 7 7 7 7 7 7 7 7 7 . .&#10;    . . 7 7 7 f 1 7 7 7 7 f 1 7 . .&#10;    . . 7 7 7 f f 7 7 7 7 f f 7 . .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 3 3 7 7 7 7 7 7 .&#10;    . 7 7 7 7 7 7 7 7 7 7 7 7 7 7 .&#10;    . 6 7 7 7 7 7 7 7 7 7 7 7 7 6 .&#10;    . 6 6 7 7 7 7 7 7 7 7 7 7 6 6 .&#10;    . . 6 6 6 6 6 6 6 6 6 6 6 6 . .&#10;    . . . . . . . . . . . . . . . .&#10;&#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block id="m[t):SFKBq)#5M_Q;|KY" type="game_control_sprite">
+<mutation _expanded="2" />
+<value name="sprite">
+<shadow type="variables_get">
+<field name="VAR">mySprite</field>
+</shadow>
+</value>
+<value name="vx">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+<value name="vy">
+<shadow type="spriteSpeedPicker">
+<field name="speed">150</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml>

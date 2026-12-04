@@ -1,0 +1,29 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="@j#iC9whesdHTV/W.%Z8" type="gameSplash">
+<mutation _expanded="1" />
+<value name="title">
+<shadow type="text">
+<field name="TEXT">1. Find keys</field>
+</shadow>
+</value>
+<value name="subtitle">
+<shadow type="text">
+<field name="TEXT">2. Go to exit</field>
+</shadow>
+</value>
+<next>
+<block id="+b#7Be8Rb2txr}7+^|:9" type="gameSplash">
+<value name="title">
+<shadow type="text">
+<field name="TEXT">3. You win!</field>
+</shadow>
+</value>
+</block>
+</next>
+<comment pinned="false">PIXEL CODE BOOK 1. &#50508;&#44256;&#47532;&#51608; &#40;Algorithm&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

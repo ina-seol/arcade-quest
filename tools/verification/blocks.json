@@ -1,0 +1,1302 @@
+{
+ "device_note": {
+  "block": "%note",
+  "file": "mixer/piano.ts",
+  "name": "noteFrequency"
+ },
+ "music_ring": {
+  "block": "ring tone|at %note=device_note",
+  "file": "mixer/music.ts",
+  "name": "ringTone"
+ },
+ "music_rest": {
+  "block": "rest|for %duration=device_beat",
+  "file": "mixer/music.ts",
+  "name": "rest"
+ },
+ "device_beat": {
+  "block": "%fraction|beat",
+  "file": "mixer/music.ts",
+  "name": "beat"
+ },
+ "device_tempo": {
+  "block": "tempo (bpm)",
+  "file": "mixer/music.ts",
+  "name": "tempo"
+ },
+ "device_change_tempo": {
+  "block": "change tempo by %value|(bpm)",
+  "file": "mixer/music.ts",
+  "name": "changeTempoBy"
+ },
+ "device_set_tempo": {
+  "block": "set tempo to %value|(bpm)",
+  "file": "mixer/music.ts",
+  "name": "setTempo"
+ },
+ "music_playable_play": {
+  "block": "play $toPlay $playbackMode",
+  "file": "mixer/playable.ts",
+  "name": "play"
+ },
+ "music_melody_playable": {
+  "block": "sound $melody",
+  "file": "mixer/playable.ts",
+  "name": "melodyPlayable"
+ },
+ "music_string_playable": {
+  "block": "melody $melody at tempo $tempo|(bpm)",
+  "file": "mixer/playable.ts",
+  "name": "stringPlayable"
+ },
+ "music_tone_playable": {
+  "block": "tone $note for $duration",
+  "file": "mixer/playable.ts",
+  "name": "tonePlayable"
+ },
+ "synth_set_volume": {
+  "block": "set volume %volume",
+  "file": "mixer/melody.ts",
+  "name": "setVolume"
+ },
+ "mixer_play_note": {
+  "block": "play tone|at %note=device_note|for %duration=device_beat",
+  "file": "mixer/melody.ts",
+  "name": "playTone"
+ },
+ "playMelody": {
+  "block": "play melody $melody at tempo $tempo|(bpm)",
+  "file": "mixer/melody.ts",
+  "name": "playMelody"
+ },
+ "melody_editor": {
+  "block": "$melody",
+  "file": "mixer/melody.ts",
+  "name": "melodyEditor"
+ },
+ "music_stop_all_sounds": {
+  "block": "stop all sounds",
+  "file": "mixer/melody.ts",
+  "name": "stopAllSounds"
+ },
+ "mixer_stop": {
+  "block": "stop sound %sound",
+  "file": "mixer/melody.ts",
+  "name": "stop"
+ },
+ "mixer_loop_sound": {
+  "block": "loop sound %sound",
+  "file": "mixer/melody.ts",
+  "name": "loop"
+ },
+ "mixer_play_sound": {
+  "block": "play sound %sound",
+  "file": "mixer/melody.ts",
+  "name": "play"
+ },
+ "mixer_play_sound_until_done": {
+  "block": "play sound %sound|until done",
+  "file": "mixer/melody.ts",
+  "name": "playUntilDone"
+ },
+ "music_song_field_editor": {
+  "block": "song $song",
+  "file": "mixer/melody.ts",
+  "name": "createSong"
+ },
+ "soundExpression_playSoundEffect": {
+  "block": "play sound $sound $mode",
+  "file": "mixer/soundEffect.ts",
+  "name": "playSoundEffect"
+ },
+ "soundExpression_createSoundEffect": {
+  "block": "$waveShape|| start frequency $startFrequency end frequency $endFrequency duration $duration start volume $startVolume end volume $endVolume effect $effect interpolation $interpolation",
+  "file": "mixer/soundEffect.ts",
+  "name": "createSoundEffect"
+ },
+ "soundExpression_generateSimilarSound": {
+  "block": "randomize $sound",
+  "file": "mixer/soundEffect.ts",
+  "name": "randomizeSound"
+ },
+ "music_sounds": {
+  "block": "%name",
+  "file": "mixer/legacy.ts",
+  "name": "sounds"
+ },
+ "music_play_sound": {
+  "block": "play sound %sound=music_sounds",
+  "file": "mixer/legacy.ts",
+  "name": "playSound"
+ },
+ "music_play_sound_until_done": {
+  "block": "play sound %sound=music_sounds|until done",
+  "file": "mixer/legacy.ts",
+  "name": "playSoundUntilDone"
+ },
+ "gameaskfornumber": {
+  "block": "ask for number $message || and max length $answerLength use on-screen keyboard $useOnScreenKeyboard",
+  "file": "game/numberprompt.ts",
+  "name": "askForNumber"
+ },
+ "spriteimage": {
+  "block": "%sprite(mySprite) image",
+  "file": "game/sprite.ts",
+  "name": "get"
+ },
+ "spritesetimage": {
+  "block": "set %sprite(mySprite) image to %img=screen_image_picker",
+  "file": "game/sprite.ts",
+  "name": "setImage"
+ },
+ "spritegetkind": {
+  "block": "%sprite(mySprite) kind",
+  "file": "game/sprite.ts",
+  "name": "kind"
+ },
+ "spritesetkind": {
+  "block": "set %sprite(mySprite) kind to %kind",
+  "file": "game/sprite.ts",
+  "name": "setKind"
+ },
+ "spritesetpos": {
+  "block": "set %sprite(mySprite) position to x %x y %y",
+  "file": "game/sprite.ts",
+  "name": "setPosition"
+ },
+ "spritesetvel": {
+  "block": "set %sprite(mySprite) velocity to vx %vx vy %vy",
+  "file": "game/sprite.ts",
+  "name": "setVelocity"
+ },
+ "spritesay": {
+  "block": "%sprite(mySprite) say %text||for %millis ms",
+  "file": "game/sprite.ts",
+  "name": "say"
+ },
+ "spritesaytext": {
+  "block": "$this say $text||for $timeOnScreen ms with animation $animated",
+  "file": "game/sprite.ts",
+  "name": "sayText"
+ },
+ "startEffectOnSprite": {
+  "block": "%sprite(mySprite) start %effect effect || for %duration=timePicker|ms",
+  "file": "game/sprite.ts",
+  "name": "startEffect"
+ },
+ "spritesetsetstayinscreen": {
+  "block": "set %sprite(mySprite) stay in screen %on=toggleOnOff",
+  "file": "game/sprite.ts",
+  "name": "setStayInScreen"
+ },
+ "spritesetsetbounceonwall": {
+  "block": "set %sprite(mySprite) bounce on wall %on=toggleOnOff",
+  "file": "game/sprite.ts",
+  "name": "setBounceOnWall"
+ },
+ "spritesetsetflag": {
+  "block": "set %sprite(mySprite) %flag %on=toggleOnOff",
+  "file": "game/sprite.ts",
+  "name": "setFlag"
+ },
+ "spriteoverlapswith": {
+  "block": "%sprite(mySprite) overlaps with %other=variables_get(otherSprite)",
+  "file": "game/sprite.ts",
+  "name": "overlapsWith"
+ },
+ "spritehasobstacle": {
+  "block": "is %sprite(mySprite) hitting wall %direction",
+  "file": "game/sprite.ts",
+  "name": "isHittingTile"
+ },
+ "spritetileat": {
+  "block": "tile to $direction of $this(mySprite) is $tile",
+  "file": "game/sprite.ts",
+  "name": "tileKindAt"
+ },
+ "spriteobstacle": {
+  "block": "%sprite(mySprite) wall hit on %direction",
+  "file": "game/sprite.ts",
+  "name": "tileHitFrom"
+ },
+ "tiles_location_of_sprite": {
+  "block": "tilemap location of $this",
+  "file": "game/sprite.ts",
+  "name": "tilemapLocation"
+ },
+ "spritedestroy": {
+  "block": "destroy %sprite(mySprite) || with %effect effect for %duration ms",
+  "file": "game/sprite.ts",
+  "name": "destroy"
+ },
+ "spriteFollowOtherSprite": {
+  "block": "set %sprite(myEnemy) follow %target=variables_get(mySprite) || with speed %speed",
+  "file": "game/sprite.ts",
+  "name": "follow"
+ },
+ "spriteUnfollow": {
+  "block": "set $this unfollow",
+  "file": "game/sprite.ts",
+  "name": "unfollow"
+ },
+ "sprite_set_scale": {
+  "block": "set %sprite(mySprite) scale to $value anchor $anchor",
+  "file": "game/sprite.ts",
+  "name": "setScale"
+ },
+ "sprite_change_scale": {
+  "block": "change %sprite(mySprite) scale by $value anchor $anchor",
+  "file": "game/sprite.ts",
+  "name": "changeScale"
+ },
+ "tiles_location_get_neighboring_location": {
+  "block": "tilemap location $direction of $this",
+  "file": "game/tilemap.ts",
+  "name": "public"
+ },
+ "gameplaceontile": {
+  "block": "on top of %tile(myTile) place %sprite=variables_get(mySprite)",
+  "file": "game/tilemap.ts",
+  "name": "place"
+ },
+ "tilemap_editor": {
+  "block": "set tilemap to $tilemap",
+  "file": "game/tilemap.ts",
+  "name": "setTilemap"
+ },
+ "set_current_tilemap": {
+  "block": "set tilemap to $tilemap",
+  "file": "game/tilemap.ts",
+  "name": "setCurrentTilemap"
+ },
+ "mapsettileat": {
+  "block": "set $tile at $loc=mapgettile",
+  "file": "game/tilemap.ts",
+  "name": "setTileAt"
+ },
+ "mapsetwallat": {
+  "block": "set wall $on at $loc",
+  "file": "game/tilemap.ts",
+  "name": "setWallAt"
+ },
+ "mapgettile": {
+  "block": "tilemap col $col row $row",
+  "file": "game/tilemap.ts",
+  "name": "getTileLocation"
+ },
+ "maplocationistile": {
+  "block": "tile at $location is $tile",
+  "file": "game/tilemap.ts",
+  "name": "tileAtLocationEquals"
+ },
+ "tiles_tile_at_location_is_wall": {
+  "block": "tile at $location is wall",
+  "file": "game/tilemap.ts",
+  "name": "tileAtLocationIsWall"
+ },
+ "tiles_image_at_location": {
+  "block": "tile image at $location",
+  "file": "game/tilemap.ts",
+  "name": "tileImageAtLocation"
+ },
+ "mapplaceontile": {
+  "block": "place $sprite=variables_get(mySprite) on top of $loc",
+  "file": "game/tilemap.ts",
+  "name": "placeOnTile"
+ },
+ "mapplaceonrandomtile": {
+  "block": "place $sprite=variables_get(mySprite) on top of random $tile",
+  "file": "game/tilemap.ts",
+  "name": "placeOnRandomTile"
+ },
+ "mapgettilestype": {
+  "block": "array of all $tile locations",
+  "file": "game/tilemap.ts",
+  "name": "getTilesByType"
+ },
+ "tiles_tilemap_editor": {
+  "block": "tilemap $tilemap",
+  "file": "game/tilemap.ts",
+  "name": "_tilemapEditor"
+ },
+ "spritesoncreated": {
+  "block": "on created $sprite of kind $kind=spritekind",
+  "file": "game/spriteevents.ts",
+  "name": "onCreated"
+ },
+ "spritesondestroyed": {
+  "block": "on destroyed $sprite of kind $kind=spritekind ",
+  "file": "game/spriteevents.ts",
+  "name": "onDestroyed"
+ },
+ "spritesoverlap": {
+  "block": "on $sprite of kind $kind=spritekind overlaps $otherSprite of kind $otherKind=spritekind",
+  "file": "game/spriteevents.ts",
+  "name": "onOverlap"
+ },
+ "spriteshittile": {
+  "block": "on $sprite of kind $kind=spritekind overlaps $tile at $location",
+  "file": "game/spriteevents.ts",
+  "name": "onOverlapTile"
+ },
+ "spriteshitwall": {
+  "block": "on $sprite of kind $kind=spritekind hits wall at $location",
+  "file": "game/spriteevents.ts",
+  "name": "onHitWall"
+ },
+ "particlesStartScreenAnimation": {
+  "block": "start screen %effect effect || for %duration ms",
+  "file": "game/particleeffects.ts",
+  "name": "startScreenEffect"
+ },
+ "particlesEndScreenAnimation": {
+  "block": "end screen %effect effect",
+  "file": "game/particleeffects.ts",
+  "name": "endScreenEffect"
+ },
+ "particlesclearparticles": {
+  "block": "clear effects on %anchor=variables_get(mySprite)",
+  "file": "game/particleeffects.ts",
+  "name": "clearParticles"
+ },
+ "hudScore": {
+  "block": "score",
+  "file": "game/info.ts",
+  "name": "score"
+ },
+ "highScore": {
+  "block": "high score",
+  "file": "game/info.ts",
+  "name": "highScore"
+ },
+ "hudsetScore": {
+  "block": "set score to %value",
+  "file": "game/info.ts",
+  "name": "setScore"
+ },
+ "hudChangeScoreBy": {
+  "block": "change score by %value",
+  "file": "game/info.ts",
+  "name": "changeScoreBy"
+ },
+ "hudLife": {
+  "block": "life",
+  "file": "game/info.ts",
+  "name": "life"
+ },
+ "hudSetLife": {
+  "block": "set life to %value",
+  "file": "game/info.ts",
+  "name": "setLife"
+ },
+ "hudChangeLifeBy": {
+  "block": "change life by %value",
+  "file": "game/info.ts",
+  "name": "changeLifeBy"
+ },
+ "gamelifeevent": {
+  "block": "on life zero",
+  "file": "game/info.ts",
+  "name": "onLifeZero"
+ },
+ "gameonscore": {
+  "block": "on score $score",
+  "file": "game/info.ts",
+  "name": "onScore"
+ },
+ "gamegetcountdown": {
+  "block": "countdown",
+  "file": "game/info.ts",
+  "name": "countdown"
+ },
+ "gamecountdown": {
+  "block": "start countdown %duration (s)",
+  "file": "game/info.ts",
+  "name": "startCountdown"
+ },
+ "gamechangecountdown": {
+  "block": "change countdown by $seconds (s)",
+  "file": "game/info.ts",
+  "name": "changeCountdownBy"
+ },
+ "gamestopcountdown": {
+  "block": "stop countdown",
+  "file": "game/info.ts",
+  "name": "stopCountdown"
+ },
+ "gamecountdownevent": {
+  "block": "on countdown end",
+  "file": "game/info.ts",
+  "name": "onCountdownEnd"
+ },
+ "piscore": {
+  "block": "%player score",
+  "file": "game/info.ts",
+  "name": "score"
+ },
+ "pisetscore": {
+  "block": "set %player score to %value",
+  "file": "game/info.ts",
+  "name": "setScore"
+ },
+ "pichangescore": {
+  "block": "change %player score by %value",
+  "file": "game/info.ts",
+  "name": "changeScoreBy"
+ },
+ "pisetlife": {
+  "block": "set %player life to %value",
+  "file": "game/info.ts",
+  "name": "setLife"
+ },
+ "pichangelife": {
+  "block": "change %player life by %value",
+  "file": "game/info.ts",
+  "name": "changeLifeBy"
+ },
+ "pihaslife": {
+  "block": "%player has life",
+  "file": "game/info.ts",
+  "name": "hasLife"
+ },
+ "playerinfoonlifezero": {
+  "block": "on %player life zero",
+  "file": "game/info.ts",
+  "name": "onLifeZero"
+ },
+ "playerinfoonscore": {
+  "block": "on $this score $score",
+  "file": "game/info.ts",
+  "name": "onScore"
+ },
+ "gameask": {
+  "block": "ask %title||%subtitle",
+  "file": "game/ask.ts",
+  "name": "ask"
+ },
+ "percentchance": {
+  "block": "%percentage|\\\\% chance",
+  "file": "game/mathUtil.ts",
+  "name": "percentChance"
+ },
+ "spritekind": {
+  "block": "$kind",
+  "file": "game/spritekind.ts",
+  "name": "_spriteKind"
+ },
+ "spritetype": {
+  "block": "$kind",
+  "file": "game/spritekind.ts",
+  "name": "_spriteType"
+ },
+ "spritescreate": {
+  "block": "sprite %img=screen_image_picker of kind %kind=spritekind",
+  "file": "game/sprites.ts",
+  "name": "create"
+ },
+ "spritescreatenoset": {
+  "block": "sprite %img=screen_image_picker of kind %kind=spritekind",
+  "file": "game/sprites.ts",
+  "name": "__create"
+ },
+ "spritedestroy2": {
+  "block": "destroy $sprite || with $effect effect for $duration ms",
+  "file": "game/sprites.ts",
+  "name": "destroy"
+ },
+ "allOfKind": {
+  "block": "array of sprites of kind %kind=spritekind",
+  "file": "game/sprites.ts",
+  "name": "allOfKind"
+ },
+ "sprites_destroy_all_sprites_of_kind": {
+  "block": "destroy all sprites of kind $kind || with $effect effect for $duration ms",
+  "file": "game/sprites.ts",
+  "name": "destroyAllSpritesOfKind"
+ },
+ "spritescreateprojectilefromside": {
+  "block": "projectile %img=screen_image_picker from side with vx %vx vy %vy",
+  "file": "game/sprites.ts",
+  "name": "createProjectileFromSide"
+ },
+ "spritescreateprojectilefromsprite": {
+  "block": "projectile %img=screen_image_picker from %sprite=variables_get(mySprite) with vx %vx vy %vy",
+  "file": "game/sprites.ts",
+  "name": "createProjectileFromSprite"
+ },
+ "spritescreateprojectile": {
+  "block": "projectile %img=screen_image_picker vx %vx vy %vy of kind %kind=spritekind||from sprite %sprite=variables_get(mySprite)",
+  "file": "game/sprites.ts",
+  "name": "createProjectile"
+ },
+ "gameupdate": {
+  "block": "on game update",
+  "file": "game/gameutil.ts",
+  "name": "onUpdate"
+ },
+ "gameinterval": {
+  "block": "on game update every %period=timePicker ms",
+  "file": "game/gameutil.ts",
+  "name": "onUpdateInterval"
+ },
+ "arcade_game_runtime": {
+  "block": "time since start (ms)",
+  "file": "game/gameutil.ts",
+  "name": "runtime"
+ },
+ "forever": {
+  "block": "forever",
+  "file": "game/gameoverrides.ts",
+  "name": "forever"
+ },
+ "ctrlgame_control_sprite": {
+  "block": "%controller move $sprite=variables_get(mySprite) with buttons||vx $vx vy $vy",
+  "file": "game/controller.ts",
+  "name": "moveSprite"
+ },
+ "ctrlonbuttonevent": {
+  "block": "on %controller %button **button** %event",
+  "file": "game/controller.ts",
+  "name": "onButtonEvent"
+ },
+ "ctrlonevent": {
+  "block": "on %controller %event",
+  "file": "game/controller.ts",
+  "name": "onEvent"
+ },
+ "ctrlispressed": {
+  "block": "is %controller %button **button** pressed",
+  "file": "game/controller.ts",
+  "name": "isPressed"
+ },
+ "ctrldx": {
+  "block": "%controller dx (left-right buttons)||scaled by %step",
+  "file": "game/controller.ts",
+  "name": "dx"
+ },
+ "ctrldy": {
+  "block": "%controller dy (up-down buttons)||scaled by %step",
+  "file": "game/controller.ts",
+  "name": "dy"
+ },
+ "game_control_sprite": {
+  "block": "move $sprite=variables_get(mySprite) with buttons||vx $vx vy $vy",
+  "file": "game/controller.ts",
+  "name": "moveSprite"
+ },
+ "keydx": {
+  "block": "dx (left-right buttons)||scaled by %step",
+  "file": "game/controller.ts",
+  "name": "dx"
+ },
+ "keydy": {
+  "block": "dy (up-down buttons)||scaled by %step",
+  "file": "game/controller.ts",
+  "name": "dy"
+ },
+ "game_show_long_text": {
+  "block": "show long text %str %layout",
+  "file": "game/textDialogs.ts",
+  "name": "showLongText"
+ },
+ "game_dialog_set_frame": {
+  "block": "set dialog frame to %frame=dialog_image_picker",
+  "file": "game/textDialogs.ts",
+  "name": "setDialogFrame"
+ },
+ "game_dialog_set_cursor": {
+  "block": "set dialog cursor to %frame=screen_image_picker",
+  "file": "game/textDialogs.ts",
+  "name": "setDialogCursor"
+ },
+ "game_dialog_set_text_color": {
+  "block": "set dialog text color to %color=colorindexpicker",
+  "file": "game/textDialogs.ts",
+  "name": "setDialogTextColor"
+ },
+ "gameSplash": {
+  "block": "splash %title||%subtitle",
+  "file": "game/textDialogs.ts",
+  "name": "splash"
+ },
+ "scenescreenwidth": {
+  "block": "screen width",
+  "file": "game/scenes.ts",
+  "name": "screenWidth"
+ },
+ "scenescreenheight": {
+  "block": "screen height",
+  "file": "game/scenes.ts",
+  "name": "screenHeight"
+ },
+ "gamesetbackgroundcolor": {
+  "block": "set background color to %color=colorindexpicker",
+  "file": "game/scenes.ts",
+  "name": "setBackgroundColor"
+ },
+ "gamebackgroundcolor": {
+  "block": "background color",
+  "file": "game/scenes.ts",
+  "name": "backgroundColor"
+ },
+ "gamesetbackgroundimage": {
+  "block": "set background image to %img=background_image_picker",
+  "file": "game/scenes.ts",
+  "name": "setBackgroundImage"
+ },
+ "gamebackgroundimage": {
+  "block": "background image",
+  "file": "game/scenes.ts",
+  "name": "backgroundImage"
+ },
+ "camerashake": {
+  "block": "camera shake by %amplitude pixels for %duration ms",
+  "file": "game/scenes.ts",
+  "name": "cameraShake"
+ },
+ "camerafollow": {
+  "block": "camera follow sprite %sprite=variables_get(mySprite)",
+  "file": "game/scenes.ts",
+  "name": "cameraFollowSprite"
+ },
+ "camerapos": {
+  "block": "center camera at x %x y %y",
+  "file": "game/scenes.ts",
+  "name": "centerCameraAt"
+ },
+ "cameraleft": {
+  "block": "camera left",
+  "file": "game/scenes.ts",
+  "name": "cameraLeft"
+ },
+ "cameratop": {
+  "block": "camera top",
+  "file": "game/scenes.ts",
+  "name": "cameraTop"
+ },
+ "cameraproperty": {
+  "block": "camera $property",
+  "file": "game/scenes.ts",
+  "name": "cameraProperty"
+ },
+ "spriteSpeedPicker": {
+  "block": "%speed",
+  "file": "game/fieldeditors.ts",
+  "name": "__spriteSpeedPicker"
+ },
+ "spriteAccPicker": {
+  "block": "%acceleration",
+  "file": "game/fieldeditors.ts",
+  "name": "__accSpeedPicker"
+ },
+ "keyonevent": {
+  "block": "on %button **button** %event",
+  "file": "game/controllerbutton.ts",
+  "name": "onEvent"
+ },
+ "keyispressed": {
+  "block": "is %button **button** pressed",
+  "file": "game/controllerbutton.ts",
+  "name": "isPressed"
+ },
+ "gameaskforstring": {
+  "block": "ask for string $message || and max length $answerLength use on-screen keyboard $useOnScreenKeyboard",
+  "file": "game/prompt.ts",
+  "name": "askForString"
+ },
+ "game_setgameovereffect": {
+  "block": "use effect $effect for $win",
+  "file": "game/game.ts",
+  "name": "setGameOverEffect"
+ },
+ "game_setgameoverplayable": {
+  "block": "use $sound looping $looping for $win",
+  "file": "game/game.ts",
+  "name": "setGameOverPlayable"
+ },
+ "game_setgameovermessage": {
+  "block": "use message $message for $win",
+  "file": "game/game.ts",
+  "name": "setGameOverMessage"
+ },
+ "game_setgameoverscoringtype": {
+  "block": "use $type as best score",
+  "file": "game/game.ts",
+  "name": "setGameOverScoringType"
+ },
+ "gameOver": {
+  "block": "game over %win=toggleWinLose || with %effect effect",
+  "file": "game/game.ts",
+  "name": "over"
+ },
+ "gameOver2": {
+  "block": "game over $win",
+  "file": "game/game.ts",
+  "name": "gameOver"
+ },
+ "animation_path": {
+  "block": "%animationPath",
+  "file": "game/animation.ts",
+  "name": "animationPresets"
+ },
+ "run_image_animation": {
+  "block": "animate $sprite=variables_get(mySprite) frames $frames=animation_editor interval (ms) $frameInterval=timePicker loop $loop=toggleOnOff",
+  "file": "game/animation.ts",
+  "name": "runImageAnimation"
+ },
+ "run_movement_animation": {
+  "block": "animate $sprite=variables_get(mySprite) with $pathString=animation_path for (ms) $duration=timePicker loop $loop=toggleOnOff",
+  "file": "game/animation.ts",
+  "name": "runMovementAnimation"
+ },
+ "stop_animations": {
+  "block": "stop %type animations on %sprite=variables_get(mySprite)",
+  "file": "game/animation.ts",
+  "name": "stopAnimation"
+ },
+ "animation_editor": {
+  "block": "%frames",
+  "file": "game/animation.ts",
+  "name": "_animationFrames"
+ },
+ "imagescreen": {
+  "block": "screen",
+  "file": "screen/screenimage.ts",
+  "name": "screenImage"
+ },
+ "image_draw_transparent_image": {
+  "block": "$this draw $from at x $x y $y",
+  "file": "screen/image.d.ts",
+  "name": "drawTransparentImage"
+ },
+ "image_get_dimension": {
+  "block": "$picture $dimension",
+  "file": "screen/image.ts",
+  "name": "getDimension"
+ },
+ "screen_image_picker": {
+  "block": "%img",
+  "file": "screen/fieldeditors.ts",
+  "name": "_spriteImage"
+ },
+ "background_image_picker": {
+  "block": "%img",
+  "file": "screen/fieldeditors.ts",
+  "name": "_screenImage"
+ },
+ "tilemap_image_picker": {
+  "block": "%img",
+  "file": "screen/fieldeditors.ts",
+  "name": "_tileMapImage"
+ },
+ "tile_image_picker": {
+  "block": "%img",
+  "file": "screen/fieldeditors.ts",
+  "name": "_tileImage"
+ },
+ "tileset_tile_picker": {
+  "block": "%tile",
+  "file": "screen/fieldeditors.ts",
+  "name": "_tile"
+ },
+ "dialog_image_picker": {
+  "block": "%img",
+  "file": "screen/fieldeditors.ts",
+  "name": "_dialogImage"
+ },
+ "image_picker": {
+  "block": "$image",
+  "file": "screen/fieldeditors.ts",
+  "name": "_image"
+ },
+ "colorindexpicker": {
+  "block": "%index",
+  "file": "screen/fieldeditors.ts",
+  "name": "__colorIndexPicker"
+ },
+ "positionPicker": {
+  "block": "%index",
+  "file": "screen/fieldeditors.ts",
+  "name": "__positionPicker"
+ },
+ "powersetdeepsleeptimout": {
+  "block": "power set deep sleep timeout to %seconds s",
+  "file": "power/power.ts",
+  "name": "setDeepSleepTimeout"
+ },
+ "powerpke": {
+  "block": "power poke",
+  "file": "power/power.ts",
+  "name": "poke"
+ },
+ "powercheckdeepsleep": {
+  "block": "power check deep sleep",
+  "file": "power/power.ts",
+  "name": "checkDeepSleep"
+ },
+ "powerdeepsleep": {
+  "block": "power deep sleep",
+  "file": "power/power.ts",
+  "name": "deepSleep"
+ },
+ "pxt_pause_until": {
+  "block": null,
+  "file": "base/poll.ts",
+  "name": "pauseUntil"
+ },
+ "control_on_event": {
+  "block": "on event|from %src|with value %value",
+  "file": "base/eventcontext.ts",
+  "name": "onEvent"
+ },
+ "control_run_in_background": {
+  "block": "run in background",
+  "file": "base/control.ts",
+  "name": "runInBackground"
+ },
+ "control_panic": {
+  "block": "panic %code",
+  "file": "base/control.ts",
+  "name": "panic"
+ },
+ "control_assert": {
+  "block": "assert %cond|with value %code",
+  "file": "base/control.ts",
+  "name": "assert"
+ },
+ "variable_to_text": {
+  "block": "convert $value=math_number to text",
+  "file": "base/control.ts",
+  "name": "convertToText"
+ },
+ "lists_length": {
+  "block": "length of %VALUE",
+  "file": "base/pxt-core.d.ts",
+  "name": "length"
+ },
+ "array_push": {
+  "block": "%list| add value %value| to end",
+  "file": "base/pxt-core.d.ts",
+  "name": "push"
+ },
+ "array_pop": {
+  "block": "get and remove last value from %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "pop"
+ },
+ "array_reverse": {
+  "block": "reverse %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "reverse"
+ },
+ "array_shift": {
+  "block": "get and remove first value from %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "shift"
+ },
+ "array_unshift": {
+  "block": "%list| insert %value| at beginning",
+  "file": "base/pxt-core.d.ts",
+  "name": null
+ },
+ "array_removeat": {
+  "block": "%list| get and remove value at %index",
+  "file": "base/pxt-core.d.ts",
+  "name": "removeAt"
+ },
+ "array_insertAt": {
+  "block": "%list| insert at %index| value %value",
+  "file": "base/pxt-core.d.ts",
+  "name": "insertAt"
+ },
+ "array_indexof": {
+  "block": "%list| find index of %value",
+  "file": "base/pxt-core.d.ts",
+  "name": "indexOf"
+ },
+ "array_pickRandom": {
+  "block": "get random value from %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "_pickRandom"
+ },
+ "array_unshift_statement": {
+  "block": "%list| insert %value| at beginning",
+  "file": "base/pxt-core.d.ts",
+  "name": "_unshiftStatement"
+ },
+ "array_pop_statement": {
+  "block": "remove last value from %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "_popStatement"
+ },
+ "array_shift_statement": {
+  "block": "remove first value from %list",
+  "file": "base/pxt-core.d.ts",
+  "name": "_shiftStatement"
+ },
+ "array_removeat_statement": {
+  "block": "%list| remove value at %index",
+  "file": "base/pxt-core.d.ts",
+  "name": "_removeAtStatement"
+ },
+ "string_concat": {
+  "block": null,
+  "file": "base/pxt-core.d.ts",
+  "name": null
+ },
+ "string_get": {
+  "block": "char from %this=text|at %pos",
+  "file": "base/pxt-core.d.ts",
+  "name": "charAt"
+ },
+ "text_length": {
+  "block": "length of %VALUE",
+  "file": "base/pxt-core.d.ts",
+  "name": "length"
+ },
+ "string_charcode_at": {
+  "block": "char code from $this=text|at $index",
+  "file": "base/pxt-core.d.ts",
+  "name": "charCodeAt"
+ },
+ "string_compare": {
+  "block": "compare %this=text| to %that",
+  "file": "base/pxt-core.d.ts",
+  "name": "compare"
+ },
+ "string_substr_new": {
+  "block": "substring of $this|from $start||of length $length",
+  "file": "base/pxt-core.d.ts",
+  "name": "substr"
+ },
+ "string_isempty": {
+  "block": "%this=text| is empty",
+  "file": "base/pxt-core.d.ts",
+  "name": "isEmpty"
+ },
+ "string_indexof": {
+  "block": "%this=text|find index of %searchValue",
+  "file": "base/pxt-core.d.ts",
+  "name": "indexOf"
+ },
+ "string_includes": {
+  "block": "%this=text|includes %searchValue",
+  "file": "base/pxt-core.d.ts",
+  "name": "includes"
+ },
+ "string_split": {
+  "block": "split %this=text|at %separator",
+  "file": "base/pxt-core.d.ts",
+  "name": "split"
+ },
+ "string_substr": {
+  "block": "substring of %this=text|from %start|of length %length",
+  "file": "base/pxt-core.d.ts",
+  "name": "__substr"
+ },
+ "string_parsefloat": {
+  "block": "parse to number %text",
+  "file": "base/pxt-core.d.ts",
+  "name": "parseFloat"
+ },
+ "device_random": {
+  "block": "pick random %min|to %limit",
+  "file": "base/pxt-core.d.ts",
+  "name": "randint"
+ },
+ "stringFromCharCode": {
+  "block": "text from char code %code",
+  "file": "base/pxt-core.d.ts",
+  "name": "fromCharCode"
+ },
+ "device_random_deprecated": {
+  "block": "pick random %min|to %limit",
+  "file": "base/pxt-core.d.ts",
+  "name": "randomRange"
+ },
+ "forever_deprecated": {
+  "block": "forever",
+  "file": "base/shims.d.ts",
+  "name": "forever"
+ },
+ "device_pause_deprecated": {
+  "block": "pause %pause=timePicker|ms",
+  "file": "base/shims.d.ts",
+  "name": "pause"
+ },
+ "control_running_time": {
+  "block": "millis (ms)",
+  "file": "base/shims.d.ts",
+  "name": "millis"
+ },
+ "control_reset": {
+  "block": "reset",
+  "file": "base/shims.d.ts",
+  "name": "reset"
+ },
+ "control_wait_us": {
+  "block": "wait (µs)%micros",
+  "file": "base/shims.d.ts",
+  "name": "waitMicros"
+ },
+ "control_run_in_parallel": {
+  "block": "run in parallel",
+  "file": "base/shims.d.ts",
+  "name": "runInParallel"
+ },
+ "control_wait_for_event": {
+  "block": "wait for event|from %src|with value %value",
+  "file": "base/shims.d.ts",
+  "name": "waitForEvent"
+ },
+ "control_device_serial_number": {
+  "block": "device serial number",
+  "file": "base/shims.d.ts",
+  "name": "deviceSerialNumber"
+ },
+ "control_device_long_serial_number": {
+  "block": "device long serial number",
+  "file": "base/shims.d.ts",
+  "name": "deviceLongSerialNumber"
+ },
+ "math_map": {
+  "block": "map %value|from low %fromLow|high %fromHigh|to low %toLow|high %toHigh",
+  "file": "base/math.ts",
+  "name": "map"
+ },
+ "math_constrain_value": {
+  "block": "constrain %value|between %low|and %high",
+  "file": "base/math.ts",
+  "name": "constrain"
+ },
+ "device_pause": {
+  "block": "pause %pause=timePicker|ms",
+  "file": "base/pause.ts",
+  "name": "pause"
+ },
+ "console_log": {
+  "block": "console log $value",
+  "file": "base/console.ts",
+  "name": "log"
+ },
+ "console_log_value": {
+  "block": "console|log value %name|= %value",
+  "file": "base/console.ts",
+  "name": "logValue"
+ },
+ "string_parseint": {
+  "block": "parse to integer %text",
+  "file": "base/pxt-helpers.ts",
+  "name": "parseInt"
+ },
+ "math_op3": {
+  "block": null,
+  "file": "base/pxt-helpers.ts",
+  "name": "abs"
+ },
+ "math_op2": {
+  "block": null,
+  "file": "base/pxt-helpers.ts",
+  "name": "min"
+ },
+ "toggleDownUp": {
+  "block": "%down",
+  "file": "base/pxt-helpers.ts",
+  "name": "__downUp"
+ },
+ "toggleUpDown": {
+  "block": "%up",
+  "file": "base/pxt-helpers.ts",
+  "name": "__upDown"
+ },
+ "toggleHighLow": {
+  "block": "%high",
+  "file": "base/pxt-helpers.ts",
+  "name": "__highLow"
+ },
+ "toggleOnOff": {
+  "block": "%on",
+  "file": "base/pxt-helpers.ts",
+  "name": "__onOff"
+ },
+ "toggleYesNo": {
+  "block": "%yes",
+  "file": "base/pxt-helpers.ts",
+  "name": "__yesNo"
+ },
+ "toggleWinLose": {
+  "block": "%win",
+  "file": "base/pxt-helpers.ts",
+  "name": "__winLose"
+ },
+ "colorNumberPicker": {
+  "block": "%value",
+  "file": "base/pxt-helpers.ts",
+  "name": "__colorNumberPicker"
+ },
+ "colorWheelPicker": {
+  "block": "%value",
+  "file": "base/pxt-helpers.ts",
+  "name": "__colorWheelPicker"
+ },
+ "colorWheelHsvPicker": {
+  "block": "%value",
+  "file": "base/pxt-helpers.ts",
+  "name": "__colorWheelHsvPicker"
+ },
+ "speedPicker": {
+  "block": "%speed",
+  "file": "base/pxt-helpers.ts",
+  "name": "__speedPicker"
+ },
+ "turnRatioPicker": {
+  "block": "%turnratio",
+  "file": "base/pxt-helpers.ts",
+  "name": "__turnRatioPicker"
+ },
+ "protractorPicker": {
+  "block": "%angle",
+  "file": "base/pxt-helpers.ts",
+  "name": "__protractor"
+ },
+ "timePicker": {
+  "block": "%ms",
+  "file": "base/pxt-helpers.ts",
+  "name": "__timePicker"
+ },
+ "arcade_game_reset": {
+  "block": "reset game",
+  "file": "device/ns.ts",
+  "name": "reset"
+ },
+ "pins_pulse_duration": {
+  "block": "pulse duration (µs)",
+  "file": "core/shims.d.ts",
+  "name": "pulseDuration"
+ },
+ "device_get_analog_pin": {
+  "block": "analog read|pin %name",
+  "file": "core/shims.d.ts",
+  "name": "analogRead"
+ },
+ "device_set_analog_pin": {
+  "block": "analog write|pin %name|to %value",
+  "file": "core/shims.d.ts",
+  "name": "analogWrite"
+ },
+ "device_get_digital_pin": {
+  "block": "digital read|pin %name",
+  "file": "core/shims.d.ts",
+  "name": "digitalRead"
+ },
+ "device_set_digital_pin": {
+  "block": "digital write|pin %name|to %value=toggleHighLow",
+  "file": "core/shims.d.ts",
+  "name": "digitalWrite"
+ },
+ "pins_on_pulsed": {
+  "block": "on|pin %pin|pulsed %pulse",
+  "file": "core/shims.d.ts",
+  "name": "onPulsed"
+ },
+ "pinsonevent": {
+  "block": "on|pin %pin|%event",
+  "file": "core/shims.d.ts",
+  "name": "onEvent"
+ },
+ "pins_pulse_in": {
+  "block": "pulse in (µs)|pin %name|pulsed %high||timeout %maxDuration (µs)",
+  "file": "core/shims.d.ts",
+  "name": "pulseIn"
+ },
+ "device_set_pull": {
+  "block": "set pull|pin %pin|to %pull",
+  "file": "core/shims.d.ts",
+  "name": "setPull"
+ },
+ "device_set_analog_period": {
+  "block": "analog set period|pin %pin|to (µs)%period",
+  "file": "core/shims.d.ts",
+  "name": "analogSetPeriod"
+ },
+ "device_set_servo_pin": {
+  "block": "servo write|pin %name|to %value=protractorPicker",
+  "file": "core/shims.d.ts",
+  "name": "servoWrite"
+ },
+ "device_set_servo_pulse": {
+  "block": "servo set pulse|pin %value|to (µs) %duration",
+  "file": "core/shims.d.ts",
+  "name": "servoSetPulse"
+ },
+ "control_raise_event": {
+  "block": "raise event|from %src|with value %value",
+  "file": "core/shims.d.ts",
+  "name": "raiseEvent"
+ },
+ "control_device_dal_version": {
+  "block": "device dal version",
+  "file": "core/shims.d.ts",
+  "name": "deviceDalVersion"
+ },
+ "pins_i2c_readnumber": {
+  "block": "i2c read number at address %address|of format %format|repeated %repeated",
+  "file": "core/i2c.ts",
+  "name": "i2cReadNumber"
+ },
+ "i2c_writenumber": {
+  "block": "i2c write number|at address %address|with value %value|of format %format|repeated %repeated",
+  "file": "core/i2c.ts",
+  "name": "i2cWriteNumber"
+ },
+ "i2c_writereg": {
+  "block": "i2c write register|at address $address|at register $register|value $value",
+  "file": "core/i2c.ts",
+  "name": "i2cWriteRegister"
+ },
+ "i2c_readreg": {
+  "block": "i2c read register|at address $address|at register $register",
+  "file": "core/i2c.ts",
+  "name": "i2cReadRegister"
+ },
+ "spi_write": {
+  "block": "spi write %value",
+  "file": "core/spi.ts",
+  "name": "spiWrite"
+ },
+ "spi_transfer": {
+  "block": "spi transfer %command into %response",
+  "file": "core/spi.ts",
+  "name": "spiTransfer"
+ },
+ "spi_frequency": {
+  "block": "spi frequency %frequency",
+  "file": "core/spi.ts",
+  "name": "spiFrequency"
+ },
+ "spi_mode": {
+  "block": "spi mode %mode",
+  "file": "core/spi.ts",
+  "name": "spiMode"
+ },
+ "timerMillis": {
+  "block": "%timer|millis",
+  "file": "core/timer.ts",
+  "name": "millis"
+ },
+ "timerSeconds": {
+  "block": "%timer|seconds",
+  "file": "core/timer.ts",
+  "name": "seconds"
+ },
+ "timerRest": {
+  "block": "%timer|reset",
+  "file": "core/timer.ts",
+  "name": "reset"
+ },
+ "timerPauseUntil": {
+  "block": "%timer|pause until (ms) %ms",
+  "file": "core/timer.ts",
+  "name": "pauseUntil"
+ }
+}

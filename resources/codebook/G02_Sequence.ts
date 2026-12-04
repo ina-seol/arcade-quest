@@ -1,0 +1,6 @@
+// PIXEL CODE BOOK 2. 순차 구조 (Sequence)
+let mySprite = sprites.create(sprites.castle.heroWalkFront1, SpriteKind.Player)
+mySprite.setPosition(30, 60)
+mySprite.sayText("1")
+pause(1000)
+mySprite.sayText("2")

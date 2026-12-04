@@ -1,0 +1,25 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="xRRgvHNlG#rZ^u`HECiY" type="pxt-on-start">
+<statement name="HANDLER">
+<block id="^.BkE|7a2_~F|{~7r]OT" type="variables_set">
+<field name="VAR">heart</field>
+<value name="VALUE">
+<shadow type="math_number"><field name="NUM">0</field></shadow>
+<block type="spritescreate">
+<value name="img">
+<shadow type="screen_image_picker">
+<field name="img">img&#96;&#10;    . 2 2 . 2 2 .&#10;    2 2 2 2 2 2 2&#10;    2 2 2 2 2 2 2&#10;    . 2 2 2 2 2 .&#10;    . . 2 2 2 . .&#10;    . . . 2 . . .&#10;    &#96;</field>
+</shadow>
+</value>
+<value name="kind">
+<shadow type="spritekind">
+<field name="MEMBER">Player</field>
+</shadow>
+</value>
+</block>
+</value>
+<comment pinned="false">PIXEL CODE BOOK 13. &#54589;&#49472;&#50500;&#53944; &#40;Pixel Art&#41;</comment>
+</block>
+</statement>
+</block>
+</xml>

@@ -1,0 +1,22 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block id="Y^!l5PYf{02$OZSXqO#J" type="keyonevent">
+<field name="button">controller.A</field>
+<field name="event">ControllerButtonEvent.Pressed</field>
+<statement name="HANDLER">
+<block id="-@k,lCw~bxLs]w)B]uIO" type="camerashake">
+<value name="amplitude">
+<shadow type="math_number_minmax">
+<mutation min="1" max="8" label="Amplitude" />
+<field name="SLIDER">4</field>
+</shadow>
+</value>
+<value name="duration">
+<shadow type="timePicker">
+<field name="ms">500</field>
+</shadow>
+</value>
+</block>
+</statement>
+<comment pinned="false">PIXEL CODE BOOK 6. &#51060;&#48292;&#53944; &#40;Event&#41;</comment>
+</block>
+</xml>

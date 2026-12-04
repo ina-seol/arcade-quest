@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCADE QUEST — 게임 미리보기 플레이어</title>
+<!--
+  이 플레이어는 MakeCode Arcade 공식 시뮬레이터 런타임(pxt-arcade / pxt-core, MIT License, © Microsoft)을
+  그대로 사용해, resources 폴더의 MakeCode 소스를 미리 컴파일한 결과(bin/*.js)를 실행한다.
+  편집기(블록 코딩)는 포함하지 않는다. 블록 코딩은 https://arcade.makecode.com 에서 한다.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0f1f; color: #F5F0DF; font-family: 'PixelFull13', 'GalmuriFallback', monospace; overflow: hidden; }
+  @font-face { font-family: 'GalmuriFallback'; src: url('../assets/fonts/Galmuri11.woff2') format('woff2'); }
+  #root, #wrap, .game-player { height: 100%; }
+  .wrapx { display: flex; height: 100%; align-items: center; justify-content: center; gap: 2vw; padding: 1vh 1vw; box-sizing: border-box; }
+  .scr { position: relative; width: min(62vw, calc(96vh * 4 / 3)); aspect-ratio: 4/3; flex: 0 0 auto; }
+  body.compact .scr { width: min(66vw, calc(96vh * 4 / 3)); }
+  #game-screen { width: 100%; height: 100%; image-rendering: pixelated; background: #000; display: block; border: 4px solid #000; box-shadow: 0 0 0 4px #595B82; box-sizing: border-box; outline: none; }
+  #game-screen:focus { box-shadow: 0 0 0 4px #F6CD75; }
+  .pad { display: grid; gap: 6px; user-select: none; touch-action: none; }
+  .dpad { grid-template-columns: repeat(3, min(9vh, 5.5vw)); grid-template-rows: repeat(3, min(9vh, 5.5vw)); }
+  .pad button { background: #343655; color: #F5F0DF; border: 3px solid #000; box-shadow: inset -3px -3px 0 rgba(0,0,0,.35); font-size: 3.4vh; font-family: inherit; padding: 0; }
+  .pad button:active, .pad button.on { background: #F6CD75; color: #17182E; }
+  .ab { grid-template-columns: min(10vh, 6vw) min(10vh, 6vw); grid-template-rows: min(10vh, 6vw); align-items: center; }
+  .ab button { border-radius: 50%; font-size: 4vh; }
+  .side { display: flex; flex-direction: column; gap: 3vh; align-items: center; }
+  .tools { display: flex; gap: 6px; }
+  .tools button { white-space: nowrap; background: #252740; color: #F5F0DF; border: 3px solid #595B82; font-family: inherit; font-size: 2.2vh; padding: 3px 8px; cursor: pointer; }
+  .hint { font-size: min(1.9vh, 1.3vw); color: #b9b5c9; text-align: center; max-width: 22vw; line-height: 1.4; }
+  .badge { position: absolute; right: 8px; bottom: 8px; background: #E98B83; color: #17182E; font-size: 12px; padding: 1px 6px 2px; border: 2px solid #000; pointer-events: none; opacity: .9; }
+  #msg { position: absolute; inset: 0; display: none; place-items: center; text-align: center; background: rgba(0,0,0,.75); font-size: 2.6vh; padding: 20px; }
+  #debug-stats, #safari-enable-game, #game-buttons-container, #joystick-container { display: none; }
+  body.compact .dpad { grid-template-columns: repeat(3, min(8vh, 4.6vw)); grid-template-rows: repeat(3, min(8vh, 4.6vw)); }
+  body.compact .hint { display: none; }
+  body.compact .tools { flex-direction: column; }
+  @media (max-aspect-ratio: 4/3) { .wrapx { flex-direction: column; } .scr { width: min(96vw, 70vh * 4 / 3); } .side { flex-direction: row; } .dpad { grid-template-columns: repeat(3, 8vh); grid-template-rows: repeat(3, 8vh); } .ab { grid-template-columns: 9vh 9vh; grid-template-rows: 9vh; } }
+</style>
+</head>
+<body>
+<div id="root"><div id="wrap"><div class="game-player"><div class="wrapx">
+  <div class="side left">
+    <div class="pad dpad" aria-label="방향 패드">
+      <span></span><button data-k="ArrowUp" aria-label="위">▲</button><span></span>
+      <button data-k="ArrowLeft" aria-label="왼쪽">◀</button><span></span><button data-k="ArrowRight" aria-label="오른쪽">▶</button>
+      <span></span><button data-k="ArrowDown" aria-label="아래">▼</button><span></span>
+    </div>
+  </div>
+  <div class="scr">
+    <canvas id="game-screen" width="160" height="120" tabindex="0" aria-label="게임 화면 — 클릭 후 키보드로 조작"></canvas>
+    <span class="badge">MakeCode 런타임 미리보기</span>
+    <div id="msg"></div>
+  </div>
+  <div class="side">
+    <div class="pad ab"><button data-k=" " aria-label="A 버튼">A</button><button data-k="Enter" aria-label="B 버튼">B</button></div>
+    <div class="tools"><button id="restart">↻ 다시 시작</button><button id="mute">🔇</button></div>
+    <div class="hint" id="hint">화면 클릭 후<br>방향키·WASD 이동<br>A = 스페이스 / B = 엔터<br>2P = I J K L, A = U</div>
+  </div>
+  <div id="safari-enable-game"></div><div id="game-buttons-container"></div><div id="joystick-container"></div><div id="debug-stats"></div>
+</div></div></div></div>
+<script>
+  var Q = new URLSearchParams(location.search), GAME = (Q.get('game') || 'SNACK').replace(/[^A-Z0-9_]/g, '');
+  if (Q.get('compact')) document.body.classList.add('compact');
+  function show(t) { var m = document.getElementById('msg'); m.innerHTML = t; m.style.display = t ? 'grid' : 'none'; }
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(src); }; document.head.appendChild(s); }); }
+  var muted = true, started = false;
+  function run() {
+    if (!window.AQ_BIN) return;
+    if (!started) { pxsim.Embed.start(); started = true; }
+    pxsim.Runtime.messagePosted = function (m) { if (m && m.type === 'simulator' && m.command === 'restart') setTimeout(run, 50); };
+    window.postMessage({ type: 'run', id: 'aq' + Date.now(), code: window.AQ_BIN, options: {}, parts: [], partDefinitions: {}, fnArgs: {}, frameCounter: 1, mute: muted }, '*');
+    setTimeout(function () { document.getElementById('game-screen').focus(); }, 300);
+  }
+  show('불러오는 중…');
+  load('runtime/pxtsim.js').then(function () { return load('runtime/common-sim.js'); }).then(function () { return load('runtime/sim.js'); })
+    .then(function () { return load('bin/' + GAME + '.js'); })
+    .then(function () { show(''); run(); })
+    .catch(function (e) { show('게임 파일을 불러오지 못했습니다: ' + e + '<br><br>MakeCode Arcade 편집기에 소스를 붙여 넣어 실행해 주세요.'); });
+  document.getElementById('restart').onclick = run;
+  document.getElementById('mute').onclick = function () { muted = !muted; this.textContent = muted ? '🔇' : '🔊'; run(); };
+  // on-screen gamepad → synthetic keyboard events understood by the Arcade simulator
+  var CODES = { 'ArrowUp': 38, 'ArrowDown': 40, 'ArrowLeft': 37, 'ArrowRight': 39, ' ': 32, 'Enter': 13 };
+  function key(type, k) {
+    var ev = new KeyboardEvent(type, { key: k, code: k === ' ' ? 'Space' : k, bubbles: true });
+    Object.defineProperty(ev, 'keyCode', { get: function () { return CODES[k]; } });
+    Object.defineProperty(ev, 'which', { get: function () { return CODES[k]; } });
+    document.dispatchEvent(ev); window.dispatchEvent(ev);
+  }
+  document.querySelectorAll('.pad button').forEach(function (b) {
+    var k = b.getAttribute('data-k');
+    function down(e) { e.preventDefault(); b.classList.add('on'); key('keydown', k); }
+    function up(e) { if (!b.classList.contains('on')) return; e.preventDefault(); b.classList.remove('on'); key('keyup', k); }
+    b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  });
+</script>
+</body>
+</html>
