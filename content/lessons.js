@@ -16,17 +16,19 @@ window.AQ_DAYS = [
 (function () {
   var S = [];
   function add(o) { S.push(o); }
-  function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  function ul(a) { return '<ul>' + a.filter(Boolean).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
   function box(title, html, cls) { return '<div class="pframe ' + (cls || '') + ' pad"><div class="panel-title">' + title + '</div>' + html + '</div>'; }
   function blk(tree, size) { return window.AQ_renderBlocks(tree, size); }
   function px(n, s) { return '<i data-art="' + n + '" style="display:inline-block;width:' + (s || 48) + 'px;height:' + (s || 48) + 'px;vertical-align:middle"></i>'; }
+  var BOARD = window.AQ_EDITION === 'board';
+  function gs(a) { return '<ol class="gsteps">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'; }
   var who = { t: '<span class="who t">교사</span>', s: '<span class="who s">학생</span>' };
 
   /* ================================================================ OPENING */
   add({ type: 'title', day: 0, id: 'title', title: 'PRESS START' });
   add({ type: 'worldmap', day: 0, id: 'map', title: 'WORLD MAP' });
   add({ type: 'text', day: 0, id: 'camp', sec: 'CAMP GUIDE', title: '5일 동안 게임 개발자가 된다!',
-    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
+    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', (BOARD ? '<b>매 차시 BOARD TIME: 레트로 아케이드 보드로 진짜 게임기 플레이 테스트</b>' : null), 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
       box('RULES OF THE GUILD', ul(['미션 성공·퀴즈 정답·체크리스트 완료 → <b style="color:var(--gold)">EXP 획득</b>', '막히면 ① BLOCK GUIDE 다시 보기 → ② 짝에게 묻기 → ③ 손 들기', '매 차시 끝 5분: 💾 저장 → 클래스룸 제출', '생성형 AI는 사용하지 않아요. 내 손으로 직접 만든 게임이 진짜 실력!'], 'dark')),
     side: '<div class="inv">' + ['dev', 'slime', 'hero', 'key', 'ship', 'alien', 'boss', 'heart', 'coin', 'crystal', 'trophy', 'gamepad'].map(function (a) { return '<div class="slot">' + px(a, 56) + '</div>'; }).join('') + '</div><p class="note">이번 캠프에서 만나는 캐릭터와 아이템</p>' });
   add({ type: 'text', day: 0, id: 'howto', sec: 'HOW TO USE', title: '이 교재 사용법',
@@ -43,6 +45,32 @@ window.AQ_DAYS = [
     side: box('🔗 공유 링크 (학교 정책에 따라)', ul(window.AQ_SAVE_GUIDE.share), 'dark') + '<div class="achv">' + px('lock', 40) + '<span>개인정보 보호: 게임 이름·말풍선·그림에 실명, 학교, 연락처를 넣지 않기</span></div><p class="note">' + window.AQ_SAVE_GUIDE.policy + '</p>' });
 
   /* ================================================================ DAY 1 */
+  /* ---------------------------------------------------------------- BOARD EDITION: 보드 오리엔테이션 */
+  if (BOARD) {
+  add({ type: 'text', day: 0, id: 'bdhello', sec: 'BOARD EDITION', title: '내 손 안의 게임기 — 레트로 아케이드 보드',
+    body: '<div class="grid2">' + [['① 컬러 화면', 'MakeCode 시뮬레이터와 같은 크기의 작은 화면. 내 게임이 여기서 돌아가요'], ['② 방향 버튼 ↑↓←→', '키보드 방향키 대신 진짜 버튼으로 캐릭터를 움직여요'],
+      ['③ A · B 버튼', '시뮬레이터의 A(스페이스) · B(엔터)와 같은 버튼'], ['④ micro:bit V2', '보드의 두뇌. 보드 위 슬롯에 꽂아요. <b>V2만 됩니다</b> (V1은 안 돼요)'],
+      ['⑤ USB 단자 (micro:bit)', '크롬북과 연결해 게임을 넣는 곳. 연결하면 파일 앱에 MICROBIT 드라이브가 생겨요'], ['⑥ 전원 스위치 · 리셋', '스위치로 켜고 끄기. 리셋 버튼 = 게임 처음부터 다시']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 150) + '<p style="font-size:22px">micro:bit 레트로 아케이드 PRO<br>+ micro:bit V2</p><p class="note">시뮬레이터에서 만들고 → 보드로 옮겨 → 진짜 게임기로 플레이!</p></div>' +
+      box('이번 캠프의 보드 시간', ul(['매 차시 <b>BOARD TIME</b> 5~7분', '2인 1대: <b>드라이버</b>(게임 넣기) · <b>테스터</b>(플레이) — 게임마다 역할 바꾸기', '1인 1대라면 혼자 두 역할 모두!']), 'dark') });
+  add({ type: 'text', day: 0, id: 'bdrule', sec: 'BOARD EDITION', title: '보드 사용 약속 — 게임기를 지켜라!',
+    body: box('SAFETY RULES', ul(['보드는 <b>두 손으로</b> 잡고, 책상 가운데에 두기 (떨어뜨리면 화면이 깨져요)', 'micro:bit를 꽂거나 뺄 때는 <b>전원을 끄고</b> 천천히 똑바로', 'USB 케이블은 선이 아니라 <b>머리 부분</b>을 잡고 빼기', '건전지 칸은 열지 않기 — 전원이 안 켜지면 선생님께', '물·음료는 보드 근처에 두지 않기', '버튼은 손가락으로만! 연필·펜으로 누르지 않기'])) +
+      box('끝날 때 (매 차시)', ul(['① 전원 OFF → ② 케이블 정리 → ③ 보드 번호 확인 → ④ 반납 바구니']), 'dark'),
+    side: '<div class="pframe pad center" style="gap:12px">' + px('board', 120) + px('lock', 64) + '<p style="font-size:22px">보드에는 번호가 있어요.<br>매일 <b style="color:var(--gold)">같은 번호</b> 보드를 써요.</p></div><div class="achv">' + px('heart', 40) + '<span>망가졌거나 이상하면 숨기지 말고 바로 알리기 — 혼나지 않아요!</span></div>' });
+  add({ type: 'text', day: 0, id: 'bdflash', sec: 'BOARD EDITION', title: '보드에 게임 넣기 — FLASH 5단계',
+    body: box('⚡ FLASH (게임 넣기)', gs(['<b>(처음 한 번만)</b> MakeCode 오른쪽 위 ⚙ → <b>정보</b>(About) → <b>실험</b>(Experiments) → <b>Experimental Hardware</b>를 Enabled로', 'micro:bit V2를 보드에 꽂고, USB 케이블로 크롬북과 연결 → 파일 앱에 <b>MICROBIT</b> 드라이브가 보이면 OK', 'MakeCode 왼쪽 아래 <b>다운로드</b> → 하드웨어 목록을 <b>맨 아래까지</b> 내려 <b>N3</b> (micro:bit V2 / Retro Shield) 선택', '파일 앱 → <b>다운로드</b> 폴더의 <b>.hex</b> 파일을 <b>MICROBIT</b> 드라이브로 끌어다 놓기', 'micro:bit 뒷면 불빛이 깜빡이다 멈추면 끝! 보드 전원 켜기 → 게임 시작'])),
+    side: box('기억하기', ul(['<b>.hex</b> = 보드에 넣는 파일 (게임기용)', '<b>💾 PNG</b> = 저장·제출·이어서 만들기용 — 매 차시 꼭 따로 저장!', '처음 꽂았을 때 화면이 비어 있는 건 정상: 아직 게임을 안 넣었으니까요', '시뮬레이터에서 먼저 확인 → 그다음 보드로']), 'dark') +
+      '<div class="achv">' + px('gamepad', 40) + '<span>다운로드 창에서 하드웨어를 한 번 고르면 다음부터는 바로 .hex가 받아져요.</span></div>' });
+  add({ type: 'text', day: 0, id: 'bdfix', sec: 'BOARD EDITION', title: '보드가 이상해요! — TROUBLESHOOTING',
+    body: '<table class="mtbl" style="font-size:19px"><tr><th>증상</th><th>먼저 해 볼 것</th></tr>' + [
+      ['MICROBIT 드라이브가 안 보여요', '케이블을 끝까지 다시 꽂기 → 다른 USB 포트 → 다른 케이블(충전 전용 케이블은 안 돼요)'],
+      ['하드웨어 목록에 N3가 없어요', '⚙ → 정보 → 실험에서 Experimental Hardware가 Enabled인지 확인 후 새로고침'],
+      ['화면이 까맣거나 하얘요', '전원 스위치 확인 → 리셋 버튼 → micro:bit가 끝까지 꽂혔는지 (전원 끄고)'],
+      ['게임이 느리거나 멈춰요', '스프라이트가 너무 많지 않은지, 화면 밖으로 나간 적·레이저를 삭제하는지 확인'],
+      ['화면에 숫자(에러 코드)가 나와요', '숫자를 적어서 선생님께. 020은 메모리 부족 → 스프라이트·이미지 줄이기'],
+      ['버튼이 반대로 움직여요', '보드는 정상! vx · vy 부호(+/−)와 방향키 블록을 다시 확인']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>',
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + px('bug', 64) + '<p style="font-size:20px">3분 안에 안 되면<br><b style="color:var(--gold)">손 들기</b> → 그동안 시뮬레이터로 계속 개발</p></div>' });
+  }
   add({ type: 'stage', day: 1, id: 'd1', title: 'STAGE 1 TRAINING' });
   add({ type: 'level', day: 1, lv: 1, id: 'l1', title: 'LEVEL 01 시작', npc: 'dev', speaker: '수석 개발자 픽셀', art: 'slime',
     quest: '어서 와, 신입 개발자! 첫 임무는 간단해. <b>나만의 몬스터를 그려 게임 화면에 소환하고, 방향키로 움직여 봐.</b> 화면 밖으로 도망가지 않게 하는 것도 잊지 말고!' });
@@ -67,6 +95,9 @@ window.AQ_DAYS = [
   add({ type: 'debug', day: 1, lv: 1, id: 'l1d', title: 'DEBUG LAB — 자주 생기는 오류',
     items: [['블록이 회색(흐리게) 보이고 실행되지 않는다', '시작하면 블록 안에 "딸깍" 끼워지지 않았다. 끌어서 홈에 맞춘다.'], ['방향키를 눌러도 몬스터가 안 움직인다', '시뮬레이터 화면을 한 번 클릭해 키보드 입력을 받게 한다.'], ['몬스터가 보이지 않는다', '이미지가 비어 있거나 투명색만 칠했다. 색을 칠한다.'], ['y를 크게 했는데 위로 간다고 생각했다', '화면은 아래로 갈수록 y가 커진다.'], ['다른 스프라이트가 움직인다', '버튼으로 이동 블록의 빨간 변수 칸을 확인한다.']],
     side: '<div class="pframe pad center">' + px('bug', 120) + '<p style="font-size:22px">버그를 찾으면<br><b style="color:var(--gold)">BUG HUNTER</b> EXP +20</p></div>' });
+  if (BOARD) add({ type: 'build', day: 1, lv: 1, id: 'bd1', title: 'BOARD TIME 1 — 첫 FLASH!', min: 7, timer: 7, tlabel: 'BOARD TIME',
+    tasks: ['(처음 한 번) Experimental Hardware 켜기', '오늘 만든 이동 게임을 N3로 다운로드', '.hex 파일을 MICROBIT 드라이브로 끌어다 놓기', '보드의 진짜 방향 버튼으로 캐릭터 움직이기', '시뮬레이터와 보드의 다른 점 1가지 말하기'],
+    hint: '2인 1대라면 드라이버(게임 넣기)와 테스터(플레이)를 정하고, 다음 BOARD TIME에는 역할을 바꿔요. 막히면 목차 → "보드가 이상해요!" 화면.', side: '<div class="pframe pad center">' + px('board', 120) + '</div>' });
   add({ type: 'clear', day: 1, lv: 1, id: 'l1clear', exp: 200, quiz: [1, 2, 3], checks: ['MakeCode 새 프로젝트를 만들 수 있다', '스프라이트를 만들고 그림을 그릴 수 있다', '방향키 이동과 속도를 바꿀 수 있다', 'x, y 좌표로 위치를 정할 수 있다'], title: 'LEVEL 01 CLEAR' });
   add({ type: 'break', day: 1, id: 'd1break', title: '쉬는 시간', timer: 10 });
   add({ type: 'level', day: 1, lv: 2, id: 'l2', title: 'LEVEL 02 시작', npc: 'hero', speaker: '모험가 레드', shot: 'SNACK_0',
@@ -88,6 +119,9 @@ window.AQ_DAYS = [
     hint: '바꾼 것 1가지를 클래스룸 과제에 꼭 적어 주세요. "무엇을, 어떤 숫자로" 바꿨는지!' });
   add({ type: 'debug', day: 1, lv: 2, id: 'l2d', title: 'DEBUG LAB — 점수가 이상해요',
     items: [['간식을 먹었는데 점수가 여러 점 오른다', '겹친 상태가 계속되면 이벤트가 반복된다. 간식을 삭제하거나 위치를 옮긴다.'], ['점수가 계속 1점이다', '"점수 정하기 1"을 썼다. "점수 변화 값 1"을 써야 더해진다.'], ['슬라이드처럼 슬라임이 사라진다', '삭제 블록에 스프라이트(나)를 넣었다. otherSprite로 바꾼다.'], ['닿아도 아무 일이 없다', '간식 종류가 Food인지, 이벤트의 종류가 Player/Food인지 확인.'], ['30초가 끝나면 GAME OVER가 나온다', '카운트다운 종료 시 이벤트에 게임 오버 <승리>를 넣지 않았다(없으면 기본 패배).']] });
+  if (BOARD) add({ type: 'build', day: 1, lv: 2, id: 'bd2', title: 'BOARD TIME 2 — MONSTER SNACK HUNT 보드 출시', min: 6, timer: 6, tlabel: 'BOARD TIME',
+    tasks: ['완성한 게임을 💾 PNG로 먼저 저장', 'N3로 다운로드 → MICROBIT에 넣기', '보드로 간식 10개 먹기 도전', '짝의 게임도 내 보드에서 한 판 플레이', '보드 전원 OFF → 반납 약속 지키기'],
+    hint: '역할 교대! 이번에는 테스터가 드라이버가 되어 게임을 넣어요.', side: '<div class="pframe pad center">' + px('snack', 96) + px('board', 96) + '</div>' });
   add({ type: 'clear', day: 1, lv: 2, id: 'l2clear', exp: 200, quiz: [5, 6, 7, 11], checks: ['충돌 이벤트로 아이템을 먹게 만들었다', '점수가 1씩 오른다', '간식이 랜덤 위치로 이동한다', '30초 뒤 게임이 끝난다', '규칙을 1가지 이상 바꿨다'], title: 'LEVEL 02 CLEAR' });
   add({ type: 'submit', day: 1, lv: 2, id: 'd1sub', dayNo: 1, timer: 5, title: 'LEVEL UP 01 제출' });
 
@@ -126,6 +160,9 @@ window.AQ_DAYS = [
   add({ type: 'debug', day: 2, lv: 4, id: 'l4d', game: 'dungeon', title: 'DEBUG LAB — 던전 오류 해결' });
   add({ type: 'build', day: 2, lv: 4, id: 'l4test', title: 'PLAY TEST — 친구 던전 탈출하기', min: 5, timer: 5,
     tasks: ['짝의 크롬북으로 던전을 처음부터 플레이', '열쇠 3개 전에 탈출구에 가 보기 (막혀야 정상)', '해골에 일부러 닿아 하트가 1개씩 주는지 확인', '발견한 버그 1개를 친절하게 알려주기'] });
+  if (BOARD) add({ type: 'build', day: 2, lv: 4, id: 'bd4', title: 'BOARD TIME 3 — 진짜 버튼으로 던전 탈출', min: 7, timer: 7, tlabel: 'BOARD TIME',
+    tasks: ['DUNGEON ESCAPE를 보드에 넣기', '보드로 열쇠 3개 모아 탈출 성공하기', '벽에 끼거나 너무 어려운 곳 찾기', '시뮬레이터로 돌아와 고치고 → 다시 보드로 확인'],
+    hint: '보드 버튼은 키보드보다 손이 바빠요. 몬스터가 너무 빠르면 속도를 조금 낮춰도 좋아요.', side: '<div class="pframe pad center">' + px('hero', 80) + px('key', 64) + px('board', 96) + '</div>' });
   add({ type: 'clear', day: 2, lv: 4, id: 'l4clear', exp: 200, quiz: [8, 10], checks: ['반복으로 열쇠를 만들었다', 'keyCount 변수로 개수를 센다', '조건문으로 탈출을 판단한다', '몬스터·시간으로 실패 조건을 만들었다'], title: 'LEVEL 04 CLEAR' });
   add({ type: 'submit', day: 2, lv: 4, id: 'd2sub', dayNo: 2, timer: 5, title: 'LEVEL UP 02 제출' });
 
@@ -159,6 +196,9 @@ window.AQ_DAYS = [
   add({ type: 'widget', day: 3, lv: 6, id: 'l6bal', sec: 'BALANCE LAB', title: '게임 밸런스 실험실', widget: 'balance',
     body: '<p>숫자 5개를 바꾸고 직접 플레이해 보세요. <b>적 등장 주기를 줄이면? 체력을 늘리면?</b> 오른쪽 블록이 MakeCode의 어느 숫자인지 바로 보여 줘요. (이 화면은 개념 체험용 HTML 체험판이에요)</p>' });
   add({ type: 'step', day: 3, lv: 6, game: 'galaxy', n: 12, exp: 50, title: 'STEP 12 게임 밸런스 조정', rt: '내가 정한 숫자로 난이도가 바뀐다. 친구에게 난이도를 물어보자.' });
+  if (BOARD) add({ type: 'build', day: 3, lv: 6, id: 'bd6', title: 'BOARD TIME 4 — 보드에서 밸런스 맞추기', min: 8, timer: 8, tlabel: 'BOARD TIME',
+    tasks: ['GALAXY DEFENDER를 보드에 넣고 1판 플레이', '버튼을 계속 누르며 레이저 연사 — 느려지지 않나요?', '화면 밖으로 나간 적·레이저를 삭제하는지 확인', '보드에서 딱 맞는 숫자로 밸런스 다시 조절', '시뮬레이터 점수 vs 보드 점수 비교하기'],
+    hint: '보드는 진짜 게임기라 시뮬레이터보다 어렵게 느껴질 수 있어요. "적 등장 주기"를 늘리거나 "적 속도"를 줄여 보세요.', side: '<div class="pframe pad center">' + px('ship', 80) + px('alien', 64) + px('board', 96) + '</div>' });
   add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 블록', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 밸런스 숫자(속도·생성 간격·생명)를 바꿔 가며 난이도를 맞춰 보세요.' });
   add({ type: 'challenge', day: 3, lv: 6, id: 'l6ch', game: 'galaxy', title: 'CHALLENGE — 심화 과제 7종', file: 'galaxy-defender/GalaxyDefender_ADVANCED.ts', play: 'GALAXY_ADV' });
   add({ type: 'debug', day: 3, lv: 6, id: 'l6d', game: 'galaxy', title: 'DEBUG LAB — 슈팅 게임 오류 해결' });
@@ -189,6 +229,10 @@ window.AQ_DAYS = [
     body: '<div class="row" style="gap:14px;align-items:center;justify-content:center;margin:10px 0">' + [['hammer', '① 기능 1개 만들기'], ['gamepad', '② 바로 실행'], ['bug', '③ 버그 고치기'], ['disk', '④ 💾 저장']].map(function (x, i) { return (i ? '<span class="vs">→</span>' : '') + '<div class="pframe pad center" style="width:220px;gap:8px">' + px(x[0], 80) + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
       box('REMIX RULE — 꼭 지키기', ul(['템플릿을 쓴 경우 <b>규칙 1가지 이상 변경</b> 또는 <b>새 기능 1가지 이상 추가</b>', '바꾼 내용은 클래스룸 과제에 적기 ("무엇을 → 어떻게")', '추천 추가 기능: 타이틀 화면, 효과음, 회복 아이템, 제한 시간, 보스, 2단계 스테이지']), 'gold'),
     side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 실행 결과 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
+  if (BOARD) add({ type: 'text', day: 4, lv: 8, id: 'bdtip', sec: 'BOARD TIP', title: '보드에서도 쌩쌩 달리는 게임 만들기',
+    body: '<div class="grid2">' + [['① 화면 밖이면 삭제', '총알·적·떨어지는 아이템은 화면 밖으로 나가면 자동 삭제 (스프라이트 카테고리의 "화면 밖으로 나가면 삭제" 기능 켜기)'], ['② 한 번에 너무 많이 X', '"게임 업데이트하기"로 만드는 스프라이트는 시간 간격을 넉넉히'],
+      ['③ 그림은 알맞게', '아주 큰 이미지·긴 애니메이션은 보드의 기억 공간(메모리)을 많이 써요'], ['④ 자주 FLASH', '기능 하나 추가할 때마다 보드에서 확인하면 문제를 빨리 찾아요']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + '<p style="font-size:20px">micro:bit는 작은 컴퓨터!<br>기억 공간이 크롬북보다 훨씬 작아요.</p></div><div class="achv">' + px('bug', 40) + '<span>화면에 020이 나오면 = 메모리 부족 → 스프라이트·그림 줄이기</span></div>' });
   add({ type: 'build', day: 4, lv: 8, id: 'l8b', title: 'BUILD TIME — 핵심 시스템 구현', min: 25, timer: 25,
     tasks: ['핵심 기능 1 구현 + 실행 확인', '핵심 기능 2 구현 + 실행 확인', '핵심 기능 3 구현 + 실행 확인', '성공 조건 작동', '실패 조건 작동', '나만의 특별한 기능 (시간이 되면)'],
     hint: '10분마다 💾 저장! 한 번에 여러 개를 바꾸지 말고 하나 바꾸고 실행하세요. 오류가 나면 마지막에 바꾼 블록부터 의심!' });
@@ -217,13 +261,16 @@ window.AQ_DAYS = [
     quest: 'ARCADE FESTIVAL 개막! 오늘은 <b>모두가 플레이어이자 개발자</b>야. 친구들의 게임을 체험하고, 별점과 응원을 남기고, 내 게임을 자랑스럽게 소개하자!' });
   add({ type: 'goals', day: 5, lv: 10, id: 'l10g', title: '학습 목표' });
   add({ type: 'build', day: 5, lv: 10, id: 'l10gal', title: 'GAME GALLERY — 상호 체험', min: 15, timer: 15,
-    tasks: ['내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
+    tasks: [BOARD ? '모둠 보드에 내 게임 FLASH + 자리 카드(제목·조작법) 세우기' : '내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
     hint: '체험 규칙: 다른 사람의 블록을 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
   add({ type: 'text', day: 5, lv: 10, id: 'l10pres', sec: 'PRESENTATION — 대표 개발자 발표', title: '1분 발표 템플릿',
     body: box('발표 순서', '<ol class="gsteps" style="font-size:24px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
     side: box('CODE CHALLENGE 20', '<p>내 게임의 성공 조건을 알고리즘(순서)으로 설명하기</p><button class="pbtn lav" data-open="quiz">퀴즈 열기</button>', 'dark') + timerBox10(), timer: 10 });
   add({ type: 'form', day: 5, lv: 10, id: 'l10eval', form: 'report', title: '상호 평가', timer: 5 });
   add({ type: 'awards', day: 5, lv: 10, id: 'l10aw', title: 'AWARDS' });
+  if (BOARD) add({ type: 'build', day: 5, lv: 10, id: 'bdpack', title: 'BOARD RETURN — 게임기 반납', min: 3, timer: 3, tlabel: 'RETURN',
+    tasks: ['내 게임 💾 PNG 최종 저장 · 클래스룸 제출 확인', '보드 전원 OFF', 'micro:bit · 케이블 정리 (선생님 안내대로)', '보드 번호 확인 후 반납 바구니에'],
+    hint: '5일 동안 게임기를 아껴 줘서 고마워요! 다음 개발자도 이 보드로 멋진 게임을 만들 거예요.', side: '<div class="pframe pad center">' + px('board', 120) + px('trophy', 80) + '</div>' });
   add({ type: 'ending', day: 5, lv: 10, id: 'end', title: 'GAME CLEAR' });
 
   function timerBox10() { return ''; }

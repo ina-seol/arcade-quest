@@ -162,6 +162,7 @@ const groups = [
   ['GALAXY DEFENDER', [['galaxy-defender/README.md', '설명서·밸런스·디버깅'], ['galaxy-defender/GalaxyDefender_START.ts', '시작 프로젝트'], ['galaxy-defender/GalaxyDefender_MID.ts', '중간 프로젝트'], ['galaxy-defender/GalaxyDefender_FINAL.ts', '완성 프로젝트'], ['galaxy-defender/GalaxyDefender_ADVANCED.ts', '심화 정답']]],
   ['게임 템플릿', [['game-templates/README.md', '템플릿 6종 설명서'], ...W.AQ_TEMPLATES.map(t => [t.file, `${t.id} ${t.name}`])]],
   ['PIXEL CODE BOOK', [['codebook/README.md', '개념 사전 30 (문서)']]],
+  ['BOARD EDITION (레트로 아케이드 보드)', [['board/BOARD_TEACHER_GUIDE.md', '보드 수업 교사 가이드·준비물·문제 해결'], ['board/BOARD_CHECK_SHEET.txt', '보드 점검표 (번호별)'], ...[1, 2, 3, 4, 5].map(d => [`board/classroom/DAY0${d}_assignment.txt`, `보드반 DAY ${d} 과제 안내문`])]],
   ['교사용', [['lesson-plans/ALL_LESSON_PLANS.md', '교수학습 지도안 10차시'], ['teacher/TEACHER_CHECKLIST.md', '수업 준비 체크리스트'], ['teacher/DEBUG_GUIDE.md', '오류 해결 가이드'], ['teacher/CODE_CHALLENGE_answer_key.md', '퀴즈 정답·해설'], ['teacher/ALL_ANSWERS.md', '전체 정답 코드']]]
 ];
 const RESHTML = '<div class="grid2">' + groups.map(g => `<div class="card pframe dark"><h4>${g[0]}</h4><ul style="font-size:17px">${g[1].map(x => `<li><a href="resources/${x[0]}" download>${x[1]}</a> <span class="note">${x[0].split('/').pop()}</span></li>`).join('')}</ul></div>`).join('') +

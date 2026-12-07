@@ -7,7 +7,7 @@ async def main():
         b=await p.chromium.launch(args=['--allow-file-access-from-files'])
         pg=await b.new_page(viewport={'width':W,'height':H})
         errs=[]; pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: errs.append('console '+m.text) if m.type=='error' else None)
-        await pg.goto('file:///home/claude/arcade-quest/index.html#s=title'); await pg.wait_for_timeout(800)
+        await pg.goto('file:///home/claude/arcade-quest/'+(__import__('os').environ.get('AQ_PAGE','index.html'))+'#s=title'); await pg.wait_for_timeout(800)
         n=await pg.evaluate('AQ_SLIDES.length'); print('slides',n,'errors at load',errs[:5])
         rep=[]
         for i in range(n):

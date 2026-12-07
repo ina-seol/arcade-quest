@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var KEY = 'arcadeQuest.v1';
+  var KEY = window.AQ_EDITION === 'board' ? 'arcadeQuest.board.v1' : 'arcadeQuest.v1';
   var store = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
   store.checks = store.checks || {}; store.exp = store.exp || 0;
@@ -59,8 +59,8 @@
   R.title = function () {
     var stars = ''; for (var i = 0; i < 70; i++) stars += '<i style="left:' + (i * 37 % 100) + '%;top:' + (i * 53 % 88) + '%;animation-delay:' + (i % 7) * .3 + 's;' + (i % 3 ? 'width:2px;height:2px' : '') + '"></i>';
     return '<div class="slide title-screen" data-day="0"><div class="starfield">' + stars + '</div><div class="ground-strip" style="background-image:url(' + window.AQ_artURL('wall', 4) + ')"></div>' +
-      '<div class="tag">MAKECODE ARCADE · 정보캠프</div><div class="logo-big">ARCADE<br>QUEST</div><div class="sub">GAME DEVELOPER CAMP</div>' +
-      '<div class="title-cast">' + img('dev', 96, 'bob') + img('hero', 80) + img('slime', 72) + img('robot', 80) + img('ship', 80) + img('alien', 72) + img('boss', 96, 'bob') + '</div>' +
+      '<div class="tag">' + (window.AQ_EDITION === 'board' ? 'MAKECODE ARCADE · 레트로 아케이드 보드 에디션' : 'MAKECODE ARCADE · 정보캠프') + '</div><div class="logo-big">ARCADE<br>QUEST</div><div class="sub">GAME DEVELOPER CAMP</div>' +
+      '<div class="title-cast">' + img('dev', 96, 'bob') + img('hero', 80) + img('slime', 72) + img('robot', 80) + img('ship', 80) + img('alien', 72) + img('boss', 96, 'bob') + (window.AQ_EDITION === 'board' ? img('board', 96, 'bob') : '') + '</div>' +
       '<div class="meta">10 LEVELS · 5 STAGES</div><div class="sub" style="font-size:30px;color:var(--gold)">CREATE YOUR OWN GAME!</div>' +
       '<button class="press blink" data-go="next" autofocus>▶ PRESS START</button><div class="note">← → 방향키로 이동 · F 전체 화면 · T 목차 · C 코드북 · Q 퀴즈</div></div>';
   };
@@ -314,7 +314,7 @@
       window.AQ_stopWidgets && window.AQ_stopWidgets();
       this.i = i; var s = SL[i];
       store.i = i; store.max = Math.max(store.max || 0, i); save();
-      if (!first || location.hash) { try { history.replaceState(null, '', '#s=' + s.id); } catch (e) {} }
+      if (!first || location.hash) { try { history.replaceState(null, '', location.pathname + location.search + '#s=' + s.id); } catch (e) {} }
       var host = $('#slideHost');
       var fn = R[s.type] || R.text;
       host.innerHTML = fn(s);

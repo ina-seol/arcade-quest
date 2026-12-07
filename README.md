@@ -21,6 +21,16 @@
 
 ---
 
+
+## BOARD EDITION (레트로 아케이드 보드 버전, v2)
+
+- 주소: https://ina-seol.github.io/arcade-quest/board/
+- 같은 교재에 **micro:bit 레트로 아케이드 PRO (ELECFREAKS) + micro:bit V2** 활동 슬라이드 10장이 추가된 버전 (보드 소개·안전 약속·FLASH 5단계·문제 해결·BOARD TIME 1~4·보드 개발 팁·반납)
+- `board/index.html` 은 `tools/build_board.py` 가 만든다 (`<base href="../">` + `window.AQ_EDITION='board'`; js/css/content는 기본판과 공유)
+- 오프라인 1파일: `python3 tools/build_single.py --board` → `dist/ArcadeQuest_board_offline.html`
+- 교사 자료: `resources/board/` (교사 가이드, 보드 점검표, 보드반 클래스룸 과제 안내문 5개)
+- 진행 기록은 기본판과 따로 저장된다 (localStorage 키 `arcadeQuest.board.v1`)
+
 ## 2. 무엇이 들어 있나
 
 | 자료 | 수량 | 위치 |

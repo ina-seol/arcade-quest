@@ -5,7 +5,11 @@ usage: python3 tools/build_single.py   (from project root)"""
 import re, base64, os, json, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+import sys
+BOARD = '--board' in sys.argv
 html = open('index.html', encoding='utf-8').read()
+if BOARD:
+    html = html.replace('<title>ARCADE QUEST : GAME DEVELOPER CAMP</title>', '<title>ARCADE QUEST : GAME DEVELOPER CAMP · BOARD EDITION</title>', 1)
 def b64(path, mime): return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
 def css(path):
     s = open(path, encoding='utf-8').read()
@@ -14,11 +18,12 @@ html = re.sub(r'<link rel="stylesheet" href="(css/[\w]+\.css)">', lambda m: '<st
 imgs = {os.path.basename(f)[:-4]: b64(f, 'image/png') for f in glob.glob('assets/images/sim/*.png')}
 gal = {os.path.basename(f)[:-4]: b64(f, 'image/png') for f in glob.glob('assets/images/gallery/*.png')}
 bgs = {os.path.basename(f)[:-4]: b64(f, 'image/png') for f in glob.glob('assets/backgrounds/*.png')}
-pre = '<script>window.AQ_SINGLE=true;window.AQ_SIMIMG=%s;window.AQ_GALLERY=%s;window.AQ_BG=%s;</script>\n' % (json.dumps(imgs), json.dumps(gal), json.dumps(bgs))
+pre = '<script>' + ("window.AQ_EDITION='board';" if BOARD else '') + 'window.AQ_SINGLE=true;window.AQ_SIMIMG=%s;window.AQ_GALLERY=%s;window.AQ_BG=%s;</script>\n' % (json.dumps(imgs), json.dumps(gal), json.dumps(bgs))
 def js(m):
     return '<script>\n%s\n</script>' % open(m.group(1), encoding='utf-8').read().replace('</script', '<\\/script')
 html = html.replace('<script src="js/pixelart.js"></script>', pre + '<script src="js/pixelart.js"></script>', 1)
 html = re.sub(r'<script src="([\w/\.]+\.js)"></script>', js, html)
 os.makedirs('dist', exist_ok=True)
-open('dist/ArcadeQuest_offline.html', 'w', encoding='utf-8').write(html)
-print('dist/ArcadeQuest_offline.html', round(len(html.encode()) / 1024 / 1024, 2), 'MB')
+OUT = 'dist/ArcadeQuest_board_offline.html' if BOARD else 'dist/ArcadeQuest_offline.html'
+open(OUT, 'w', encoding='utf-8').write(html)
+print(OUT, round(len(html.encode()) / 1024 / 1024, 2), 'MB')

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCADE QUEST : GAME DEVELOPER CAMP · BOARD EDITION</title>
+<meta name="description" content="초등학교 5학년 MakeCode Arcade 게임 개발 정보캠프 인터랙티브 수업자료 (5일 10차시)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2317182E'/%3E%3Crect x='3' y='6' width='10' height='5' fill='%23F6CD75'/%3E%3Crect x='5' y='7' width='1' height='3' fill='%2317182E'/%3E%3Crect x='4' y='8' width='3' height='1' fill='%2317182E'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23E98B83'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%237EC8E3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/presentation.css">
+</head>
+<body>
+<div id="app" data-day="0" tabindex="-1">
+  <header id="hud">
+    <button class="logo" data-goto="1" title="월드맵 (M)">ARCADE QUEST</button>
+    <div class="where" id="where" aria-live="polite"></div>
+    <div class="grow"></div>
+    <div class="expbar" title="퀘스트 진행률"><i id="expFill" style="width:0%"></i><span id="expTxt">QUEST 0%</span></div>
+    <span id="expNum" style="font-family:var(--font-title);color:var(--mint);font-size:16px;white-space:nowrap">EXP 0</span>
+    <button class="hud-timer" id="hudTimer" title="활동 타이머 (클릭: 시작/정지)">00:00</button>
+    <button class="ibtn" data-open="timer" title="타이머 설정" aria-label="타이머 설정">⏱</button>
+    <button class="ibtn" data-open="codebook" title="PIXEL CODE BOOK (C)" aria-label="코드북"><i data-art="scroll" style="width:26px;height:26px;display:inline-block"></i></button>
+    <button class="ibtn" data-open="quiz" title="CODE CHALLENGE (Q)" aria-label="퀴즈"><i data-art="star" style="width:26px;height:26px;display:inline-block"></i></button>
+    <button class="ibtn" data-open="res" title="자료실" aria-label="자료실"><i data-art="chest" style="width:26px;height:26px;display:inline-block"></i></button>
+    <button class="ibtn" data-open="toc" title="목차 (T)" aria-label="목차">☰</button>
+    <button class="ibtn" onclick="AQ_App.fullscreen()" title="전체 화면 (F)" aria-label="전체 화면">⛶</button>
+  </header>
+  <main id="stage"><div id="slideHost" role="region" aria-roledescription="slide" aria-live="polite"></div></main>
+  <nav id="nav" aria-label="슬라이드 이동">
+    <button class="pbtn small ghost" data-go="prev" aria-label="이전 슬라이드">◀ PREV</button>
+    <div class="steps" id="navSteps"></div>
+    <span class="count" id="count">1 / 1</span>
+    <button class="pbtn small" data-go="next" aria-label="다음 슬라이드">NEXT ▶</button>
+  </nav>
+</div>
+
+<!-- 목차 -->
+<div class="overlay" id="tocOverlay" role="dialog" aria-label="목차"><div class="box pframe"><header><h2>QUEST LOG · 전체 목차</h2><button class="pbtn small coral" data-close>✕ 닫기</button></header><div class="scroll" id="tocBody"></div></div></div>
+
+<!-- 코드북 -->
+<div class="overlay" id="cbOverlay" role="dialog" aria-label="PIXEL CODE BOOK"><div class="box pframe" style="height:92vh"><header><i data-art="scroll" style="width:48px;height:48px;display:inline-block"></i><h2>PIXEL CODE BOOK · 코딩 개념 사전 30</h2><button class="pbtn small coral" data-close>✕ 닫기</button></header>
+  <div class="cb-tools"><input id="cbSearch" type="search" placeholder="검색: 예) 충돌, 점수, randint, 발사체 …" aria-label="코드북 검색"><div id="cbCats" class="row" style="gap:6px;flex-wrap:wrap"></div></div>
+  <div class="cb-grid"><div class="cb-list scroll" id="cbList"></div><div class="scroll" id="cbEntry"></div></div></div></div>
+
+<!-- 퀴즈 -->
+<div class="overlay" id="quizOverlay" role="dialog" aria-label="CODE CHALLENGE"><div class="box pframe" style="height:92vh"><header><i data-art="star" style="width:48px;height:48px;display:inline-block"></i><h2>CODE CHALLENGE · 20</h2>
+  <button class="pbtn small ghost" onclick="AQ_Quiz.step(-1)">◀</button><button class="pbtn small ghost" onclick="AQ_Quiz.step(1)">▶</button><button class="pbtn small coral" data-close>✕ 닫기</button></header>
+  <div id="quizNav" class="row" style="gap:4px;flex-wrap:wrap"></div><div class="scroll" id="quizBody" style="flex:1"></div></div></div>
+
+<!-- 자료실 -->
+<div class="overlay" id="resOverlay" role="dialog" aria-label="자료실"><div class="box pframe"><header><i data-art="chest" style="width:48px;height:48px;display:inline-block"></i><h2>INVENTORY · 자료실</h2><button class="pbtn small coral" data-close>✕ 닫기</button></header><div class="scroll" id="resBody"></div></div></div>
+
+<!-- 타이머 -->
+<div class="overlay" id="timerOverlay" role="dialog" aria-label="타이머"><div class="box pframe" style="width:min(760px,96vw)"><header><h2>ACTIVITY TIMER</h2><button class="pbtn small coral" data-close>✕ 닫기</button></header>
+  <div class="center" style="gap:14px"><div class="big-timer" id="bigTimer">00:00</div>
+  <div class="timer-row">
+    <button class="pbtn" data-timer="start" data-min="5" data-label="활동 5분">5분</button><button class="pbtn" data-timer="start" data-min="10" data-label="쉬는 시간 10분">10분 (휴식)</button>
+    <button class="pbtn" data-timer="start" data-min="15" data-label="활동 15분">15분</button><button class="pbtn" data-timer="start" data-min="25" data-label="활동 25분">25분</button>
+  </div><div class="timer-row"><button class="pbtn ghost" data-timer="pause">❚❚ 일시정지</button><button class="pbtn ghost" onclick="AQ_Timer.toggle()">▶ 계속</button><button class="pbtn ghost" data-timer="add">+1분</button><button class="pbtn ghost" data-timer="reset">↺ 처음으로</button></div>
+  <p class="note">종료 알림음은 기본으로 꺼져 있어요. (목차 → 타이머 알림음)</p></div></div></div>
+
+<!-- 게임 플레이어 -->
+<div class="overlay" id="playOverlay" role="dialog" aria-label="게임 미리보기"><div class="box pframe" style="width:min(1400px,98vw);height:92vh"><header><h2 id="playTitle">GAME PREVIEW</h2><span class="preview-badge">MakeCode 런타임 미리보기 · 편집은 MakeCode에서</span><button class="pbtn small coral" data-close>✕ 닫기</button></header><div id="playFrame" style="flex:1;min-height:0"></div></div></div>
+
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px;color:#fff">이 교재는 JavaScript가 필요합니다.</p></noscript>
+
+<script>window.AQ_EDITION='board';</script>
+<script src="js/pixelart.js"></script>
+<script src="js/blocks.js"></script>
+<script src="content/missions.js"></script>
+<script src="content/games.js"></script>
+<script src="content/glossary.js"></script>
+<script src="content/quiz.js"></script>
+<script src="content/classroom.js"></script>
+<script src="content/generated.js"></script>
+<script src="content/lessons.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/games.js"></script>
+<script src="js/presentation.js"></script>
+<script>
+  (function () { /* hydrate header art + resource list + big timer */
+    window.AQ_hydrateArt(document);
+    var big = document.getElementById('bigTimer');
+    window.AQ_Timer.on(function (T) { big.textContent = T.fmt(T.left); big.classList.toggle('done', T.total > 0 && T.left <= 0); });
+    document.getElementById('resBody').innerHTML = window.AQ_RESOURCES_HTML || '';
+  })();
+</script>
+</body>
+</html>
