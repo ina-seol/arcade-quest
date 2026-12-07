@@ -71,7 +71,7 @@
     var map = ['############', '#S.........#', '#.####.###.#', '#....#...#.#', '###.##.#.#.#', '#K.....#K..#', '#.###.##.###', '#....K....E#', '############'].map(function (r) { return r.split(''); });
     var cur = '#';
     host.innerHTML = '<div class="row"><div class="col f3"><div class="cvh"></div></div><div class="col f2"><div class="panel-title">TILE PALETTE</div><div class="inv pal" style="grid-template-columns:repeat(5,1fr)"></div>' +
-      '<button class="pbtn mint chk">▶ 경로 검사 (BFS)</button><div class="pframe dark pad res" style="font-size:19px">칸을 클릭/드래그해 지도를 바꾸고 경로 검사를 눌러 보세요. 출발점에서 열쇠·탈출구까지 갈 수 있어야 해요!</div></div></div>';
+      '<button class="pbtn mint chk">▶ 경로 검사 (BFS)</button><div class="pframe dark pad res" style="font-size:28px">칸을 클릭/드래그해 지도를 바꾸고 경로 검사를 눌러 보세요. 출발점에서 열쇠·탈출구까지 갈 수 있어야 해요!</div></div></div>';
     var pal = host.querySelector('.pal');
     TILES.forEach(function (t) {
       var b = document.createElement('button'); b.className = 'slot'; b.style.cursor = 'pointer'; b.setAttribute('aria-label', t[2]);

@@ -196,7 +196,7 @@ body { overflow: hidden; }
 /* ---------------------------------------------------------------- stage */
 #stage { flex: 1 1 auto; position: relative; overflow: hidden; }
 #slideHost { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center center; }
-.slide { position: absolute; inset: 0; padding: 40px 56px 36px; display: flex; flex-direction: column; gap: 22px; font-size: 25px; line-height: 1.45; }
+.slide { position: absolute; inset: 0; padding: 40px 56px 36px; display: flex; flex-direction: column; gap: 22px; font-size: 32px; line-height: 1.45; }
 .slide h2 { font-size: 50px; margin: 0; line-height: 1.15; color: var(--text); text-shadow: 4px 4px 0 var(--ink); }
 .slide h3 { font-size: 30px; margin: 0; color: var(--a1); }
 .slide .kicker { font-family: var(--font-title); font-size: 22px; color: var(--a1); letter-spacing: .08em; display: flex; align-items: center; gap: 12px; }
@@ -205,7 +205,7 @@ body { overflow: hidden; }
 .slide ul { margin: 0; padding-left: 1.1em; }
 .slide li { margin: 4px 0; }
 .slide li::marker { content: '▶ '; color: var(--a1); font-size: .7em; }
-.slide .note { font-size: 20px; color: var(--muted); }
+.slide .note { font-size: 30px; color: var(--muted); }
 .slide .big { font-size: 34px; }
 .row { display: flex; gap: 22px; min-height: 0; }
 .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
@@ -213,7 +213,7 @@ body { overflow: hidden; }
 .pad { padding: 18px 22px; }
 .center { display: grid; place-items: center; text-align: center; }
 .slide-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.who { display: inline-block; font-size: 17px; padding: 1px 10px 3px; border: 3px solid var(--ink); margin-right: 6px; vertical-align: 3px; }
+.who { display: inline-block; font-size: 26px; padding: 1px 10px 3px; border: 3px solid var(--ink); margin-right: 6px; vertical-align: 3px; }
 .who.t { background: var(--lav); color: var(--ink); }
 .who.s { background: var(--mint); color: var(--ink); }
 
@@ -229,7 +229,7 @@ body { overflow: hidden; }
 /* ---------------------------------------------------------------- overlays */
 .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(8,9,20,.86); display: none; align-items: center; justify-content: center; padding: 30px; }
 .overlay.open { display: flex; }
-.overlay .box { width: min(1200px, 96vw); max-height: 92vh; display: flex; flex-direction: column; gap: 14px; padding: 22px 26px; font-size: 20px; }
+.overlay .box { width: min(1200px, 96vw); max-height: 92vh; display: flex; flex-direction: column; gap: 14px; padding: 22px 26px; font-size: 30px; }
 .overlay .box > header { display: flex; align-items: center; gap: 14px; }
 .overlay .box > header h2 { font-size: 34px; margin: 0; color: var(--gold); flex: 1; }
 .overlay .scroll { overflow: auto; min-height: 0; padding-right: 6px; }
@@ -239,8 +239,8 @@ body { overflow: hidden; }
 .toc-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .toc-day { padding: 12px; }
 .toc-day h3 { font-size: 20px; color: var(--a1); margin: 0 0 6px; }
-.toc-day .lvl { font-size: 17px; color: var(--gold); margin: 10px 0 4px; }
-.toc-day button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); font-size: 16px; padding: 3px 4px; line-height: 1.25; }
+.toc-day .lvl { font-size: 26px; color: var(--gold); margin: 10px 0 4px; }
+.toc-day button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); font-size: 24px; padding: 3px 4px; line-height: 1.25; }
 .toc-day button:hover { background: var(--line); }
 .toc-day button.cur { background: var(--gold); color: var(--ink); }
 .toc-extra { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
@@ -279,22 +279,22 @@ body { overflow: hidden; }
 .quest-head .qpath { font-size: 20px; color: var(--muted); margin-top: 2px; }
 .quest-head .npc { width: 84px; height: 84px; flex: 0 0 auto; }
 .quest-body { flex: 1; min-height: 0; }
-.panel-title { font-family: var(--font-title); font-size: 18px; color: var(--gold); letter-spacing: .08em; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.panel-title { font-family: var(--font-title); font-size: 27px; color: var(--gold); letter-spacing: .08em; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
 .panel-title .grow { flex: 1; }
-.result-hud { display: flex; justify-content: space-between; font-family: var(--font-title); font-size: 16px; color: var(--gold); margin-bottom: 6px; }
+.result-hud { display: flex; justify-content: space-between; font-family: var(--font-title); font-size: 24px; color: var(--gold); margin-bottom: 6px; }
 .screen { background: #000; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--line); display: block; width: 100%; aspect-ratio: 4/3; image-rendering: pixelated; object-fit: contain; }
-.screen-cap { font-size: 16px; color: var(--muted); margin-top: 6px; }
+.screen-cap { font-size: 24px; color: var(--muted); margin-top: 6px; }
 .bonus { padding: 12px 18px; display: flex; gap: 16px; align-items: center; }
 .bonus .bt { font-family: var(--font-title); color: var(--gold); font-size: 18px; }
-.bonus p { font-size: 22px; }
+.bonus p { font-size: 33px; }
 .slide-foot { display: flex; justify-content: space-between; font-family: var(--font-title); font-size: 16px; color: var(--muted); }
 
 /* guide steps (MakeCode navigation) */
 .gsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: gs; }
-.gsteps li { display: flex; gap: 10px; align-items: flex-start; font-size: 19px; line-height: 1.35; margin: 0; }
+.gsteps li { display: flex; gap: 10px; align-items: flex-start; font-size: 28px; line-height: 1.35; margin: 0; }
 .gsteps li::marker { content: none; }
 .gsteps li::before { counter-increment: gs; content: counter(gs); flex: 0 0 28px; height: 28px; display: grid; place-items: center;
-    background: var(--gold); color: var(--ink); font-family: var(--font-title); font-size: 15px; border: 3px solid var(--ink); margin-top: 1px; }
+    background: var(--gold); color: var(--ink); font-family: var(--font-title); font-size: 22px; border: 3px solid var(--ink); margin-top: 1px; }
 .cat { display: inline-flex; align-items: center; gap: 5px; color: #fff; padding: 0 8px 2px; border-radius: 4px; font-size: .92em; white-space: nowrap; border: 2px solid rgba(0,0,0,.35); }
 .cat::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.85); }
 .where { color: var(--sky); }
@@ -347,36 +347,36 @@ pre.code .hl { background: rgba(246,205,117,.14); display: inline-block; width: 
 .reveal:not(.open) > .content { visibility: hidden; }
 
 /* ---------------------------------------------------------------- misc layouts */
-.goal-list li { font-size: 27px; }
+.goal-list li { font-size: 40px; }
 .timeline { display: flex; flex-direction: column; gap: 8px; }
-.tl-item { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 12px; padding: 8px 14px; font-size: 21px; background: var(--panel-2); border-left: 8px solid var(--a2); }
-.tl-item .m { font-family: var(--font-title); color: var(--gold); font-size: 18px; }
-.tl-item .w { font-size: 15px; color: var(--muted); }
+.tl-item { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 12px; padding: 8px 14px; font-size: 32px; background: var(--panel-2); border-left: 8px solid var(--a2); }
+.tl-item .m { font-family: var(--font-title); color: var(--gold); font-size: 27px; }
+.tl-item .w { font-size: 22px; color: var(--muted); }
 .check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .check-list li { margin: 0; }
 .check-list li::marker { content: none; }
-.check-list label { display: flex; gap: 12px; align-items: center; font-size: 22px; cursor: pointer; padding: 6px 10px; background: var(--panel-2); border: 3px solid transparent; }
+.check-list label { display: flex; gap: 12px; align-items: center; font-size: 33px; cursor: pointer; padding: 6px 10px; background: var(--panel-2); border: 3px solid transparent; }
 .check-list input { appearance: none; width: 28px; height: 28px; flex: 0 0 auto; border: 4px solid var(--ink); background: #0b0c1a; box-shadow: 0 0 0 3px var(--line); margin: 0; display: grid; place-items: center; }
 .check-list input:checked { background: var(--mint); }
 .check-list input:checked::after { content: '✔'; color: var(--ink); font-size: 18px; }
 .check-list label:has(input:checked) { border-color: var(--mint); }
-.achv { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #0d0e20; border: 3px solid var(--gold); font-size: 20px; color: var(--gold); }
+.achv { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #0d0e20; border: 3px solid var(--gold); font-size: 30px; color: var(--gold); }
 .achv img { width: 40px; height: 40px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card { padding: 14px 16px; }
-.card h4 { margin: 0 0 6px; font-family: var(--font-title); font-weight: 400; font-size: 22px; color: var(--a1); }
-.card p, .card li { font-size: 19px; }
+.card h4 { margin: 0 0 6px; font-family: var(--font-title); font-weight: 400; font-size: 33px; color: var(--a1); }
+.card p, .card li { font-size: 28px; }
 .inv { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .inv .slot { aspect-ratio: 1; background: #0e0f22; border: 4px solid var(--line); display: grid; place-items: center; position: relative; }
 .inv .slot > img { width: 64%; height: 64%; }
 [data-art] > img { width: 100%; height: 100%; display: block; }
-.inv .slot span { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--muted); }
-.dialog { padding: 16px 22px; position: relative; font-size: 25px; }
-.dialog .speaker { position: absolute; top: -18px; left: 18px; background: var(--a1); color: var(--ink); font-size: 18px; padding: 2px 12px 4px; border: 3px solid var(--ink); }
+.inv .slot span { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font-size: 21px; color: var(--muted); }
+.dialog { padding: 16px 22px; position: relative; font-size: 38px; }
+.dialog .speaker { position: absolute; top: -18px; left: 18px; background: var(--a1); color: var(--ink); font-size: 27px; padding: 2px 12px 4px; border: 3px solid var(--ink); }
 .vs { font-family: var(--font-title); color: var(--coral); font-size: 40px; align-self: center; }
 .good { color: var(--mint); } .bad { color: var(--coral); }
-.mtbl { border-collapse: collapse; width: 100%; font-size: 19px; }
+.mtbl { border-collapse: collapse; width: 100%; font-size: 28px; }
 .mtbl th, .mtbl td { border: 3px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .mtbl th { background: #101126; color: var(--gold); font-weight: 400; }
 .kbd { display: inline-block; border: 3px solid var(--line); border-bottom-width: 5px; padding: 0 8px 2px; background: #1b1c35; font-size: .9em; }
@@ -390,45 +390,45 @@ pre.code .hl { background: rgba(246,205,117,.14); display: inline-block; width: 
 
 /* quiz */
 .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.quiz-opt { text-align: left; font-size: 22px; padding: 14px 16px; background: var(--panel-2); color: var(--text); border: 4px solid var(--line); line-height: 1.35; display: flex; gap: 12px; }
+.quiz-opt { text-align: left; font-size: 33px; padding: 14px 16px; background: var(--panel-2); color: var(--text); border: 4px solid var(--line); line-height: 1.35; display: flex; gap: 12px; }
 .quiz-opt b { font-family: var(--font-title); color: var(--gold); font-weight: 400; }
 .quiz-opt:hover { border-color: var(--sky); }
 .quiz-opt.right { border-color: var(--mint); background: #1d3a32; }
 .quiz-opt.wrong { border-color: var(--coral); background: #3e2228; }
-.quiz-fb { padding: 12px 16px; font-size: 21px; }
+.quiz-fb { padding: 12px 16px; font-size: 32px; }
 .order-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.order-list li { margin: 0; display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: var(--panel-2); border: 3px solid var(--line); font-size: 20px; }
+.order-list li { margin: 0; display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: var(--panel-2); border: 3px solid var(--line); font-size: 30px; }
 .order-list li::marker { content: none; }
 .order-list .ob { width: 34px; height: 34px; font-size: 16px; }
-textarea.answer { width: 100%; min-height: 110px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); font-size: 20px; padding: 10px; resize: vertical; }
+textarea.answer { width: 100%; min-height: 110px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); font-size: 30px; padding: 10px; resize: vertical; }
 
 /* codebook */
 .cb-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.cb-tools input { flex: 1; min-width: 220px; font-size: 22px; padding: 8px 12px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); }
+.cb-tools input { flex: 1; min-width: 220px; font-size: 33px; padding: 8px 12px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); }
 .cb-grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; min-height: 0; flex: 1; }
 .cb-list { display: flex; flex-direction: column; gap: 4px; }
-.cb-list button { text-align: left; background: var(--panel-2); border: 3px solid transparent; color: var(--text); font-size: 18px; padding: 6px 10px; display: flex; gap: 8px; }
+.cb-list button { text-align: left; background: var(--panel-2); border: 3px solid transparent; color: var(--text); font-size: 27px; padding: 6px 10px; display: flex; gap: 8px; }
 .cb-list button .no { color: var(--gold); font-family: var(--font-title); font-size: 14px; min-width: 26px; }
 .cb-list button.cur { border-color: var(--gold); }
 .cb-entry h3 { font-size: 30px; color: var(--gold); margin: 0 0 6px; }
-.cb-entry .sec { margin: 12px 0 4px; font-family: var(--font-title); color: var(--a1); font-size: 16px; }
+.cb-entry .sec { margin: 12px 0 4px; font-family: var(--font-title); color: var(--a1); font-size: 24px; }
 
 /* games (HTML preview) */
 .game-box { display: flex; flex-direction: column; gap: 8px; }
 .game-box canvas { width: 100%; aspect-ratio: 4/3; image-rendering: pixelated; background: #000; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--line); display: block; }
 .game-box .gctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
 .preview-badge { font-size: 14px; background: var(--coral); color: var(--ink); padding: 1px 8px 3px; border: 2px solid var(--ink); }
-.slider-row { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 12px; font-size: 20px; }
+.slider-row { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 12px; font-size: 30px; }
 .slider-row input[type=range] { width: 100%; accent-color: var(--gold); height: 26px; }
-.slider-row output { font-family: var(--font-title); color: var(--gold); font-size: 20px; text-align: right; }
+.slider-row output { font-family: var(--font-title); color: var(--gold); font-size: 30px; text-align: right; }
 .diff-meter { display: flex; gap: 4px; }
 .diff-meter i { flex: 1; height: 22px; background: #2b2d4a; border: 2px solid var(--ink); }
 .diff-meter i.on { background: var(--coral); }
 
 /* forms (GDD / report) */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-.form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 18px; color: var(--gold); }
-.form-grid input, .form-grid textarea, .form-grid select { font-size: 19px; padding: 6px 10px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); }
+.form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 27px; color: var(--gold); }
+.form-grid input, .form-grid textarea, .form-grid select { font-size: 28px; padding: 6px 10px; background: #0c0d1d; color: var(--text); border: 3px solid var(--line); }
 .form-grid textarea { min-height: 64px; resize: vertical; }
 .form-grid .full { grid-column: 1 / -1; }
 .sketch { height: 150px; background: repeating-linear-gradient(0deg, transparent 0 15px, #2a2c49 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, #2a2c49 15px 16px), #0c0d1d; border: 3px solid var(--line); }
@@ -441,7 +441,7 @@ textarea.answer { width: 100%; min-height: 110px; background: #0c0d1d; color: va
 /* ---------------------------------------------------------------- small screens: flow layout */
 body.flow #slideHost { position: static; width: auto; height: auto; transform: none !important; }
 body.flow #stage { overflow: auto; }
-body.flow .slide { position: relative; padding: 18px; font-size: 18px; }
+body.flow .slide { position: relative; padding: 18px; font-size: 27px; }
 body.flow .slide h2 { font-size: 30px; }
 body.flow .row { flex-direction: column; }
 body.flow .grid2, body.flow .grid3, body.flow .quiz-opts, body.flow .toc-days, body.flow .form-grid, body.flow .cb-grid { grid-template-columns: 1fr; }
@@ -477,14 +477,14 @@ body.flow #hud .where, body.flow .expbar { display: none; }
 .bonus { position: relative; }
 .hidden-ans { right: 20px !important; bottom: 76px !important; }
 .quest-body .blocks { font-size: 21px; }
-.quest-body .gsteps li { font-size: 21px; }
+.quest-body .gsteps li { font-size: 26px; }
 .quest-body .screen { max-height: 330px; width: auto; max-width: 100%; margin: 0 auto; }
 .quest-head .qtitle { font-size: 31px; }
 .quest-head .col { position: relative; }
-.pop { position: absolute; right: 0; top: calc(100% + 10px); width: 720px; z-index: 12; padding: 16px 20px; font-size: 20px; background: #252740; text-align: left; }
+.pop { position: absolute; right: 0; top: calc(100% + 10px); width: 720px; z-index: 12; padding: 16px 20px; font-size: 30px; background: #252740; text-align: left; }
 .slide [data-game] + .col, .preview-side { overflow: auto; }
-.submit-compact .check-list label { font-size: 18px; padding: 3px 8px; }
-.submit-compact ul li { font-size: 20px; margin: 2px 0; }
+.submit-compact .check-list label { font-size: 27px; padding: 3px 8px; }
+.submit-compact ul li { font-size: 30px; margin: 2px 0; }
 .code-drawer pre.code { font-size: 20px; }
 /* ---- small screens (flow mode) refinements ---- */
 body.flow #hud { gap: 8px; padding: 0 8px; }
@@ -500,11 +500,11 @@ body.flow .quest-head .qno, body.flow .quest-head .qpath { font-size: 14px; }
 body.flow .quest-head > .col { flex-direction: row; flex-wrap: wrap; width: 100%; }
 body.flow .quest-body .pframe > .row > div { flex: 1 1 auto !important; width: 100%; }
 body.flow .blocks { font-size: 15px; }
-body.flow .gsteps li, body.flow .quest-body .gsteps li { font-size: 16px; }
+body.flow .gsteps li, body.flow .quest-body .gsteps li { font-size: 24px; }
 body.flow .pop { position: fixed; left: 8px; right: 8px; top: 70px; width: auto; max-height: 70vh; overflow: auto; }
 body.flow .code-drawer { position: fixed !important; inset: 60px 6px 64px !important; }
 body.flow .big-timer { font-size: 84px; }
-body.flow .dialog { font-size: 18px !important; }
+body.flow .dialog { font-size: 27px !important; }
 body.flow .slide-foot { display: none; }
 body.flow .title-screen .title-cast img { width: 48px !important; height: 48px !important; }
 body.flow .stage-node { position: static; transform: none; width: 100%; margin: 10px 0; }
@@ -520,6 +520,15 @@ body.flow .quest-body .screen { max-height: none; width: 100%; }
 .fullblocks > .blocks { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 28px; align-items: start; }
 .fullblocks > .blocks > * { justify-self: start; max-width: 100%; margin: 0 !important; }
 body.flow .fullblocks > .blocks { grid-template-columns: 1fr; }
+
+/* 본문 글씨 1.5배 확대(2026-12-07) 후: 내용이 길면 슬라이드 밖으로 넘치지 않고 칸 안에서 스크롤 */
+.slide > .row, .slide > .grid2, .slide > .grid3, .slide > .col { min-height: 0; }
+.slide > .row.f1, .slide > .f1 { flex: 1 1 0; min-height: 0; }
+.slide > .row > .col, .slide > .row.f1 > .col { min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.slide > .row > .col::-webkit-scrollbar { width: 8px; }
+.slide > .row > .col::-webkit-scrollbar-thumb { background: var(--muted); }
+[data-widget="balance"] .game-box canvas { max-height: 360px; }
+[data-widget] { overflow-y: auto; overflow-x: hidden; }
 
 </style>
 </head>
@@ -2328,7 +2337,7 @@ window.AQ_DAYS = [
   add({ type: 'text', day: 0, id: 'howto', sec: 'HOW TO USE', title: '이 교재 사용법',
     body: box('전자칠판 (교사)', ul(['<span class="kbd">→</span> <span class="kbd">←</span> 슬라이드 이동 · <span class="kbd">F</span> 전체 화면 · <span class="kbd">T</span> 목차 · <span class="kbd">M</span> 월드맵', '<span class="kbd">C</span> PIXEL CODE BOOK · <span class="kbd">Q</span> CODE CHALLENGE · 오른쪽 위 시계 = 활동 타이머', 'BONUS 정답·해결 방법은 버튼을 눌러야 보여요 (수업 진행용 가림 기능)'])) +
       box('크롬북 (학생)', ul(['클래스룸의 교재 링크로 같은 페이지 열기', '왼쪽: 교재 / 오른쪽: MakeCode (창 2개 나란히: 창 끌어서 화면 양쪽 끝에 붙이기)', 'BLOCK GUIDE를 보며 MakeCode <b>블록</b>으로 직접 조립 (정답도 블록 그림으로 확인)', '체크리스트와 위치는 이 크롬북에만 저장(개인정보 저장 없음)'], 'dark')),
-    side: '<div class="pframe pad center" style="gap:10px">' + px('gamepad', 120) + '<p style="font-size:22px">BLOCK GUIDE 읽는 법</p>' + blk([['^loops', '시작하면', [['~sprites', '{mySprite} 위치 설정 x (20) y (100)'], ['!sprites', '{mySprite} 화면에 머무르기 기능 <켜기>']]]]) + '<p class="note">흐린 블록 = 이미 있는 블록<br>금색 테두리 NEW = 이번에 넣을 블록</p></div>' });
+    side: '<div class="pframe pad center" style="gap:10px">' + px('gamepad', 120) + '<p style="font-size:33px">BLOCK GUIDE 읽는 법</p>' + blk([['^loops', '시작하면', [['~sprites', '{mySprite} 위치 설정 x (20) y (100)'], ['!sprites', '{mySprite} 화면에 머무르기 기능 <켜기>']]]]) + '<p class="note">흐린 블록 = 이미 있는 블록<br>금색 테두리 NEW = 이번에 넣을 블록</p></div>' });
   add({ type: 'text', day: 0, id: 'tour', sec: 'MAKECODE TOUR', title: 'MakeCode Arcade 화면 둘러보기',
     body: '<div class="grid2">' + [['① 시뮬레이터', '왼쪽 게임기. 블록을 바꾸면 자동으로 다시 실행. 화면 클릭 후 키보드로 조작 (방향키/WASD, A=스페이스, B=엔터)'], ['② 블록 카테고리', '스프라이트(파랑), 컨트롤러(주황), 게임(보라), 장면(남색), 정보(분홍), 반복(초록), 논리(하늘), 변수(빨강), 계산(보라)…'],
       ['③ 작업 공간', '블록을 끌어다 조립하는 곳. "시작하면" 블록 안에 끼운 블록만 처음에 실행'], ['④ 블록 탭', '위쪽 탭이 <b>블록</b>인지 확인! 우리 캠프는 블록으로만 만들어요 (JavaScript 탭은 쓰지 않아요)'],
@@ -2345,25 +2354,25 @@ window.AQ_DAYS = [
     body: '<div class="grid2">' + [['① 컬러 화면', 'MakeCode 시뮬레이터와 같은 크기의 작은 화면. 내 게임이 여기서 돌아가요'], ['② 방향 버튼 ↑↓←→', '키보드 방향키 대신 진짜 버튼으로 캐릭터를 움직여요'],
       ['③ A · B 버튼', '시뮬레이터의 A(스페이스) · B(엔터)와 같은 버튼'], ['④ micro:bit V2', '보드의 두뇌. 보드 위 슬롯에 꽂아요. <b>V2만 됩니다</b> (V1은 안 돼요)'],
       ['⑤ USB 단자 (micro:bit)', '크롬북과 연결해 게임을 넣는 곳. 연결하면 파일 앱에 MICROBIT 드라이브가 생겨요'], ['⑥ 전원 스위치 · 리셋', '스위치로 켜고 끄기. 리셋 버튼 = 게임 처음부터 다시']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
-    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 150) + '<p style="font-size:22px">micro:bit 레트로 아케이드 PRO<br>+ micro:bit V2</p><p class="note">시뮬레이터에서 만들고 → 보드로 옮겨 → 진짜 게임기로 플레이!</p></div>' +
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 150) + '<p style="font-size:33px">micro:bit 레트로 아케이드 PRO<br>+ micro:bit V2</p><p class="note">시뮬레이터에서 만들고 → 보드로 옮겨 → 진짜 게임기로 플레이!</p></div>' +
       box('이번 캠프의 보드 시간', ul(['매 차시 <b>BOARD TIME</b> 5~7분', '2인 1대: <b>드라이버</b>(게임 넣기) · <b>테스터</b>(플레이) — 게임마다 역할 바꾸기', '1인 1대라면 혼자 두 역할 모두!']), 'dark') });
   add({ type: 'text', day: 0, id: 'bdrule', sec: 'BOARD EDITION', title: '보드 사용 약속 — 게임기를 지켜라!',
     body: box('SAFETY RULES', ul(['보드는 <b>두 손으로</b> 잡고, 책상 가운데에 두기 (떨어뜨리면 화면이 깨져요)', 'micro:bit를 꽂거나 뺄 때는 <b>전원을 끄고</b> 천천히 똑바로', 'USB 케이블은 선이 아니라 <b>머리 부분</b>을 잡고 빼기', '건전지 칸은 열지 않기 — 전원이 안 켜지면 선생님께', '물·음료는 보드 근처에 두지 않기', '버튼은 손가락으로만! 연필·펜으로 누르지 않기'])) +
       box('끝날 때 (매 차시)', ul(['① 전원 OFF → ② 케이블 정리 → ③ 보드 번호 확인 → ④ 반납 바구니']), 'dark'),
-    side: '<div class="pframe pad center" style="gap:12px">' + px('board', 120) + px('lock', 64) + '<p style="font-size:22px">보드에는 번호가 있어요.<br>매일 <b style="color:var(--gold)">같은 번호</b> 보드를 써요.</p></div><div class="achv">' + px('heart', 40) + '<span>망가졌거나 이상하면 숨기지 말고 바로 알리기 — 혼나지 않아요!</span></div>' });
+    side: '<div class="pframe pad center" style="gap:12px">' + px('board', 120) + px('lock', 64) + '<p style="font-size:33px">보드에는 번호가 있어요.<br>매일 <b style="color:var(--gold)">같은 번호</b> 보드를 써요.</p></div><div class="achv">' + px('heart', 40) + '<span>망가졌거나 이상하면 숨기지 말고 바로 알리기 — 혼나지 않아요!</span></div>' });
   add({ type: 'text', day: 0, id: 'bdflash', sec: 'BOARD EDITION', title: '보드에 게임 넣기 — FLASH 5단계',
     body: box('⚡ FLASH (게임 넣기)', gs(['<b>(처음 한 번만)</b> MakeCode 오른쪽 위 ⚙ → <b>정보</b>(About) → <b>실험</b>(Experiments) → <b>Experimental Hardware</b>를 Enabled로', 'micro:bit V2를 보드에 꽂고, USB 케이블로 크롬북과 연결 → 파일 앱에 <b>MICROBIT</b> 드라이브가 보이면 OK', 'MakeCode 왼쪽 아래 <b>다운로드</b> → 하드웨어 목록을 <b>맨 아래까지</b> 내려 <b>N3</b> (micro:bit V2 / Retro Shield) 선택', '파일 앱 → <b>다운로드</b> 폴더의 <b>.hex</b> 파일을 <b>MICROBIT</b> 드라이브로 끌어다 놓기', 'micro:bit 뒷면 불빛이 깜빡이다 멈추면 끝! 보드 전원 켜기 → 게임 시작'])),
     side: box('기억하기', ul(['<b>.hex</b> = 보드에 넣는 파일 (게임기용)', '<b>💾 PNG</b> = 저장·제출·이어서 만들기용 — 매 차시 꼭 따로 저장!', '처음 꽂았을 때 화면이 비어 있는 건 정상: 아직 게임을 안 넣었으니까요', '시뮬레이터에서 먼저 확인 → 그다음 보드로']), 'dark') +
       '<div class="achv">' + px('gamepad', 40) + '<span>다운로드 창에서 하드웨어를 한 번 고르면 다음부터는 바로 .hex가 받아져요.</span></div>' });
   add({ type: 'text', day: 0, id: 'bdfix', sec: 'BOARD EDITION', title: '보드가 이상해요! — TROUBLESHOOTING',
-    body: '<table class="mtbl" style="font-size:19px"><tr><th>증상</th><th>먼저 해 볼 것</th></tr>' + [
+    body: '<table class="mtbl" style="font-size:28px"><tr><th>증상</th><th>먼저 해 볼 것</th></tr>' + [
       ['MICROBIT 드라이브가 안 보여요', '케이블을 끝까지 다시 꽂기 → 다른 USB 포트 → 다른 케이블(충전 전용 케이블은 안 돼요)'],
       ['하드웨어 목록에 N3가 없어요', '⚙ → 정보 → 실험에서 Experimental Hardware가 Enabled인지 확인 후 새로고침'],
       ['화면이 까맣거나 하얘요', '전원 스위치 확인 → 리셋 버튼 → micro:bit가 끝까지 꽂혔는지 (전원 끄고)'],
       ['게임이 느리거나 멈춰요', '스프라이트가 너무 많지 않은지, 화면 밖으로 나간 적·레이저를 삭제하는지 확인'],
       ['화면에 숫자(에러 코드)가 나와요', '숫자를 적어서 선생님께. 020은 메모리 부족 → 스프라이트·이미지 줄이기'],
       ['버튼이 반대로 움직여요', '보드는 정상! vx · vy 부호(+/−)와 방향키 블록을 다시 확인']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>',
-    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + px('bug', 64) + '<p style="font-size:20px">3분 안에 안 되면<br><b style="color:var(--gold)">손 들기</b> → 그동안 시뮬레이터로 계속 개발</p></div>' });
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + px('bug', 64) + '<p style="font-size:30px">3분 안에 안 되면<br><b style="color:var(--gold)">손 들기</b> → 그동안 시뮬레이터로 계속 개발</p></div>' });
   }
   add({ type: 'stage', day: 1, id: 'd1', title: 'STAGE 1 TRAINING' });
   add({ type: 'level', day: 1, lv: 1, id: 'l1', title: 'LEVEL 01 시작', npc: 'dev', speaker: '수석 개발자 픽셀', art: 'slime',
@@ -2374,7 +2383,7 @@ window.AQ_DAYS = [
       box('PIXEL ART 미니 실습', ul(['스프라이트 블록의 회색 네모 클릭 → 이미지 편집기', '왼쪽 팔레트에서 색 고르고 칸 칠하기 · 투명(체크무늬)은 안 보이는 칸', '[갤러리] 탭에서 이미 있는 그림을 고를 수도 있어요', '완료(Done) 누르면 블록에 그림이 들어가요']), 'dark'),
     side: '<div class="inv" style="grid-template-columns:repeat(3,1fr)">' + [['slime', 'Player'], ['snack', 'Food'], ['ghost', 'Enemy'], ['laser', 'Projectile'], ['key', 'Food'], ['boss', 'Boss(새 종류)']].map(function (x) { return '<div class="slot">' + px(x[0], 72) + '<span>' + x[1] + '</span></div>'; }).join('') + '</div>' });
   add({ type: 'text', day: 1, lv: 1, id: 'l1start', sec: 'CODE GUIDE — 시작하기', title: 'MakeCode 접속 & 새 프로젝트 만들기',
-    body: '<ol class="gsteps" style="font-size:24px">' + ['크롬북 Chrome에서 <b>arcade.makecode.com</b> 접속 (클래스룸 링크 클릭)', '<b>새 프로젝트</b> 버튼 → 이름 <b>MonsterSnackHunt</b> 입력 → <b>생성</b>', '왼쪽 시뮬레이터, 가운데 카테고리, 오른쪽 작업 공간 확인', '작업 공간에 이미 있는 <b>시작하면</b> 블록 찾기 (게임이 시작될 때 1번 실행)', '언어가 영어면: 오른쪽 위 ⚙ → Language → 한국어'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>',
+    body: '<ol class="gsteps" style="font-size:36px">' + ['크롬북 Chrome에서 <b>arcade.makecode.com</b> 접속 (클래스룸 링크 클릭)', '<b>새 프로젝트</b> 버튼 → 이름 <b>MonsterSnackHunt</b> 입력 → <b>생성</b>', '왼쪽 시뮬레이터, 가운데 카테고리, 오른쪽 작업 공간 확인', '작업 공간에 이미 있는 <b>시작하면</b> 블록 찾기 (게임이 시작될 때 1번 실행)', '언어가 영어면: 오른쪽 위 ⚙ → Language → 한국어'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>',
     side: '<div class="pframe dark pad center" style="gap:12px">' + blk([['^loops', '시작하면', []]]) + '<p>모든 게임은 여기서 시작!</p><a class="pbtn" href="https://arcade.makecode.com/" target="_blank" rel="noopener">MakeCode 열기 ↗</a><p class="note">학교 계정 로그인은 선택. 로그인하지 않아도 크롬북 브라우저에 저장되지만, 꼭 PNG로 저장·제출하세요.</p></div>', timer: 5 });
   add({ type: 'mission', day: 1, lv: 1, m: 'M01', exp: 100, title: 'M01 첫 번째 몬스터 소환' });
   add({ type: 'widget', day: 1, lv: 1, id: 'l1xy', sec: 'CONCEPT — 좌표', title: '게임 화면의 좌표 (x, y)', widget: 'coords',
@@ -2388,7 +2397,7 @@ window.AQ_DAYS = [
     hint: '블록이 회색이면 시작하면 블록 밖에 떨어진 것! 다시 끼워 넣으세요. 블록 색 = 카테고리 색입니다.' });
   add({ type: 'debug', day: 1, lv: 1, id: 'l1d', title: 'DEBUG LAB — 자주 생기는 오류',
     items: [['블록이 회색(흐리게) 보이고 실행되지 않는다', '시작하면 블록 안에 "딸깍" 끼워지지 않았다. 끌어서 홈에 맞춘다.'], ['방향키를 눌러도 몬스터가 안 움직인다', '시뮬레이터 화면을 한 번 클릭해 키보드 입력을 받게 한다.'], ['몬스터가 보이지 않는다', '이미지가 비어 있거나 투명색만 칠했다. 색을 칠한다.'], ['y를 크게 했는데 위로 간다고 생각했다', '화면은 아래로 갈수록 y가 커진다.'], ['다른 스프라이트가 움직인다', '버튼으로 이동 블록의 빨간 변수 칸을 확인한다.']],
-    side: '<div class="pframe pad center">' + px('bug', 120) + '<p style="font-size:22px">버그를 찾으면<br><b style="color:var(--gold)">BUG HUNTER</b> EXP +20</p></div>' });
+    side: '<div class="pframe pad center">' + px('bug', 120) + '<p style="font-size:33px">버그를 찾으면<br><b style="color:var(--gold)">BUG HUNTER</b> EXP +20</p></div>' });
   if (BOARD) add({ type: 'build', day: 1, lv: 1, id: 'bd1', title: 'BOARD TIME 1 — 첫 FLASH!', min: 7, timer: 7, tlabel: 'BOARD TIME',
     tasks: ['(처음 한 번) Experimental Hardware 켜기', '오늘 만든 이동 게임을 N3로 다운로드', '.hex 파일을 MICROBIT 드라이브로 끌어다 놓기', '보드의 진짜 방향 버튼으로 캐릭터 움직이기', '시뮬레이터와 보드의 다른 점 1가지 말하기'],
     hint: '2인 1대라면 드라이버(게임 넣기)와 테스터(플레이)를 정하고, 다음 BOARD TIME에는 역할을 바꿔요. 막히면 목차 → "보드가 이상해요!" 화면.', side: '<div class="pframe pad center">' + px('board', 120) + '</div>' });
@@ -2507,10 +2516,10 @@ window.AQ_DAYS = [
   add({ type: 'templates', day: 4, lv: 7, id: 'l7tpl', title: '6가지 장르 템플릿 체험' });
   add({ type: 'template', day: 4, lv: 7, id: 'l7tpl2', title: '템플릿 자세히 보기', cur: 0 });
   add({ type: 'text', day: 4, lv: 7, id: 'l7idea', sec: 'GAME IDEA — 게임 주제 정하기', title: '게임 아이디어 = 장르 + 세계관 + 규칙 1가지',
-    body: box('아이디어 공식', '<div class="row" style="gap:12px;align-items:center;font-size:24px;flex-wrap:wrap"><span class="chip">장르</span>+<span class="chip" style="background:var(--sky)">세계관</span>+<span class="chip" style="background:var(--mint)">주인공</span>+<span class="chip" style="background:var(--coral)">나만의 규칙</span></div>' +
+    body: box('아이디어 공식', '<div class="row" style="gap:12px;align-items:center;font-size:36px;flex-wrap:wrap"><span class="chip">장르</span>+<span class="chip" style="background:var(--sky)">세계관</span>+<span class="chip" style="background:var(--mint)">주인공</span>+<span class="chip" style="background:var(--coral)">나만의 규칙</span></div>' +
       ul(['예) 레이싱 + 바닷속 + 거북이 + "해파리에 닿으면 3초 동안 느려짐"', '예) 플랫폼 + 과자 나라 + 쿠키 + "우유 웅덩이에서는 점프가 2배"', '예) 2인 대전 + 운동장 + 강아지 두 마리 + "뼈다귀를 먼저 10개"'])) +
       box('짝 피드백 (3분)', ul(['짝에게 아이디어를 30초 동안 설명', '짝은 "재밌을 것 같은 점 1개 + 질문 1개"', '성공·실패 조건이 분명한지 서로 확인']), 'dark'),
-    side: '<div class="pframe pad center" style="gap:10px">' + px('scroll', 110) + '<p style="font-size:22px">너무 큰 게임은 NO!<br><b style="color:var(--gold)">40분 안에 핵심이 돌아가는</b><br>작은 게임부터</p></div>', timer: 10 });
+    side: '<div class="pframe pad center" style="gap:10px">' + px('scroll', 110) + '<p style="font-size:33px">너무 큰 게임은 NO!<br><b style="color:var(--gold)">40분 안에 핵심이 돌아가는</b><br>작은 게임부터</p></div>', timer: 10 });
   add({ type: 'form', day: 4, lv: 7, id: 'l7gdd', form: 'gdd', title: 'GAME DESIGN DOCUMENT', timer: 10 });
   add({ type: 'build', day: 4, lv: 7, id: 'l7b', title: 'BUILD TIME — 템플릿 + 내 캐릭터', min: 15, timer: 15,
     tasks: ['템플릿의 ⧉ 엔진 코드 복사 → MakeCode 새 프로젝트 → 위쪽 JavaScript 탭에 붙여넣기 (이때 한 번만!)', '바로 블록 탭으로 돌아와 블록 구조 살펴보기 — 이후는 블록으로만 수정', '주인공 그림을 내 캐릭터로 다시 그리기', '적·아이템 그림 바꾸기', '처음부터 만들고 싶으면: 기획서의 핵심 기능 1부터 블록으로'],
@@ -2526,7 +2535,7 @@ window.AQ_DAYS = [
   if (BOARD) add({ type: 'text', day: 4, lv: 8, id: 'bdtip', sec: 'BOARD TIP', title: '보드에서도 쌩쌩 달리는 게임 만들기',
     body: '<div class="grid2">' + [['① 화면 밖이면 삭제', '총알·적·떨어지는 아이템은 화면 밖으로 나가면 자동 삭제 (스프라이트 카테고리의 "화면 밖으로 나가면 삭제" 기능 켜기)'], ['② 한 번에 너무 많이 X', '"게임 업데이트하기"로 만드는 스프라이트는 시간 간격을 넉넉히'],
       ['③ 그림은 알맞게', '아주 큰 이미지·긴 애니메이션은 보드의 기억 공간(메모리)을 많이 써요'], ['④ 자주 FLASH', '기능 하나 추가할 때마다 보드에서 확인하면 문제를 빨리 찾아요']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
-    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + '<p style="font-size:20px">micro:bit는 작은 컴퓨터!<br>기억 공간이 크롬북보다 훨씬 작아요.</p></div><div class="achv">' + px('bug', 40) + '<span>화면에 020이 나오면 = 메모리 부족 → 스프라이트·그림 줄이기</span></div>' });
+    side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + '<p style="font-size:30px">micro:bit는 작은 컴퓨터!<br>기억 공간이 크롬북보다 훨씬 작아요.</p></div><div class="achv">' + px('bug', 40) + '<span>화면에 020이 나오면 = 메모리 부족 → 스프라이트·그림 줄이기</span></div>' });
   add({ type: 'build', day: 4, lv: 8, id: 'l8b', title: 'BUILD TIME — 핵심 시스템 구현', min: 25, timer: 25,
     tasks: ['핵심 기능 1 구현 + 실행 확인', '핵심 기능 2 구현 + 실행 확인', '핵심 기능 3 구현 + 실행 확인', '성공 조건 작동', '실패 조건 작동', '나만의 특별한 기능 (시간이 되면)'],
     hint: '10분마다 💾 저장! 한 번에 여러 개를 바꾸지 말고 하나 바꾸고 실행하세요. 오류가 나면 마지막에 바꾼 블록부터 의심!' });
@@ -2558,7 +2567,7 @@ window.AQ_DAYS = [
     tasks: [BOARD ? '모둠 보드에 내 게임 FLASH + 자리 카드(제목·조작법) 세우기' : '내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
     hint: '체험 규칙: 다른 사람의 블록을 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
   add({ type: 'text', day: 5, lv: 10, id: 'l10pres', sec: 'PRESENTATION — 대표 개발자 발표', title: '1분 발표 템플릿',
-    body: box('발표 순서', '<ol class="gsteps" style="font-size:24px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
+    body: box('발표 순서', '<ol class="gsteps" style="font-size:36px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
     side: box('CODE CHALLENGE 20', '<p>내 게임의 성공 조건을 알고리즘(순서)으로 설명하기</p><button class="pbtn lav" data-open="quiz">퀴즈 열기</button>', 'dark') + timerBox10(), timer: 10 });
   add({ type: 'form', day: 5, lv: 10, id: 'l10eval', form: 'report', title: '상호 평가', timer: 5 });
   add({ type: 'awards', day: 5, lv: 10, id: 'l10aw', title: 'AWARDS' });
@@ -2689,7 +2698,7 @@ window.AQ_DAYS = [
     render: function () {
       var Q = window.AQ_QUIZ, self = this;
       var nav = document.getElementById('quizNav');
-      nav.innerHTML = Q.map(function (q, i) { return '<button class="ibtn' + (i === self.i ? ' on' : '') + '" data-i="' + i + '" style="width:38px;height:34px;font-size:15px">' + q.no + '</button>'; }).join('');
+      nav.innerHTML = Q.map(function (q, i) { return '<button class="ibtn' + (i === self.i ? ' on' : '') + '" data-i="' + i + '" style="width:38px;height:34px;font-size:22px">' + q.no + '</button>'; }).join('');
       nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { self.i = +b.getAttribute('data-i'); self.render(); }; });
       window.AQ_renderQuestion(Q[this.i], document.getElementById('quizBody'), { onRight: function () { if (window.AQ_App) window.AQ_App.addExp(10); } });
     },
@@ -2772,7 +2781,7 @@ window.AQ_DAYS = [
     var map = ['############', '#S.........#', '#.####.###.#', '#....#...#.#', '###.##.#.#.#', '#K.....#K..#', '#.###.##.###', '#....K....E#', '############'].map(function (r) { return r.split(''); });
     var cur = '#';
     host.innerHTML = '<div class="row"><div class="col f3"><div class="cvh"></div></div><div class="col f2"><div class="panel-title">TILE PALETTE</div><div class="inv pal" style="grid-template-columns:repeat(5,1fr)"></div>' +
-      '<button class="pbtn mint chk">▶ 경로 검사 (BFS)</button><div class="pframe dark pad res" style="font-size:19px">칸을 클릭/드래그해 지도를 바꾸고 경로 검사를 눌러 보세요. 출발점에서 열쇠·탈출구까지 갈 수 있어야 해요!</div></div></div>';
+      '<button class="pbtn mint chk">▶ 경로 검사 (BFS)</button><div class="pframe dark pad res" style="font-size:28px">칸을 클릭/드래그해 지도를 바꾸고 경로 검사를 눌러 보세요. 출발점에서 열쇠·탈출구까지 갈 수 있어야 해요!</div></div></div>';
     var pal = host.querySelector('.pal');
     TILES.forEach(function (t) {
       var b = document.createElement('button'); b.className = 'slot'; b.style.cursor = 'pointer'; b.setAttribute('aria-label', t[2]);
@@ -2907,7 +2916,7 @@ window.AQ_DAYS = [
   function vbadge(path) {
     var v = window.AQ_VERIFY && window.AQ_VERIFY.compile[path.split('/').pop()];
     if (!v) return '';
-    return '<span class="chip" style="background:var(--mint);font-size:14px" title="pxt-arcade ' + window.AQ_VERIFY.version + ' 컴파일·블록 변환 검증">✔ 컴파일 검증</span>';
+    return '<span class="chip" style="background:var(--mint);font-size:21px" title="pxt-arcade ' + window.AQ_VERIFY.version + ' 컴파일·블록 변환 검증">✔ 컴파일 검증</span>';
   }
   function img(name, sz, cls) { return '<img class="px-img ' + (cls || '') + '" alt="" src="' + window.AQ_artURL(name, 4) + '" style="width:' + (sz || 64) + 'px;height:' + (sz || 64) + 'px">'; }
   function sim(id) { return (window.AQ_SIMIMG && window.AQ_SIMIMG[id]) || 'assets/images/sim/' + id + '.png'; }
@@ -2976,7 +2985,7 @@ window.AQ_DAYS = [
       '<div class="tag" style="font-size:30px">' + D.stage + '</div><h2 style="font-size:96px;color:var(--a1)">' + D.en + '</h2><div class="big" style="color:var(--a2)">' + D.ko + '</div>' +
       '<div class="row" style="gap:30px;justify-content:center;margin:10px 0">' + D.cast.map(function (a) { return img(a, 120, 'bob'); }).join('') + '</div>' +
       '<div class="pframe pad" style="max-width:1100px;font-size:26px">' + D.story + '</div><div class="row" style="gap:16px;justify-content:center">' +
-      D.levels.map(function (l) { return '<span class="chip" style="font-size:24px">LEVEL ' + String(l).padStart(2, '0') + ' · ' + esc(PLAN[l].title) + '</span>'; }).join('') + '</div></div>';
+      D.levels.map(function (l) { return '<span class="chip" style="font-size:36px">LEVEL ' + String(l).padStart(2, '0') + ' · ' + esc(PLAN[l].title) + '</span>'; }).join('') + '</div></div>';
   };
   R.level = function (s) {
     var P = PLAN[s.lv];
@@ -2995,7 +3004,7 @@ window.AQ_DAYS = [
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'GAME PREVIEW — 완성 게임 체험') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
       '<div class="col f3" style="min-height:0"><div class="player-host pframe" style="flex:1;min-height:0;position:relative;background:#0e0f1f" data-game="' + s.game + '"><div class="center" style="position:absolute;inset:0;gap:16px">' +
       '<img class="screen" style="width:60%" src="' + sim(s.shot) + '" alt=""><div>' + playBtn(s.game, '여기서 플레이 (MakeCode 런타임)') + '</div></div></div></div>' +
-      '<div class="col f2 preview-side" style="min-height:0;font-size:21px">' + s.body + '<div class="note">이 미리보기는 resources 폴더의 MakeCode 소스를 공식 Arcade 시뮬레이터 런타임으로 실행한 것입니다. 블록 코딩은 MakeCode 편집기에서 합니다.</div>' +
+      '<div class="col f2 preview-side" style="min-height:0;font-size:32px">' + s.body + '<div class="note">이 미리보기는 resources 폴더의 MakeCode 소스를 공식 Arcade 시뮬레이터 런타임으로 실행한 것입니다. 블록 코딩은 MakeCode 편집기에서 합니다.</div>' +
       '<div class="row" style="gap:10px;flex-wrap:wrap"><a class="pbtn sky" href="games/player.html?game=' + s.game + '" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div></div></div>' + foot(s) + '</div>';
   };
   R.concept = function (s) {
@@ -3013,7 +3022,7 @@ window.AQ_DAYS = [
       '<div class="row quest-body"><div class="col f3" style="min-height:0"><div class="pframe dark pad f1" style="overflow:auto;min-height:0"><div class="panel-title">BLOCK GUIDE<span class="grow"></span><span class="note" style="font-family:var(--font-body)">금색 테두리 = 새로 넣는 블록</span></div>' +
       '<div class="row" style="gap:18px;align-items:flex-start"><div class="f1" style="min-width:0">' + window.AQ_renderBlocks(o.tree) + '</div><div style="flex:0 0 40%">' + window.AQ_renderGuide(o.guide) + '</div></div></div></div>' +
       '<div class="col f2" style="min-height:0"><div class="pframe dark pad"><div class="result-hud"><span>RESULT</span><span>' + (o.hud || '') + '</span></div>' +
-      (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:18px">실행 화면은 직접 확인!</div>') +
+      (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:27px">실행 화면은 직접 확인!</div>') +
       '<div class="screen-cap">' + esc(o.resultText || '') + '</div></div>' + (o.side || '') + '</div></div>' +
       (o.bonus ? bonusBox(o.bonus, o.bonusAns) : '') + foot(s) +
       '</div>';
@@ -3050,7 +3059,7 @@ window.AQ_DAYS = [
   };
   R.build = function (s) {
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'BUILD TIME — 직접 만들기') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
-      '<div class="col f3"><div class="pframe pad"><div class="panel-title">MISSION CHECKLIST</div>' + checklist(s.id, s.tasks) + '</div>' + (s.hint ? '<div class="pframe dark pad" style="font-size:20px"><div class="panel-title">HINT</div>' + s.hint + '</div>' : '') + '</div>' +
+      '<div class="col f3"><div class="pframe pad"><div class="panel-title">MISSION CHECKLIST</div>' + checklist(s.id, s.tasks) + '</div>' + (s.hint ? '<div class="pframe dark pad" style="font-size:30px"><div class="panel-title">HINT</div>' + s.hint + '</div>' : '') + '</div>' +
       '<div class="col f2">' + timerBox(s.min, s.tlabel || 'BUILD TIME') + (s.side || '') + '</div></div>' + foot(s) + '</div>';
   };
   R.challenge = function (s) {
@@ -3062,7 +3071,7 @@ window.AQ_DAYS = [
   R.debug = function (s) {
     var list = s.items || GAMES[s.game].debug;
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'DEBUG LAB — 오류 수정') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0"><div class="col f1" style="overflow:auto;min-height:0;gap:10px">' +
-      list.map(function (d, i) { return '<div class="pframe dark" style="padding:10px 14px;display:flex;gap:12px;align-items:flex-start">' + img('bug', 40) + '<div class="f1"><b style="color:var(--coral)">BUG ' + (i + 1) + '</b> ' + esc(d[0]) + '<div class="reveal" style="margin-top:6px"><div class="cover" style="position:relative;inset:auto;padding:4px"><button class="pbtn small ghost" data-reveal>해결 방법 보기</button></div><div class="content good" style="font-size:20px">→ ' + esc(d[1]) + '</div></div></div></div>'; }).join('') +
+      list.map(function (d, i) { return '<div class="pframe dark" style="padding:10px 14px;display:flex;gap:12px;align-items:flex-start">' + img('bug', 40) + '<div class="f1"><b style="color:var(--coral)">BUG ' + (i + 1) + '</b> ' + esc(d[0]) + '<div class="reveal" style="margin-top:6px"><div class="cover" style="position:relative;inset:auto;padding:4px"><button class="pbtn small ghost" data-reveal>해결 방법 보기</button></div><div class="content good" style="font-size:30px">→ ' + esc(d[1]) + '</div></div></div></div>'; }).join('') +
       '</div>' + (s.side ? '<div class="col" style="flex:0 0 34%">' + s.side + '</div>' : '') + '</div>' + foot(s) + '</div>';
   };
   R.clear = function (s) {
@@ -3076,7 +3085,7 @@ window.AQ_DAYS = [
     var C = window.AQ_CLASSROOM[s.dayNo - 1], G = window.AQ_SAVE_GUIDE;
     return '<div class="slide submit-compact" data-day="' + s.day + '">' + kick(s, 'SAVE & SUBMIT — 저장 및 클래스룸 제출') + '<h2>' + esc(C.title) + '</h2><div class="row f1" style="min-height:0">' +
       '<div class="col f1"><div class="pframe pad"><div class="panel-title">SAVE POINT ' + img('disk', 28) + '</div><ol class="gsteps">' + G.save.map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol></div>' +
-      '<div class="pframe dark pad" style="font-size:19px"><b style="color:var(--gold)">파일 이름</b> <span class="kbd">' + esc(C.file) + '</span><br><span class="note">' + esc(G.warn) + '</span></div></div>' +
+      '<div class="pframe dark pad" style="font-size:28px"><b style="color:var(--gold)">파일 이름</b> <span class="kbd">' + esc(C.file) + '</span><br><span class="note">' + esc(G.warn) + '</span></div></div>' +
       '<div class="col f1" style="min-height:0;overflow:auto"><div class="pframe pad"><div class="panel-title">제출 내용</div><ul>' + C.submit.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="pframe dark pad"><div class="panel-title">제출 전 체크</div>' + checklist(s.id, C.check) + '</div>' +
       '<div class="row" style="gap:10px"><button class="pbtn sky" data-copy-text="classroom:' + s.dayNo + '">⧉ 과제 안내문 복사</button><a class="pbtn ghost" href="resources/classroom/DAY0' + s.dayNo + '_assignment.txt" download>⬇ 안내문 .txt</a></div></div></div>' + foot(s) + '</div>';
@@ -3096,12 +3105,12 @@ window.AQ_DAYS = [
     var cur = s.cur || 0, t = window.AQ_TEMPLATES[cur];
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'TEMPLATE — 자율 제작 참고') + '<div class="row" style="gap:8px;flex-wrap:wrap">' + window.AQ_TEMPLATES.map(function (x, i) { return '<button class="pbtn small ' + (i === cur ? '' : 'ghost') + '" data-tpl-tab="' + i + '">' + x.id + ' ' + x.name + '</button>'; }).join('') + '</div>' +
       '<div class="row f1" style="min-height:0"><div class="col" style="flex:0 0 34%"><img class="screen" src="' + sim(t.result) + '" alt="' + esc(t.name) + ' 실행 화면">' +
-      '<div class="pframe dark pad" style="font-size:18px"><b style="color:var(--gold)">' + esc(t.ko) + '</b> · 난이도 ' + '★'.repeat(t.diff) + '☆'.repeat(3 - t.diff) + ' · ' + esc(t.time) + '<br>추천: ' + esc(t.who) + '</div>' +
+      '<div class="pframe dark pad" style="font-size:27px"><b style="color:var(--gold)">' + esc(t.ko) + '</b> · 난이도 ' + '★'.repeat(t.diff) + '☆'.repeat(3 - t.diff) + ' · ' + esc(t.time) + '<br>추천: ' + esc(t.who) + '</div>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap">' + playBtn(t.id, '플레이') + '<button class="pbtn small sky" data-copy="' + t.file + '">⧉ 엔진 코드 복사</button><a class="pbtn small ghost" href="resources/' + t.file + '" download>⬇ .ts</a></div></div>' +
       '<div class="col f1" style="min-height:0;overflow:auto"><div class="grid2"><div class="card pframe"><h4>핵심 기능</h4><ul>' + t.feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card pframe"><h4>바꿀 수 있는 변수</h4><table class="mtbl">' + t.vars.map(function (v) { return '<tr><td><span class="tok-var" style="color:#fff">' + v[0] + '</span></td><td>' + v[1] + '</td><td>' + esc(v[2]) + '</td></tr>'; }).join('') + '</table></div></div>' +
       '<div class="card pframe dark"><h4>핵심 코딩 블록</h4>' + window.AQ_renderBlocks(t.core, 's') + '</div>' +
-      '<div class="grid2"><div class="card pframe dark"><h4>추가해 볼 기능</h4><p>' + t.ideas.map(esc).join(' · ') + '</p></div><div class="card pframe dark"><h4>공식 참고 자료</h4><p style="font-size:16px">' + t.docs.map(function (d) { return '<a href="' + d + '" target="_blank" rel="noopener">' + d.replace('https://arcade.makecode.com', '') + '</a>'; }).join('<br>') + '</p></div></div>' +
+      '<div class="grid2"><div class="card pframe dark"><h4>추가해 볼 기능</h4><p>' + t.ideas.map(esc).join(' · ') + '</p></div><div class="card pframe dark"><h4>공식 참고 자료</h4><p style="font-size:24px">' + t.docs.map(function (d) { return '<a href="' + d + '" target="_blank" rel="noopener">' + d.replace('https://arcade.makecode.com', '') + '</a>'; }).join('<br>') + '</p></div></div>' +
       '<div class="achv">' + img('scroll', 36) + '<span>RULE: 템플릿을 그대로 제출하면 안 돼요! 규칙 1가지 이상 바꾸기 또는 새 기능 1가지 이상 추가</span></div></div></div>' + foot(s) + '</div>';
   };
   function formHTML(F, key) {
@@ -3183,7 +3192,7 @@ window.AQ_DAYS = [
       if (list.length && !list.some(function (x) { return x.no === cb.cur; })) { cb.cur = list[0].no; return this.renderCB(); }
       var g = window.AQ_GLOSSARY[cb.cur - 1];
       var file = 'codebook/G' + String(g.no).padStart(2, '0') + '_' + g.en.replace(/[^A-Za-z]+/g, '') + '.ts';
-      $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:20px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
+      $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:30px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
         '<div class="sec">뜻</div><p>' + esc(g.desc) + '</p><div class="sec">게임에서는 이렇게!</div><p>' + esc(g.use) + '</p><div class="sec">MakeCode 블록</div>' + window.AQ_renderBlocks(g.tree, 's') +
         '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
     },

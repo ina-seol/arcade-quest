@@ -75,7 +75,7 @@
     render: function () {
       var Q = window.AQ_QUIZ, self = this;
       var nav = document.getElementById('quizNav');
-      nav.innerHTML = Q.map(function (q, i) { return '<button class="ibtn' + (i === self.i ? ' on' : '') + '" data-i="' + i + '" style="width:38px;height:34px;font-size:15px">' + q.no + '</button>'; }).join('');
+      nav.innerHTML = Q.map(function (q, i) { return '<button class="ibtn' + (i === self.i ? ' on' : '') + '" data-i="' + i + '" style="width:38px;height:34px;font-size:22px">' + q.no + '</button>'; }).join('');
       nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { self.i = +b.getAttribute('data-i'); self.render(); }; });
       window.AQ_renderQuestion(Q[this.i], document.getElementById('quizBody'), { onRight: function () { if (window.AQ_App) window.AQ_App.addExp(10); } });
     },

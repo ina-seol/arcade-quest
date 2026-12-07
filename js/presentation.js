@@ -21,7 +21,7 @@
   function vbadge(path) {
     var v = window.AQ_VERIFY && window.AQ_VERIFY.compile[path.split('/').pop()];
     if (!v) return '';
-    return '<span class="chip" style="background:var(--mint);font-size:14px" title="pxt-arcade ' + window.AQ_VERIFY.version + ' 컴파일·블록 변환 검증">✔ 컴파일 검증</span>';
+    return '<span class="chip" style="background:var(--mint);font-size:21px" title="pxt-arcade ' + window.AQ_VERIFY.version + ' 컴파일·블록 변환 검증">✔ 컴파일 검증</span>';
   }
   function img(name, sz, cls) { return '<img class="px-img ' + (cls || '') + '" alt="" src="' + window.AQ_artURL(name, 4) + '" style="width:' + (sz || 64) + 'px;height:' + (sz || 64) + 'px">'; }
   function sim(id) { return (window.AQ_SIMIMG && window.AQ_SIMIMG[id]) || 'assets/images/sim/' + id + '.png'; }
@@ -90,7 +90,7 @@
       '<div class="tag" style="font-size:30px">' + D.stage + '</div><h2 style="font-size:96px;color:var(--a1)">' + D.en + '</h2><div class="big" style="color:var(--a2)">' + D.ko + '</div>' +
       '<div class="row" style="gap:30px;justify-content:center;margin:10px 0">' + D.cast.map(function (a) { return img(a, 120, 'bob'); }).join('') + '</div>' +
       '<div class="pframe pad" style="max-width:1100px;font-size:26px">' + D.story + '</div><div class="row" style="gap:16px;justify-content:center">' +
-      D.levels.map(function (l) { return '<span class="chip" style="font-size:24px">LEVEL ' + String(l).padStart(2, '0') + ' · ' + esc(PLAN[l].title) + '</span>'; }).join('') + '</div></div>';
+      D.levels.map(function (l) { return '<span class="chip" style="font-size:36px">LEVEL ' + String(l).padStart(2, '0') + ' · ' + esc(PLAN[l].title) + '</span>'; }).join('') + '</div></div>';
   };
   R.level = function (s) {
     var P = PLAN[s.lv];
@@ -109,7 +109,7 @@
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'GAME PREVIEW — 완성 게임 체험') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
       '<div class="col f3" style="min-height:0"><div class="player-host pframe" style="flex:1;min-height:0;position:relative;background:#0e0f1f" data-game="' + s.game + '"><div class="center" style="position:absolute;inset:0;gap:16px">' +
       '<img class="screen" style="width:60%" src="' + sim(s.shot) + '" alt=""><div>' + playBtn(s.game, '여기서 플레이 (MakeCode 런타임)') + '</div></div></div></div>' +
-      '<div class="col f2 preview-side" style="min-height:0;font-size:21px">' + s.body + '<div class="note">이 미리보기는 resources 폴더의 MakeCode 소스를 공식 Arcade 시뮬레이터 런타임으로 실행한 것입니다. 블록 코딩은 MakeCode 편집기에서 합니다.</div>' +
+      '<div class="col f2 preview-side" style="min-height:0;font-size:32px">' + s.body + '<div class="note">이 미리보기는 resources 폴더의 MakeCode 소스를 공식 Arcade 시뮬레이터 런타임으로 실행한 것입니다. 블록 코딩은 MakeCode 편집기에서 합니다.</div>' +
       '<div class="row" style="gap:10px;flex-wrap:wrap"><a class="pbtn sky" href="games/player.html?game=' + s.game + '" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div></div></div>' + foot(s) + '</div>';
   };
   R.concept = function (s) {
@@ -127,7 +127,7 @@
       '<div class="row quest-body"><div class="col f3" style="min-height:0"><div class="pframe dark pad f1" style="overflow:auto;min-height:0"><div class="panel-title">BLOCK GUIDE<span class="grow"></span><span class="note" style="font-family:var(--font-body)">금색 테두리 = 새로 넣는 블록</span></div>' +
       '<div class="row" style="gap:18px;align-items:flex-start"><div class="f1" style="min-width:0">' + window.AQ_renderBlocks(o.tree) + '</div><div style="flex:0 0 40%">' + window.AQ_renderGuide(o.guide) + '</div></div></div></div>' +
       '<div class="col f2" style="min-height:0"><div class="pframe dark pad"><div class="result-hud"><span>RESULT</span><span>' + (o.hud || '') + '</span></div>' +
-      (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:18px">실행 화면은 직접 확인!</div>') +
+      (o.shot ? '<img class="screen" src="' + sim(o.shot) + '" alt="실행 결과 화면">' : '<div class="screen center" style="color:var(--muted);font-size:27px">실행 화면은 직접 확인!</div>') +
       '<div class="screen-cap">' + esc(o.resultText || '') + '</div></div>' + (o.side || '') + '</div></div>' +
       (o.bonus ? bonusBox(o.bonus, o.bonusAns) : '') + foot(s) +
       '</div>';
@@ -164,7 +164,7 @@
   };
   R.build = function (s) {
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'BUILD TIME — 직접 만들기') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0">' +
-      '<div class="col f3"><div class="pframe pad"><div class="panel-title">MISSION CHECKLIST</div>' + checklist(s.id, s.tasks) + '</div>' + (s.hint ? '<div class="pframe dark pad" style="font-size:20px"><div class="panel-title">HINT</div>' + s.hint + '</div>' : '') + '</div>' +
+      '<div class="col f3"><div class="pframe pad"><div class="panel-title">MISSION CHECKLIST</div>' + checklist(s.id, s.tasks) + '</div>' + (s.hint ? '<div class="pframe dark pad" style="font-size:30px"><div class="panel-title">HINT</div>' + s.hint + '</div>' : '') + '</div>' +
       '<div class="col f2">' + timerBox(s.min, s.tlabel || 'BUILD TIME') + (s.side || '') + '</div></div>' + foot(s) + '</div>';
   };
   R.challenge = function (s) {
@@ -176,7 +176,7 @@
   R.debug = function (s) {
     var list = s.items || GAMES[s.game].debug;
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'DEBUG LAB — 오류 수정') + '<h2>' + esc(s.title) + '</h2><div class="row f1" style="min-height:0"><div class="col f1" style="overflow:auto;min-height:0;gap:10px">' +
-      list.map(function (d, i) { return '<div class="pframe dark" style="padding:10px 14px;display:flex;gap:12px;align-items:flex-start">' + img('bug', 40) + '<div class="f1"><b style="color:var(--coral)">BUG ' + (i + 1) + '</b> ' + esc(d[0]) + '<div class="reveal" style="margin-top:6px"><div class="cover" style="position:relative;inset:auto;padding:4px"><button class="pbtn small ghost" data-reveal>해결 방법 보기</button></div><div class="content good" style="font-size:20px">→ ' + esc(d[1]) + '</div></div></div></div>'; }).join('') +
+      list.map(function (d, i) { return '<div class="pframe dark" style="padding:10px 14px;display:flex;gap:12px;align-items:flex-start">' + img('bug', 40) + '<div class="f1"><b style="color:var(--coral)">BUG ' + (i + 1) + '</b> ' + esc(d[0]) + '<div class="reveal" style="margin-top:6px"><div class="cover" style="position:relative;inset:auto;padding:4px"><button class="pbtn small ghost" data-reveal>해결 방법 보기</button></div><div class="content good" style="font-size:30px">→ ' + esc(d[1]) + '</div></div></div></div>'; }).join('') +
       '</div>' + (s.side ? '<div class="col" style="flex:0 0 34%">' + s.side + '</div>' : '') + '</div>' + foot(s) + '</div>';
   };
   R.clear = function (s) {
@@ -190,7 +190,7 @@
     var C = window.AQ_CLASSROOM[s.dayNo - 1], G = window.AQ_SAVE_GUIDE;
     return '<div class="slide submit-compact" data-day="' + s.day + '">' + kick(s, 'SAVE & SUBMIT — 저장 및 클래스룸 제출') + '<h2>' + esc(C.title) + '</h2><div class="row f1" style="min-height:0">' +
       '<div class="col f1"><div class="pframe pad"><div class="panel-title">SAVE POINT ' + img('disk', 28) + '</div><ol class="gsteps">' + G.save.map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol></div>' +
-      '<div class="pframe dark pad" style="font-size:19px"><b style="color:var(--gold)">파일 이름</b> <span class="kbd">' + esc(C.file) + '</span><br><span class="note">' + esc(G.warn) + '</span></div></div>' +
+      '<div class="pframe dark pad" style="font-size:28px"><b style="color:var(--gold)">파일 이름</b> <span class="kbd">' + esc(C.file) + '</span><br><span class="note">' + esc(G.warn) + '</span></div></div>' +
       '<div class="col f1" style="min-height:0;overflow:auto"><div class="pframe pad"><div class="panel-title">제출 내용</div><ul>' + C.submit.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="pframe dark pad"><div class="panel-title">제출 전 체크</div>' + checklist(s.id, C.check) + '</div>' +
       '<div class="row" style="gap:10px"><button class="pbtn sky" data-copy-text="classroom:' + s.dayNo + '">⧉ 과제 안내문 복사</button><a class="pbtn ghost" href="resources/classroom/DAY0' + s.dayNo + '_assignment.txt" download>⬇ 안내문 .txt</a></div></div></div>' + foot(s) + '</div>';
@@ -210,12 +210,12 @@
     var cur = s.cur || 0, t = window.AQ_TEMPLATES[cur];
     return '<div class="slide" data-day="' + s.day + '">' + kick(s, 'TEMPLATE — 자율 제작 참고') + '<div class="row" style="gap:8px;flex-wrap:wrap">' + window.AQ_TEMPLATES.map(function (x, i) { return '<button class="pbtn small ' + (i === cur ? '' : 'ghost') + '" data-tpl-tab="' + i + '">' + x.id + ' ' + x.name + '</button>'; }).join('') + '</div>' +
       '<div class="row f1" style="min-height:0"><div class="col" style="flex:0 0 34%"><img class="screen" src="' + sim(t.result) + '" alt="' + esc(t.name) + ' 실행 화면">' +
-      '<div class="pframe dark pad" style="font-size:18px"><b style="color:var(--gold)">' + esc(t.ko) + '</b> · 난이도 ' + '★'.repeat(t.diff) + '☆'.repeat(3 - t.diff) + ' · ' + esc(t.time) + '<br>추천: ' + esc(t.who) + '</div>' +
+      '<div class="pframe dark pad" style="font-size:27px"><b style="color:var(--gold)">' + esc(t.ko) + '</b> · 난이도 ' + '★'.repeat(t.diff) + '☆'.repeat(3 - t.diff) + ' · ' + esc(t.time) + '<br>추천: ' + esc(t.who) + '</div>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap">' + playBtn(t.id, '플레이') + '<button class="pbtn small sky" data-copy="' + t.file + '">⧉ 엔진 코드 복사</button><a class="pbtn small ghost" href="resources/' + t.file + '" download>⬇ .ts</a></div></div>' +
       '<div class="col f1" style="min-height:0;overflow:auto"><div class="grid2"><div class="card pframe"><h4>핵심 기능</h4><ul>' + t.feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card pframe"><h4>바꿀 수 있는 변수</h4><table class="mtbl">' + t.vars.map(function (v) { return '<tr><td><span class="tok-var" style="color:#fff">' + v[0] + '</span></td><td>' + v[1] + '</td><td>' + esc(v[2]) + '</td></tr>'; }).join('') + '</table></div></div>' +
       '<div class="card pframe dark"><h4>핵심 코딩 블록</h4>' + window.AQ_renderBlocks(t.core, 's') + '</div>' +
-      '<div class="grid2"><div class="card pframe dark"><h4>추가해 볼 기능</h4><p>' + t.ideas.map(esc).join(' · ') + '</p></div><div class="card pframe dark"><h4>공식 참고 자료</h4><p style="font-size:16px">' + t.docs.map(function (d) { return '<a href="' + d + '" target="_blank" rel="noopener">' + d.replace('https://arcade.makecode.com', '') + '</a>'; }).join('<br>') + '</p></div></div>' +
+      '<div class="grid2"><div class="card pframe dark"><h4>추가해 볼 기능</h4><p>' + t.ideas.map(esc).join(' · ') + '</p></div><div class="card pframe dark"><h4>공식 참고 자료</h4><p style="font-size:24px">' + t.docs.map(function (d) { return '<a href="' + d + '" target="_blank" rel="noopener">' + d.replace('https://arcade.makecode.com', '') + '</a>'; }).join('<br>') + '</p></div></div>' +
       '<div class="achv">' + img('scroll', 36) + '<span>RULE: 템플릿을 그대로 제출하면 안 돼요! 규칙 1가지 이상 바꾸기 또는 새 기능 1가지 이상 추가</span></div></div></div>' + foot(s) + '</div>';
   };
   function formHTML(F, key) {
@@ -297,7 +297,7 @@
       if (list.length && !list.some(function (x) { return x.no === cb.cur; })) { cb.cur = list[0].no; return this.renderCB(); }
       var g = window.AQ_GLOSSARY[cb.cur - 1];
       var file = 'codebook/G' + String(g.no).padStart(2, '0') + '_' + g.en.replace(/[^A-Za-z]+/g, '') + '.ts';
-      $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:20px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
+      $('#cbEntry').innerHTML = '<div class="cb-entry"><div class="row" style="align-items:center;gap:14px">' + img(g.art, 64) + '<div class="f1"><h3>' + String(g.no).padStart(2, '0') + '. ' + esc(g.term) + ' <span class="note" style="font-size:30px">' + esc(g.en) + '</span></h3><span class="chip">' + esc(g.cat) + '</span> <span class="chip" style="background:var(--sky)">' + esc(g.lesson) + '</span></div></div>' +
         '<div class="sec">뜻</div><p>' + esc(g.desc) + '</p><div class="sec">게임에서는 이렇게!</div><p>' + esc(g.use) + '</p><div class="sec">MakeCode 블록</div>' + window.AQ_renderBlocks(g.tree, 's') +
         '<div class="sec">실행 결과</div><p>' + esc(g.result) + '</p><div class="sec">공식 문서</div><p><a href="' + g.doc + '" target="_blank" rel="noopener">' + g.doc + ' ↗</a></p></div>';
     },
