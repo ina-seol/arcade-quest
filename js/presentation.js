@@ -428,7 +428,7 @@
       if ((a = t.getAttribute('data-act'))) {
         if (a === 'rm') { store.rm = !store.rm; document.body.classList.toggle('reduce-motion', store.rm); save(); this.toast(store.rm ? '애니메이션을 줄였어요' : '애니메이션 켜짐'); }
         if (a === 'sound') { window.AQ_Timer.sound = !window.AQ_Timer.sound; this.toast(window.AQ_Timer.sound ? '타이머 종료 알림음 켜짐' : '알림음 꺼짐'); }
-        if (a === 'codefont') { store.pxcode = !store.pxcode; document.documentElement.style.setProperty('--font-code', store.pxcode ? "'PixelFull13', 'GalmuriMono', monospace" : "'GalmuriMono', 'PixelFull13', 'Consolas', monospace"); save(); this.toast(store.pxcode ? '코드 글꼴: PixelFull13' : '코드 글꼴: 고정폭 픽셀(GalmuriMono)'); }
+        if (a === 'codefont') { store.pxcode = !store.pxcode; document.documentElement.style.setProperty('--font-code', store.pxcode ? "'Cafe24Surround', 'GalmuriMono', monospace" : "'GalmuriMono', 'Cafe24Surround', 'Consolas', monospace"); save(); this.toast(store.pxcode ? '코드 글꼴: Cafe24 써라운드' : '코드 글꼴: 고정폭 픽셀(GalmuriMono)'); }
         if (a === 'resetall') { if (confirm('체크리스트, EXP, 진행 위치 기록을 지울까요?')) { localStorage.removeItem(KEY); location.hash = ''; location.reload(); } }
       }
     },

@@ -16,10 +16,9 @@
     font-display: swap;
 }
 @font-face {
-    font-family: 'PixelFull13';
-    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612021131@13/13/PixelKkwakchan13.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
+    font-family: 'Cafe24Surround';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');
+    font-weight: normal;
     font-display: swap;
 }
 /* Offline / blocked-CDN fallback: Galmuri (SIL OFL 1.1) bundled locally */
@@ -44,9 +43,9 @@
 
 :root {
     --font-title: 'DnfBitbeatV2', 'GalmuriFallbackBold', 'GalmuriFallback', monospace;
-    --font-body: 'PixelFull13', 'GalmuriFallback', 'Malgun Gothic', 'Noto Sans KR', monospace;
+    --font-body: 'Cafe24Surround', 'GalmuriFallback', 'Malgun Gothic', 'Noto Sans KR', monospace;
     /* code: pixel font first, then a monospace with clear ()[]{}0O1l glyphs */
-    --font-code: 'GalmuriMono', 'PixelFull13', 'Consolas', 'D2Coding', 'Courier New', monospace;
+    --font-code: 'GalmuriMono', 'Cafe24Surround', 'Consolas', 'D2Coding', 'Courier New', monospace;
 
     --bg: #17182E;
     --bg2: #252740;
@@ -3201,7 +3200,7 @@ window.AQ_DAYS = [
       window.AQ_stopWidgets && window.AQ_stopWidgets();
       this.i = i; var s = SL[i];
       store.i = i; store.max = Math.max(store.max || 0, i); save();
-      if (!first || location.hash) { try { history.replaceState(null, '', '#s=' + s.id); } catch (e) {} }
+      if (!first || location.hash) { try { history.replaceState(null, '', location.pathname + location.search + '#s=' + s.id); } catch (e) {} }
       var host = $('#slideHost');
       var fn = R[s.type] || R.text;
       host.innerHTML = fn(s);
@@ -3315,7 +3314,7 @@ window.AQ_DAYS = [
       if ((a = t.getAttribute('data-act'))) {
         if (a === 'rm') { store.rm = !store.rm; document.body.classList.toggle('reduce-motion', store.rm); save(); this.toast(store.rm ? '애니메이션을 줄였어요' : '애니메이션 켜짐'); }
         if (a === 'sound') { window.AQ_Timer.sound = !window.AQ_Timer.sound; this.toast(window.AQ_Timer.sound ? '타이머 종료 알림음 켜짐' : '알림음 꺼짐'); }
-        if (a === 'codefont') { store.pxcode = !store.pxcode; document.documentElement.style.setProperty('--font-code', store.pxcode ? "'PixelFull13', 'GalmuriMono', monospace" : "'GalmuriMono', 'PixelFull13', 'Consolas', monospace"); save(); this.toast(store.pxcode ? '코드 글꼴: PixelFull13' : '코드 글꼴: 고정폭 픽셀(GalmuriMono)'); }
+        if (a === 'codefont') { store.pxcode = !store.pxcode; document.documentElement.style.setProperty('--font-code', store.pxcode ? "'Cafe24Surround', 'GalmuriMono', monospace" : "'GalmuriMono', 'Cafe24Surround', 'Consolas', monospace"); save(); this.toast(store.pxcode ? '코드 글꼴: Cafe24 써라운드' : '코드 글꼴: 고정폭 픽셀(GalmuriMono)'); }
         if (a === 'resetall') { if (confirm('체크리스트, EXP, 진행 위치 기록을 지울까요?')) { localStorage.removeItem(KEY); location.hash = ''; location.reload(); } }
       }
     },

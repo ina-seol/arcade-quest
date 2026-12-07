@@ -32,7 +32,7 @@
 
 - 컬러: 배경 `#17182E`, 보조 `#252740`, 패널 `#343655`, 텍스트 `#F5F0DF`, 골드 `#F6CD75`, 스카이 `#7EC8E3`, 민트 `#82D4AC`, 라벤더 `#B695E8`, 코랄 `#E98B83`, 테두리 `#595B82`.
 - 일차별 강조색 `[data-day]`: D1 하늘·초록 / D2 보라·회색 / D3 남·하늘 / D4 민트·주황 / D5 골드·아이보리.
-- 폰트: 제목 `DnfBitbeatV2` → `Galmuri11-Bold`(로컬) → monospace / 본문·UI `PixelFull13` → `Galmuri11`(로컬) → 맑은 고딕. 지정 CSS(@font-face 2종, `--font-title`, `--font-body`, 선택자 규칙) 그대로 적용.
+- 폰트: 제목 `DnfBitbeatV2` → `Galmuri11-Bold`(로컬) → monospace / 본문·UI `Cafe24Surround`(카페24 써라운드) → `Galmuri11`(로컬) → 맑은 고딕. 지정 CSS(@font-face 2종, `--font-title`, `--font-body`, 선택자 규칙) 그대로 적용.
 - 코드: 기본 `GalmuriMono11`(고정폭 픽셀, 0/O·1/l·괄호 구분 명확, 들여쓰기 정렬) — 목차의 [코드 글꼴 바꾸기]로 `PixelFull13` 우선으로 전환 가능.
 - 픽셀 프레임: 4px 잉크 테두리 + 안쪽 명암 + 바깥 라인(`.pframe`), 픽셀 버튼(`.pbtn`), 칩, 인벤토리 슬롯, 대화창, 퀘스트 로그, HP바, 업적 배너.
 - 그래픽: `js/pixelart.js`의 오리지널 16×16 아트 30종(개발자, 모험가, 슬라임, 유령, 로봇, 우주선, 외계인, 보스, 열쇠, 보물상자, 하트, 코인, 크리스탈, 벽·바닥·탈출 타일, 포털, 레이저, 게임패드, 트로피 등)을 캔버스로 그려 `image-rendering: pixelated`로 확대. 이모지 아이콘 대체 없음(일부 버튼 기호 제외).

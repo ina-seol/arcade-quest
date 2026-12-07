@@ -114,7 +114,7 @@ arcade-quest/
 | 라이브 편집기(arcade.makecode.com v4.1.32, 한국어)에 붙여넣기 → 블록 변환·실행 | DUNGEON ESCAPE FINAL 확인 |
 | 던전 맵 경로(BFS) | 스테이지 1: 138/138칸, 스테이지 2: 55/55칸, 퍼즐: 문을 열기 전 탈출 불가·연 뒤 39/39칸 |
 | 슬라이드 레이아웃 (1920×1080, 1366×768) | 125장 넘침 0건, 스크립트 오류 0건 |
-| 지정 폰트 로딩 (Chrome) | DnfBitbeatV2·PixelFull13 두 URL 모두 실제 로딩 확인 |
+| 지정 폰트 로딩 (Chrome) | 제목 DnfBitbeatV2, 본문 Cafe24Surround (2026-12-07 본문 폰트 교체: PixelFull13이 화면에 표시되지 않아 교사 지정 폰트로 변경) |
 
 테스트 중 발견한 실제 버그(플랫폼 템플릿에서 용암 2칸에 동시에 닿으면 생명이 2 줄어드는 문제)는 수정 후 재검증했고, DEBUG LAB 사례로 교재에 넣었습니다.
 
@@ -126,7 +126,7 @@ arcade-quest/
 |---|---|---|
 | ① 학생이 **블록을 손으로 조립**했을 때의 결과 | 블록 변환은 컴파일러로, 실행은 시뮬레이터로 검증했지만 사람이 블록을 하나씩 끌어 조립하는 과정 자체는 자동 검증할 수 없음 | 캠프 전 M01~M09와 던전 STEP 1~9를 교재 BLOCK GUIDE대로 직접 조립해 보기 (약 40분) |
 | ② 한국어 블록 문구 일부 | 주요 블록은 라이브 한국어 편집기에서 확인했으나, `삭제 ⊕`를 펼친 효과 옵션 문구, 화면 효과 이름(star field), 2인용 블록 일부는 번역 표기가 다를 수 있음 | 해당 블록을 편집기에서 열어 표기 확인. 다르면 `content/*.js`의 문구 수정 후 `node tools/build_content.js` |
-| ③ PixelFull13 폰트 라이선스 | 지정 URL(`Project-Noonnu/.../PixelKkwakchan13.woff2`)의 로딩은 확인했지만 라이선스 원문을 찾지 못함 | 눈누(noonnu.cc)에서 해당 폰트의 "임베딩/웹폰트" 허용 여부 확인. 허용되지 않으면 `css/theme.css`에서 줄을 지우면 번들된 Galmuri(OFL)로 자동 대체 |
+| ③ 본문 폰트 라이선스 | 본문 폰트를 Cafe24Surround(카페24 써라운드, 눈누 jsDelivr 링크)로 교체함 (2026-12-07) | 카페24 무료 폰트 안내에서 학교 수업 사용 조건 확인 |
 | ④ 공식 링크 실시간 접속 | 링크 경로는 MakeCode 공식 문서 저장소에서 존재를 확인했으나, 작업 환경에서 외부 사이트 직접 접속은 차단됨 | 교재의 링크를 학교 크롬북에서 한 번씩 클릭 |
 | ⑤ 학교 웹 필터 | `arcade.makecode.com`, `*.makecode.com`, `makecode.net`, `cdn.jsdelivr.net`, `cdn.df.nexon.com` 허용 여부 | 학생 계정 크롬북으로 교재와 MakeCode 접속 |
 | ⑥ 전자칠판 터치 | 가상 패드는 포인터 이벤트로 구현·자동 테스트했으나 실제 터치 패널은 확인 못 함 | 미리보기 플레이어의 ▲▼◀▶ A B를 손으로 눌러 보기 |
@@ -140,5 +140,5 @@ arcade-quest/
 - `games/runtime/*`, MakeCode 갤러리 이미지(`assets/images/gallery`), 시뮬레이터 캡처: Microsoft MakeCode (pxt-arcade / pxt-core), **MIT License** — `games/runtime/LICENSE-*.txt`
 - 대체 폰트 Galmuri11 / GalmuriMono11: © quiple, **SIL OFL 1.1** — `assets/fonts/Galmuri-OFL.md`
 - DnfBitbeatV2(던파 비트비트체 v2): © 넥슨코리아. 넥슨 서체 라이선스상 무료·상업적 이용·임베딩 가능, 파일 수정 재배포 금지 (CDN 원본 링크로만 사용)
-- PixelFull13: 지정 CDN 링크로만 사용 (위 6-③ 확인 필요)
+- 본문 Cafe24Surround(카페24 써라운드): 눈누(projectnoonnu) jsDelivr 링크로 사용. 카페24 무료 폰트 — 상업·비상업 무료 사용 가능 여부는 카페24 폰트 안내 확인
 - MakeCode는 Microsoft의 상표입니다. 이 교재는 Microsoft와 무관한 교육용 자료입니다.
