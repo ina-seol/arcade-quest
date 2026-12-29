@@ -21,6 +21,7 @@ window.AQ_DAYS = [
   function blk(tree, size) { return window.AQ_renderBlocks(tree, size); }
   function px(n, s) { return '<i data-art="' + n + '" style="display:inline-block;width:' + (s || 48) + 'px;height:' + (s || 48) + 'px;vertical-align:middle"></i>'; }
   var BOARD = window.AQ_EDITION === 'board';
+  var PAD = !BOARD; // 기본판 = USB 게임패드 수업
   function gs(a) { return '<ol class="gsteps">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'; }
   var who = { t: '<span class="who t">교사</span>', s: '<span class="who s">학생</span>' };
 
@@ -28,7 +29,7 @@ window.AQ_DAYS = [
   add({ type: 'title', day: 0, id: 'title', title: 'PRESS START' });
   add({ type: 'worldmap', day: 0, id: 'map', title: 'WORLD MAP' });
   add({ type: 'text', day: 0, id: 'camp', sec: 'CAMP GUIDE', title: '5일 동안 게임 개발자가 된다!',
-    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', (BOARD ? '<b>매 차시 BOARD TIME: 레트로 아케이드 보드로 진짜 게임기 플레이 테스트</b>' : null), 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
+    body: box('QUEST OVERVIEW', ul(['<b>5일 · 10 LEVEL · 하루 40분 + 쉬는 시간 10분 + 40분</b>', (BOARD ? '<b>매 차시 BOARD TIME: 레트로 아케이드 보드로 진짜 게임기 플레이 테스트</b>' : PAD ? '<b>PAD TIME: 내 게임패드를 꽂고 진짜 게임기처럼 플레이</b>' : null), 'DAY 1 기초 훈련 → DAY 2 던전 게임 → DAY 3 우주 슈팅 → DAY 4 나만의 게임 기획·개발 → DAY 5 출시 & 페스티벌', '도구: Microsoft MakeCode Arcade (블록 코딩)', '제출: Google Classroom (매일 1개 과제)'])) +
       box('RULES OF THE GUILD', ul(['미션 성공·퀴즈 정답·체크리스트 완료 → <b style="color:var(--gold)">EXP 획득</b>', '막히면 ① BLOCK GUIDE 다시 보기 → ② 짝에게 묻기 → ③ 손 들기', '매 차시 끝 5분: 💾 저장 → 클래스룸 제출', '생성형 AI는 사용하지 않아요. 내 손으로 직접 만든 게임이 진짜 실력!'], 'dark')),
     side: '<div class="inv">' + ['dev', 'slime', 'hero', 'key', 'ship', 'alien', 'boss', 'heart', 'coin', 'crystal', 'trophy', 'gamepad'].map(function (a) { return '<div class="slot">' + px(a, 56) + '</div>'; }).join('') + '</div><p class="note">이번 캠프에서 만나는 캐릭터와 아이템</p>' });
   add({ type: 'text', day: 0, id: 'howto', sec: 'HOW TO USE', title: '이 교재 사용법',
@@ -71,6 +72,22 @@ window.AQ_DAYS = [
       ['버튼이 반대로 움직여요', '보드는 정상! vx · vy 부호(+/−)와 방향키 블록을 다시 확인']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>',
     side: '<div class="pframe pad center" style="gap:10px">' + px('board', 110) + px('bug', 64) + '<p style="font-size:30px">3분 안에 안 되면<br><b style="color:var(--gold)">손 들기</b> → 그동안 시뮬레이터로 계속 개발</p></div>' });
   }
+  /* ---------------------------------------------------------------- 기본판: USB 게임패드 */
+  if (PAD) {
+  add({ type: 'text', day: 0, id: 'pdhello', sec: 'GAMEPAD', title: '게임패드를 꽂으면 진짜 게임기!',
+    body: '<div class="grid2">' + [['① 방향 버튼 ↑↓←→', '키보드 방향키 대신 진짜 버튼으로 캐릭터를 움직여요'], ['② A 버튼', '키보드의 스페이스와 같아요. 레이저 발사!'],
+      ['③ B 버튼', '키보드의 엔터와 같아요'], ['④ 패드 두 개를 꽂으면', '두 번째 패드는 자동으로 <b>2P(플레이어 2)</b>가 돼요']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
+      box('이번 캠프의 PAD TIME', ul(['코딩은 키보드로, <b>플레이는 패드로!</b>', '게임을 완성할 때마다 5분씩 패드로 플레이', '마지막 날에는 친구들의 게임을 패드로 체험']), 'dark'),
+    side: '<div class="pframe pad center" style="gap:12px">' + px('gamepad', 150) + '<p style="font-size:33px">MakeCode에서 만들고<br>→ 패드를 꽂고<br>→ 바로 플레이!</p></div>' });
+  add({ type: 'text', day: 0, id: 'pdplug', sec: 'GAMEPAD', title: '패드 꽂기 3단계',
+    body: box('PLUG & PLAY', gs(['패드의 USB를 크롬북에 꽂기', 'MakeCode <b>게임 화면을 한 번 클릭</b>하기', '패드의 <b>아무 버튼이나 한 번 누르기</b> → 이제 움직여요!'])) +
+      '<table class="mtbl" style="font-size:28px"><tr><th>이럴 때는</th><th>먼저 해 볼 것</th></tr>' + [
+      ['눌러도 반응이 없어요', '게임 화면 클릭 → 아무 버튼 누르기 → 그래도 안 되면 뺐다 꽂고 페이지 새로고침'],
+      ['A와 B 자리가 달라요', '고장이 아니에요. 버튼을 하나씩 눌러 A를 찾아요'],
+      ['내 캐릭터가 안 움직여요 (패드 2개)', '먼저 연결된 패드가 1P예요. 한 개만 꽂고 새로고침'],
+      ['방향 버튼만 안 돼요', '선생님께 알리고 키보드로 계속하기']].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>',
+    side: box('패드 약속', ul(['선이 아니라 <b>머리 부분</b>을 잡고 빼기', '패드를 던지거나 줄로 돌리지 않기', '매일 <b>같은 번호</b> 패드 쓰기', '끝나면 선을 정리해서 바구니에']), 'dark') + '<div class="pframe pad center">' + px('gamepad', 96) + '</div>' });
+  }
   add({ type: 'stage', day: 1, id: 'd1', title: 'STAGE 1 TRAINING' });
   add({ type: 'level', day: 1, lv: 1, id: 'l1', title: 'LEVEL 01 시작', npc: 'dev', speaker: '수석 개발자 픽셀', art: 'slime',
     quest: '어서 와, 신입 개발자! 첫 임무는 간단해. <b>나만의 몬스터를 그려 게임 화면에 소환하고, 방향키로 움직여 봐.</b> 화면 밖으로 도망가지 않게 하는 것도 잊지 말고!' });
@@ -98,6 +115,9 @@ window.AQ_DAYS = [
   if (BOARD) add({ type: 'build', day: 1, lv: 1, id: 'bd1', title: 'BOARD TIME 1 — 첫 FLASH!', min: 7, timer: 7, tlabel: 'BOARD TIME',
     tasks: ['(처음 한 번) Experimental Hardware 켜기', '오늘 만든 이동 게임을 N3로 다운로드', '.hex 파일을 MICROBIT 드라이브로 끌어다 놓기', '보드의 진짜 방향 버튼으로 캐릭터 움직이기', '시뮬레이터와 보드의 다른 점 1가지 말하기'],
     hint: '2인 1대라면 드라이버(게임 넣기)와 테스터(플레이)를 정하고, 다음 BOARD TIME에는 역할을 바꿔요. 막히면 목차 → "보드가 이상해요!" 화면.', side: '<div class="pframe pad center">' + px('board', 120) + '</div>' });
+  if (PAD) add({ type: 'build', day: 1, lv: 1, id: 'pd1', title: 'PAD TIME 1 — 진짜 버튼으로 첫 조종!', min: 5, timer: 5, tlabel: 'PAD TIME',
+    tasks: ['패드 꽂기 → 게임 화면 클릭 → 아무 버튼 누르기', '방향 버튼으로 내 몬스터 움직이기', '화면 네 귀퉁이를 한 바퀴 돌기', '속도를 바꾸고 다시 조종해 보기 — 언제 손맛이 제일 좋나요?'],
+    hint: '안 움직이면 목차 → "패드 꽂기 3단계" 화면을 봐요.', side: '<div class="pframe pad center">' + px('slime', 80) + px('gamepad', 110) + '</div>' });
   add({ type: 'clear', day: 1, lv: 1, id: 'l1clear', exp: 200, quiz: [1, 2, 3], checks: ['MakeCode 새 프로젝트를 만들 수 있다', '스프라이트를 만들고 그림을 그릴 수 있다', '방향키 이동과 속도를 바꿀 수 있다', 'x, y 좌표로 위치를 정할 수 있다'], title: 'LEVEL 01 CLEAR' });
   add({ type: 'break', day: 1, id: 'd1break', title: '쉬는 시간', timer: 10 });
   add({ type: 'level', day: 1, lv: 2, id: 'l2', title: 'LEVEL 02 시작', npc: 'hero', speaker: '모험가 레드', shot: 'SNACK_0',
@@ -122,6 +142,9 @@ window.AQ_DAYS = [
   if (BOARD) add({ type: 'build', day: 1, lv: 2, id: 'bd2', title: 'BOARD TIME 2 — MONSTER SNACK HUNT 보드 출시', min: 6, timer: 6, tlabel: 'BOARD TIME',
     tasks: ['완성한 게임을 💾 PNG로 먼저 저장', 'N3로 다운로드 → MICROBIT에 넣기', '보드로 간식 10개 먹기 도전', '짝의 게임도 내 보드에서 한 판 플레이', '보드 전원 OFF → 반납 약속 지키기'],
     hint: '역할 교대! 이번에는 테스터가 드라이버가 되어 게임을 넣어요.', side: '<div class="pframe pad center">' + px('snack', 96) + px('board', 96) + '</div>' });
+  if (PAD) add({ type: 'build', day: 1, lv: 2, id: 'pd2', title: 'PAD TIME 2 — 간식 빨리 먹기 대결', min: 5, timer: 5, tlabel: 'PAD TIME',
+    tasks: ['완성한 게임을 💾 PNG로 먼저 저장', '패드로 한 판 플레이하고 점수 적기', '짝과 자리를 바꿔 서로의 게임 한 판씩', '짝의 게임에서 재미있는 점 1가지 말하기', '패드 정리해서 바구니에'],
+    hint: '점수가 비슷하게 나오면 시간이나 속도를 바꿔 더 짜릿하게 만들어 봐요.', side: '<div class="pframe pad center">' + px('snack', 96) + px('gamepad', 110) + '</div>' });
   add({ type: 'clear', day: 1, lv: 2, id: 'l2clear', exp: 200, quiz: [5, 6, 7, 11], checks: ['충돌 이벤트로 아이템을 먹게 만들었다', '점수가 1씩 오른다', '간식이 랜덤 위치로 이동한다', '30초 뒤 게임이 끝난다', '규칙을 1가지 이상 바꿨다'], title: 'LEVEL 02 CLEAR' });
   add({ type: 'submit', day: 1, lv: 2, id: 'd1sub', dayNo: 1, timer: 5, title: 'LEVEL UP 01 제출' });
 
@@ -163,6 +186,9 @@ window.AQ_DAYS = [
   if (BOARD) add({ type: 'build', day: 2, lv: 4, id: 'bd4', title: 'BOARD TIME 3 — 진짜 버튼으로 던전 탈출', min: 7, timer: 7, tlabel: 'BOARD TIME',
     tasks: ['DUNGEON ESCAPE를 보드에 넣기', '보드로 열쇠 3개 모아 탈출 성공하기', '벽에 끼거나 너무 어려운 곳 찾기', '시뮬레이터로 돌아와 고치고 → 다시 보드로 확인'],
     hint: '보드 버튼은 키보드보다 손이 바빠요. 몬스터가 너무 빠르면 속도를 조금 낮춰도 좋아요.', side: '<div class="pframe pad center">' + px('hero', 80) + px('key', 64) + px('board', 96) + '</div>' });
+  if (PAD) add({ type: 'build', day: 2, lv: 4, id: 'pd4', title: 'PAD TIME 3 — 진짜 버튼으로 던전 탈출', min: 5, timer: 5, tlabel: 'PAD TIME',
+    tasks: ['패드로 내 던전 탈출 성공하기', '좁은 길에서 자꾸 벽에 걸리는 곳 찾기', '지도나 속도를 한 군데 고치기', '다시 패드로 확인하기'],
+    hint: '패드로 하면 키보드와 느낌이 달라요. 너무 어려우면 길을 넓히거나 속도를 조금 낮춰요.', side: '<div class="pframe pad center">' + px('hero', 80) + px('key', 64) + px('gamepad', 110) + '</div>' });
   add({ type: 'clear', day: 2, lv: 4, id: 'l4clear', exp: 200, quiz: [8, 10], checks: ['반복으로 열쇠를 만들었다', 'keyCount 변수로 개수를 센다', '조건문으로 탈출을 판단한다', '몬스터·시간으로 실패 조건을 만들었다'], title: 'LEVEL 04 CLEAR' });
   add({ type: 'submit', day: 2, lv: 4, id: 'd2sub', dayNo: 2, timer: 5, title: 'LEVEL UP 02 제출' });
 
@@ -199,6 +225,9 @@ window.AQ_DAYS = [
   if (BOARD) add({ type: 'build', day: 3, lv: 6, id: 'bd6', title: 'BOARD TIME 4 — 보드에서 밸런스 맞추기', min: 8, timer: 8, tlabel: 'BOARD TIME',
     tasks: ['GALAXY DEFENDER를 보드에 넣고 1판 플레이', '버튼을 계속 누르며 레이저 연사 — 느려지지 않나요?', '화면 밖으로 나간 적·레이저를 삭제하는지 확인', '보드에서 딱 맞는 숫자로 밸런스 다시 조절', '시뮬레이터 점수 vs 보드 점수 비교하기'],
     hint: '보드는 진짜 게임기라 시뮬레이터보다 어렵게 느껴질 수 있어요. "적 등장 주기"를 늘리거나 "적 속도"를 줄여 보세요.', side: '<div class="pframe pad center">' + px('ship', 80) + px('alien', 64) + px('board', 96) + '</div>' });
+  if (PAD) add({ type: 'build', day: 3, lv: 6, id: 'pd6', title: 'PAD TIME 4 — 패드로 밸런스 맞추기', min: 5, timer: 5, tlabel: 'PAD TIME',
+    tasks: ['A 버튼을 찾아 레이저 쏘기', '패드로 GALAXY DEFENDER 한 판 플레이', '적 속도나 적 등장 주기 중 숫자 하나 바꾸기', '다시 플레이 — 더 재미있어졌나요?'],
+    hint: '너무 쉬우면 적을 자주, 너무 어려우면 적을 느리게! 숫자는 한 번에 하나만 바꿔요.', side: '<div class="pframe pad center">' + px('ship', 80) + px('alien', 64) + px('gamepad', 110) + '</div>' });
   add({ type: 'fullcode', day: 3, lv: 6, id: 'l6full', title: 'GALAXY DEFENDER 최종 완성 블록', file: 'galaxy-defender/GalaxyDefender_FINAL.ts', treeKey: 'galaxy', note: '⚖ 밸런스 숫자(속도·생성 간격·생명)를 바꿔 가며 난이도를 맞춰 보세요.' });
   add({ type: 'challenge', day: 3, lv: 6, id: 'l6ch', game: 'galaxy', title: 'CHALLENGE — 심화 과제 7종', file: 'galaxy-defender/GalaxyDefender_ADVANCED.ts', play: 'GALAXY_ADV' });
   add({ type: 'debug', day: 3, lv: 6, id: 'l6d', game: 'galaxy', title: 'DEBUG LAB — 슈팅 게임 오류 해결' });
@@ -229,6 +258,10 @@ window.AQ_DAYS = [
     body: '<div class="row" style="gap:14px;align-items:center;justify-content:center;margin:10px 0">' + [['hammer', '① 기능 1개 만들기'], ['gamepad', '② 바로 실행'], ['bug', '③ 버그 고치기'], ['disk', '④ 💾 저장']].map(function (x, i) { return (i ? '<span class="vs">→</span>' : '') + '<div class="pframe pad center" style="width:220px;gap:8px">' + px(x[0], 80) + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
       box('REMIX RULE — 꼭 지키기', ul(['템플릿을 쓴 경우 <b>규칙 1가지 이상 변경</b> 또는 <b>새 기능 1가지 이상 추가</b>', '바꾼 내용은 클래스룸 과제에 적기 ("무엇을 → 어떻게")', '추천 추가 기능: 타이틀 화면, 효과음, 회복 아이템, 제한 시간, 보스, 2단계 스테이지']), 'gold'),
     side: box('검색해서 쓰기', '<p>📖 <b>C</b> 키 또는 목차의 PIXEL CODE BOOK → "중력", "발사체", "난수" 검색 → 블록 그림과 실행 결과 확인</p><button class="pbtn sky" data-open="codebook">PIXEL CODE BOOK 열기</button>', 'dark') });
+  if (PAD) add({ type: 'text', day: 4, lv: 8, id: 'pdtip', sec: 'PAD TIP', title: '패드로 하면 더 재미있는 게임 만들기',
+    body: '<div class="grid2">' + [['① 버튼은 두 개만', '방향 버튼과 A, B만 써도 충분해요. 조작이 쉬워야 친구가 바로 즐겨요'], ['② 조작법 알려 주기', '게임을 시작할 때 "A: 점프"처럼 한 줄로 보여 줘요'],
+      ['③ 패드로 자주 확인', '기능 하나를 추가할 때마다 패드로 한 판! 손이 불편한 곳을 찾아요'], ['④ 도전: 2인 게임', '2P가 움직이는 게임이라면 패드 두 개를 꽂고 짝과 대결해요']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
+    side: '<div class="pframe pad center" style="gap:10px">' + px('gamepad', 130) + '<p style="font-size:30px">내일은 친구들이<br>패드로 내 게임을 해요!</p></div>' });
   if (BOARD) add({ type: 'text', day: 4, lv: 8, id: 'bdtip', sec: 'BOARD TIP', title: '보드에서도 쌩쌩 달리는 게임 만들기',
     body: '<div class="grid2">' + [['① 화면 밖이면 삭제', '총알·적·떨어지는 아이템은 화면 밖으로 나가면 자동 삭제 (스프라이트 카테고리의 "화면 밖으로 나가면 삭제" 기능 켜기)'], ['② 한 번에 너무 많이 X', '"게임 업데이트하기"로 만드는 스프라이트는 시간 간격을 넉넉히'],
       ['③ 그림은 알맞게', '아주 큰 이미지·긴 애니메이션은 보드의 기억 공간(메모리)을 많이 써요'], ['④ 자주 FLASH', '기능 하나 추가할 때마다 보드에서 확인하면 문제를 빨리 찾아요']].map(function (x) { return '<div class="card pframe dark"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>',
@@ -261,13 +294,16 @@ window.AQ_DAYS = [
     quest: 'ARCADE FESTIVAL 개막! 오늘은 <b>모두가 플레이어이자 개발자</b>야. 친구들의 게임을 체험하고, 별점과 응원을 남기고, 내 게임을 자랑스럽게 소개하자!' });
   add({ type: 'goals', day: 5, lv: 10, id: 'l10g', title: '학습 목표' });
   add({ type: 'build', day: 5, lv: 10, id: 'l10gal', title: 'GAME GALLERY — 상호 체험', min: 15, timer: 15,
-    tasks: [BOARD ? '모둠 보드에 내 게임 FLASH + 자리 카드(제목·조작법) 세우기' : '내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
+    tasks: [BOARD ? '모둠 보드에 내 게임 FLASH + 자리 카드(제목·조작법) 세우기' : PAD ? '내 크롬북에 게임 실행 + 패드 꽂기 + 자리 카드(제목·조작법) 세우기' : '내 크롬북에 게임 실행 + 자리 카드(제목·조작법) 세우기', '친구 게임 3개 이상 체험', '게임마다 칭찬 1개 + 제안 1개 남기기', '최고의 게임에 별 스티커'],
     hint: '체험 규칙: 다른 사람의 블록을 바꾸지 않기 · 친절한 말로 피드백 · 3분마다 이동 (5분 전 준비 시간 포함)' , tlabel: 'GALLERY' });
   add({ type: 'text', day: 5, lv: 10, id: 'l10pres', sec: 'PRESENTATION — 대표 개발자 발표', title: '1분 발표 템플릿',
     body: box('발표 순서', '<ol class="gsteps" style="font-size:36px">' + ['게임 제목과 장르', '어떤 세계? 주인공은?', '조작 방법', '<b>성공 조건 알고리즘</b>: 무엇을 하면 → 무엇이 바뀌고 → 언제 이기는지', '가장 어려웠던 버그와 해결 방법', '직접 추가한 나만의 기능'].map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>'),
     side: box('CODE CHALLENGE 20', '<p>내 게임의 성공 조건을 알고리즘(순서)으로 설명하기</p><button class="pbtn lav" data-open="quiz">퀴즈 열기</button>', 'dark') + timerBox10(), timer: 10 });
   add({ type: 'form', day: 5, lv: 10, id: 'l10eval', form: 'report', title: '상호 평가', timer: 5 });
   add({ type: 'awards', day: 5, lv: 10, id: 'l10aw', title: 'AWARDS' });
+  if (PAD) add({ type: 'build', day: 5, lv: 10, id: 'pdpack', title: 'PAD RETURN — 패드 반납', min: 2, timer: 2, tlabel: 'RETURN',
+    tasks: ['내 게임 💾 PNG 최종 저장 · 클래스룸 제출 확인', '머리 부분을 잡고 패드 빼기', '선 정리하고 번호 확인 후 바구니에'],
+    hint: '집에서도 키보드나 USB 게임패드로 내 게임을 계속 할 수 있어요.', side: '<div class="pframe pad center">' + px('gamepad', 120) + px('trophy', 80) + '</div>' });
   if (BOARD) add({ type: 'build', day: 5, lv: 10, id: 'bdpack', title: 'BOARD RETURN — 게임기 반납', min: 3, timer: 3, tlabel: 'RETURN',
     tasks: ['내 게임 💾 PNG 최종 저장 · 클래스룸 제출 확인', '보드 전원 OFF', 'micro:bit · 케이블 정리 (선생님 안내대로)', '보드 번호 확인 후 반납 바구니에'],
     hint: '5일 동안 게임기를 아껴 줘서 고마워요! 다음 개발자도 이 보드로 멋진 게임을 만들 거예요.', side: '<div class="pframe pad center">' + px('board', 120) + px('trophy', 80) + '</div>' });
