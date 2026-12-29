@@ -189,7 +189,7 @@
   R.submit = function (s) {
     var C = window.AQ_CLASSROOM[s.dayNo - 1], G = window.AQ_SAVE_GUIDE;
     return '<div class="slide submit-compact" data-day="' + s.day + '">' + kick(s, 'SAVE & SUBMIT — 저장 및 클래스룸 제출') + '<h2>' + esc(C.title) + '</h2><div class="row f1" style="min-height:0">' +
-      '<div class="col f1"><div class="pframe pad"><div class="panel-title">SAVE POINT ' + img('disk', 28) + '</div><ol class="gsteps">' + G.save.map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol></div>' +
+      '<div class="col f1"><div class="pframe pad"><div class="panel-title">SAVE POINT ' + img('disk', 28) + '</div><ol class="gsteps">' + window.AQ_SAVE_STEPS(C).map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol></div>' +
       '<div class="pframe dark pad" style="font-size:28px"><b style="color:var(--gold)">파일 이름</b> <span class="kbd">' + esc(C.file) + '</span><br><span class="note">' + esc(G.warn) + '</span></div></div>' +
       '<div class="col f1" style="min-height:0;overflow:auto"><div class="pframe pad"><div class="panel-title">제출 내용</div><ul>' + C.submit.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="pframe dark pad"><div class="panel-title">제출 전 체크</div>' + checklist(s.id, C.check) + '</div>' +

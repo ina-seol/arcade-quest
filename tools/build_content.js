@@ -55,7 +55,7 @@ const classroomTxt = W.AQ_CLASSROOM.map(c => [
   `[ARCADE QUEST] ${c.title}`, '', c.intro, '',
   '■ 제출할 것', ...c.submit.map((s, i) => `  ${i + 1}. ${s}`), '',
   '■ 비공개 댓글 또는 첨부 문서에 아래 양식을 복사해 작성하세요', ...c.form.map(f => `  - ${f}`), '',
-  '■ 저장하고 제출하는 방법', ...SG.save.map((s, i) => `  ${i + 1}. ${s}`), `  ※ 파일 이름: ${c.file}`, '',
+  '■ 저장하고 제출하는 방법', ...W.AQ_SAVE_STEPS(c).map((s, i) => `  ${i + 1}. ${s}`), `  ※ 파일 이름: ${c.file}`, '',
   '■ 제출 전 체크리스트', ...c.check.map(s => `  □ ${s}`), '',
   `※ ${SG.warn}`, '※ 공유 링크로 제출하는 경우 게임 제목·말풍선·그림에 실명, 학교, 연락처 등 개인정보를 넣지 마세요.'
 ].join('\n'));

@@ -22,32 +22,37 @@ window.AQ_SAVE_GUIDE = {
 };
 
 window.AQ_CLASSROOM = [
-  { day: 1, title: 'LEVEL UP 01 — 개발자 훈련 완료', file: 'DAY01_번호_MonsterSnackHunt.png',
+  { day: 1, title: 'LEVEL UP 01 — 개발자 훈련 완료', file: 'DAY01_번호_MonsterSnackHunt.png', exName: 'MonsterSnackHunt', exFile: 'DAY01_07_MonsterSnackHunt.png',
     intro: '오늘 여러분은 MakeCode Arcade 개발자 훈련소를 통과했어요! 30초 동안 간식을 모으는 MONSTER SNACK HUNT를 완성하고 제출해 봅시다.',
     submit: ['MONSTER SNACK HUNT 프로젝트 파일 (PNG)', '내가 직접 바꾼 기능 1가지 (예: 점수를 5점씩, 속도 200, 시간 20초)', '오늘 새롭게 배운 코딩 개념 1가지와 뜻'],
     form: ['내가 바꾼 기능:', '바꾼 방법(어떤 블록, 어떤 숫자):', '오늘 배운 코딩 개념과 뜻:'],
     check: ['게임을 처음부터 실행해 30초 뒤 끝나는지 확인했다', '방향키로 몬스터가 움직이고 간식을 먹으면 점수가 오른다', '파일 이름을 DAY01_번호_MonsterSnackHunt.png 로 바꿨다', '게임 안에 내 실명이나 개인정보가 없다'] },
-  { day: 2, title: 'LEVEL UP 02 — 던전 게임 출시', file: 'DAY02_번호_DungeonEscape.png',
+  { day: 2, title: 'LEVEL UP 02 — 던전 게임 출시', file: 'DAY02_번호_DungeonEscape.png', exName: 'DungeonEscape', exFile: 'DAY02_07_DungeonEscape.png',
     intro: '저주받은 던전에서 열쇠 3개를 모아 탈출하는 DUNGEON ESCAPE를 출시할 시간이에요. 나만의 던전 지도로 친구들을 놀라게 해 보세요!',
     submit: ['DUNGEON ESCAPE 프로젝트 파일 (PNG)', '나만의 던전 디자인 설명 (어디에 열쇠·몬스터·함정을 두었는지)', '게임에서 사용한 성공 조건', '해결한 오류 또는 어려웠던 점'],
     form: ['나만의 던전 디자인:', '성공 조건(블록으로):', '해결한 오류 / 어려웠던 점과 해결 방법:'],
     check: ['출발점에서 열쇠 3개와 탈출구까지 모두 갈 수 있다 (막힌 길 없음)', '열쇠 3개 전에는 탈출이 안 되고, 3개 후에는 승리한다', '몬스터에 닿으면 하트가 1개씩만 준다', '파일 이름 규칙을 지켰다'] },
-  { day: 3, title: 'LEVEL UP 03 — 우주 슈팅 게임 출시', file: 'DAY03_번호_GalaxyDefender.png',
+  { day: 3, title: 'LEVEL UP 03 — 우주 슈팅 게임 출시', file: 'DAY03_번호_GalaxyDefender.png', exName: 'GalaxyDefender', exFile: 'DAY03_07_GalaxyDefender.png',
     intro: '은하를 지키는 GALAXY DEFENDER! 밸런스를 조절해 "너무 쉽지도, 너무 어렵지도 않은" 게임으로 완성해 봅시다.',
     submit: ['GALAXY DEFENDER 프로젝트 파일 (PNG)', '변경한 게임 밸런스 설정 (원래 값 → 바꾼 값, 이유)', '새롭게 추가한 기능 또는 개선한 부분'],
     form: ['밸런스 변경 ① (예: 적 등장 1000ms → 800ms, 이유):', '밸런스 변경 ②:', '추가·개선한 기능:'],
     check: ['A 버튼으로 레이저가 위로 나간다', '적과 부딪히면 하트가 1개만 준다', '목표 점수에 도달하면 승리, 하트 0이면 패배', '친구 1명에게 플레이를 부탁해 난이도를 들어 보았다'] },
-  { day: 4, title: 'LEVEL UP 04 — 나만의 게임 개발 중', file: 'DAY04_번호_MyGame_v1.png',
+  { day: 4, title: 'LEVEL UP 04 — 나만의 게임 개발 중', file: 'DAY04_번호_MyGame_v1.png', exName: 'MyGame', exFile: 'DAY04_07_MyGame_v1.png',
     intro: '이제 여러분은 진짜 게임 개발자! 기획서를 쓰고 핵심 기능을 만들었어요. 지금까지의 개발 상황을 저장해 제출합니다.',
     submit: ['게임 기획서 (GAME DESIGN DOCUMENT)', '중간 개발 프로젝트 파일 (PNG)', '완성한 기능', '다음 시간에 구현할 기능'],
     form: ['게임 제목 / 장르:', '오늘 완성한 기능:', '다음 시간에 구현할 기능:', '도움이 필요한 부분:'],
     check: ['기획서의 성공·실패 조건을 썼다', '템플릿을 그대로 쓰지 않고 규칙이나 기능을 1가지 이상 바꿨다', '중간 파일 이름에 _v1을 붙였다', '게임이 오류 없이 실행된다'] },
-  { day: 5, title: 'FINAL QUEST — 나만의 게임 출시', file: 'DAY05_번호_게임이름_final.png',
+  { day: 5, title: 'FINAL QUEST — 나만의 게임 출시', file: 'DAY05_번호_게임이름_final.png', exName: 'MyGame', exFile: 'DAY05_07_MyGame_final.png',
     intro: '드디어 출시일! 테스트와 피드백으로 다듬은 나만의 게임을 세상에 내보냅니다. 5일 동안 정말 멋진 개발자였어요.',
     submit: ['최종 게임 프로젝트 파일 (PNG)', '게임 제목', '게임 소개 및 조작 방법', '성공 및 실패 조건', '직접 추가한 기능', '친구의 피드백과 개선한 내용', '캠프 참여 소감'],
-    form: ['게임 제목:', '게임 소개(2~3문장):', '조작 방법:', '성공 조건 / 실패 조건:', '내가 직접 추가한 기능:', '친구 피드백 → 내가 고친 것:', '캠프 소감:'],
+    form: ['게임 제목:', '게임 소개(2~3문장):', '조작 방법(방향 버튼, A, B가 하는 일):', '성공 조건 / 실패 조건:', '내가 직접 추가한 기능:', '친구 피드백 → 내가 고친 것:', '캠프 소감:'],
     check: ['처음부터 끝까지 플레이해 성공·실패가 모두 정상 작동한다', '게임 안에 조작 방법 안내(타이틀 표시 등)가 있다', '친구 피드백 중 1가지 이상을 반영했다', '실명·개인정보가 없다', '파일 이름에 _final을 붙였다'] }
 ];
+
+/* 저장·제출 단계의 이름 예시를 그날 게임 이름으로 바꾼다 */
+window.AQ_SAVE_STEPS = function (c) {
+  return window.AQ_SAVE_GUIDE.save.map(function (t) { return t.replace('DAY02_07_DungeonEscape.png', c.exFile).replace('(예: DungeonEscape)', '(예: ' + c.exName + ')'); });
+};
 
 window.AQ_GDD = {
   title: 'GAME DESIGN DOCUMENT', ko: '게임 기획서',
